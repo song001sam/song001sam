@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>十三 (@shisan_gaming) - 抖音</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  background: #161823;
+  color: #e8e8e8;
+  font-family: "Microsoft YaHei", PingFang SC, "SimSun", sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { text-decoration: none; color: inherit; }
+
+/* 顶栏 */
+.dy-header {
+  background: #1c1e2b;
+  border-bottom: 1px solid #252838;
+  position: sticky; top: 0; z-index: 100;
+}
+.dy-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 24px; height: 54px;
+  display: flex; align-items: center; gap: 20px;
+}
+.dy-logo {
+  font-size: 21px; font-weight: 900; letter-spacing: -0.5px;
+  color: #fff; flex-shrink: 0; cursor: default;
+}
+.dy-logo em { color: #fe2c55; font-style: normal; }
+.dy-search {
+  flex: 1; max-width: 320px;
+  display: flex; align-items: center;
+  background: #252838; border-radius: 2px;
+  padding: 0 10px; height: 34px; gap: 8px;
+}
+.dy-search input {
+  flex: 1; background: none; border: none; outline: none;
+  font-size: 13px; color: #bbb; font-family: inherit;
+}
+.dy-search input::placeholder { color: #4a4d60; }
+.dy-search .ic { font-size: 13px; color: #4a4d60; flex-shrink: 0; }
+.dy-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.dy-nav a {
+  padding: 6px 12px; font-size: 13px; color: #999; border-radius: 2px;
+}
+.dy-nav a:hover { background: #252838; color: #fff; }
+.dy-nav .login-btn {
+  background: #fe2c55; color: #fff;
+  padding: 6px 18px; font-weight: bold; border-radius: 2px;
+}
+.dy-nav .login-btn:hover { background: #e82648; }
+
+/* 个人信息区 */
+.profile-wrap {
+  max-width: 900px; margin: 0 auto; padding: 36px 24px 0;
+}
+.profile-top {
+  display: flex; gap: 32px; align-items: flex-start;
+  padding-bottom: 28px; border-bottom: 1px solid #252838;
+}
+.avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: #253050;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: bold; color: #7ab4e0;
+  flex-shrink: 0; border: 2px solid #2a2d40;
+}
+.profile-info { flex: 1; }
+.p-name {
+  font-size: 22px; font-weight: bold; color: #fff;
+  display: flex; align-items: center; gap: 10px; margin-bottom: 4px;
+}
+.p-badge {
+  font-size: 10px; background: #fe2c55; color: #fff;
+  padding: 2px 6px; border-radius: 2px; font-weight: normal;
+}
+.p-uid { font-size: 12px; color: #555; margin-bottom: 10px; }
+.p-bio { font-size: 13px; color: #999; line-height: 1.7; margin-bottom: 18px; }
+.p-stats { display: flex; gap: 30px; }
+.p-stat-num { font-size: 19px; font-weight: bold; color: #fff; line-height: 1; }
+.p-stat-label { font-size: 11px; color: #555; margin-top: 3px; }
+.follow-btn {
+  flex-shrink: 0; align-self: flex-start; margin-top: 4px;
+  padding: 8px 28px; background: #fe2c55;
+  color: #fff; font-size: 14px; font-weight: bold;
+  border: none; border-radius: 2px; cursor: default;
+}
+
+/* Tab */
+.tabs-wrap {
+  max-width: 900px; margin: 0 auto; padding: 0 24px;
+  border-bottom: 1px solid #252838;
+  display: flex;
+}
+.tabs-wrap a {
+  padding: 14px 22px; font-size: 14px; color: #666;
+  position: relative;
+}
+.tabs-wrap a.active { color: #fff; font-weight: bold; }
+.tabs-wrap a.active::after {
+  content: '';
+  position: absolute; bottom: 0; left: 22px; right: 22px;
+  height: 2px; background: #fe2c55;
+}
+.tabs-wrap a:hover { color: #ccc; }
+
+/* 视频网格 */
+.video-wrap { max-width: 900px; margin: 0 auto; padding: 16px 24px 48px; }
+.video-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.vc {
+  background: #1c1e2b; border-radius: 4px;
+  overflow: hidden; border: 1px solid #252838;
+}
+.vc:hover { border-color: #38394e; }
+.vc.clickable { cursor: pointer; }
+.vc-thumb {
+  aspect-ratio: 9 / 16; background: #0e0f18;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.vc-thumb .thumb-text {
+  font-size: 11px; color: #2a2d40; text-align: center; padding: 0 10px; line-height: 1.8;
+}
+.vc-thumb .play-count {
+  position: absolute; bottom: 8px; left: 8px;
+  font-size: 11px; color: #ccc; display: flex; align-items: center; gap: 3px;
+}
+.vc-thumb .v-badge {
+  position: absolute; top: 8px; left: 8px;
+  background: #fe2c55; color: #fff;
+  font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 2px;
+}
+.vc-thumb .v-dur {
+  position: absolute; bottom: 8px; right: 8px;
+  font-size: 10px; color: #aaa;
+}
+.vc-info { padding: 8px 10px; }
+.vc-title { font-size: 12px; color: #ccc; line-height: 1.4; margin-bottom: 3px; }
+.vc-meta { font-size: 11px; color: #444; }
+
+/* 返回 */
+.back-row {
+  text-align: center; padding: 14px;
+  border-top: 1px solid #252838;
+  font-size: 12px; color: #3a3d55;
+}
+.back-row a { color: #2b5cad; }
+.back-row a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="dy-header">
+  <div class="dy-header-inner">
+    <div class="dy-logo"><em>抖</em>音</div>
+    <div class="dy-search">
+      <span class="ic">⌕</span>
+      <input type="text" placeholder="搜索视频、用户…" readonly>
+    </div>
+    <div class="dy-nav">
+      <a href="#">首页</a>
+      <a href="#">关注</a>
+      <a href="#">消息</a>
+      <a href="#" class="login-btn">登录</a>
+    </div>
+  </div>
+</div>
+
+<!-- 个人信息 -->
+<div class="profile-wrap">
+  <div class="profile-top">
+    <div class="avatar">十</div>
+    <div class="profile-info">
+      <div class="p-name">
+        十三
+        <span class="p-badge">游戏</span>
+      </div>
+      <div class="p-uid">抖音号：shisan_gaming</div>
+      <div class="p-bio">
+        游戏主播 · 主打凹分 · 合作请私信<br>
+        河南人 · 粉丝群「中不中」交流群（已满）
+      </div>
+      <div class="p-stats">
+        <div>
+          <div class="p-stat-num">127</div>
+          <div class="p-stat-label">关注</div>
+        </div>
+        <div>
+          <div class="p-stat-num">3.2万</div>
+          <div class="p-stat-label">粉丝</div>
+        </div>
+        <div>
+          <div class="p-stat-num">56.8万</div>
+          <div class="p-stat-label">获赞</div>
+        </div>
+      </div>
+    </div>
+    <button class="follow-btn">关注</button>
+  </div>
+</div>
+
+<!-- Tab -->
+<div class="tabs-wrap">
+  <a href="#" class="active">作品&nbsp;<span style="color:#444;font-size:11px;font-weight:normal;">56</span></a>
+  <a href="#">动态</a>
+  <a href="#">喜欢</a>
+</div>
+
+<!-- 视频网格 -->
+<div class="video-wrap">
+  <div class="video-grid">
+
+
+
+    <!-- 普通视频 -->
+	<a class="vc clickable" href="douyin_d03.html">
+      <div class="vc-thumb">
+        <div class="thumb-text">[游戏录像]</div>
+		<span class="v-badge">置顶</span>
+        <span class="play-count">▶ 3,881</span>
+        <span class="v-dur">05:34</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">段位到瓶颈了 试试看这个方法</div>
+        <div class="vc-meta">5 个月前</div>
+      </div>
+    </a>
+	
+	    <!-- 最后一场直播回放（主线入口） -->
+    <a class="vc clickable" href="douyin_d02.html">
+      <div class="vc-thumb" style="background:#0a0c14;">
+        <div class="thumb-text">直播回放</div>
+        <span class="v-badge">回放</span>
+        <span class="play-count">▶ 2.1万</span>
+        <span class="v-dur">3:47:22</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">凹分日志 Vol.最终 · 全程</div>
+        <div class="vc-meta">3 个月前</div>
+      </div>
+    </a>
+	
+    <div class="vc">
+      <div class="vc-thumb">
+        <div class="thumb-text">[游戏录像]</div>
+        <span class="play-count">▶ 8,412</span>
+        <span class="v-dur">04:23</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">这一波操作我自己都没想到</div>
+        <div class="vc-meta">4 个月前</div>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-thumb">
+        <div class="thumb-text">[游戏录像]</div>
+        <span class="play-count">▶ 5,240</span>
+        <span class="v-dur">03:11</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">连续三把MVP是什么水平</div>
+        <div class="vc-meta">4 个月前</div>
+      </div>
+    </div>
+
+    
+
+    <div class="vc">
+      <div class="vc-thumb">
+        <div class="thumb-text">[游戏录像]</div>
+        <span class="play-count">▶ 11,234</span>
+        <span class="v-dur">06:08</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">分野竞技 满分路线分析</div>
+        <div class="vc-meta">6 个月前</div>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-thumb">
+        <div class="thumb-text">[直播切片]</div>
+        <span class="play-count">▶ 7,056</span>
+        <span class="v-dur">01:47</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">粉丝问我凹分有没有规律</div>
+        <div class="vc-meta">7 个月前</div>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-thumb">
+        <div class="thumb-text">[游戏录像]</div>
+        <span class="play-count">▶ 4,190</span>
+        <span class="v-dur">05:32</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">开播第一年了 说说这一年的感受</div>
+        <div class="vc-meta">8 个月前</div>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-thumb">
+        <div class="thumb-text">[游戏录像]</div>
+        <span class="play-count">▶ 2,344</span>
+        <span class="v-dur">03:58</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-title">更新慢的原因解释一下</div>
+        <div class="vc-meta">9 个月前</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="forum_p04.html">← 返回论坛 · 十三相关帖子</a>
+</div>
+
+<script>
+console.log('shisan_gaming follows: 小月测评');
+</script>
+</body>
+</html>

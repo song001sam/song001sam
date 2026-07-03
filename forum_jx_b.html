@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>结局 B</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:#000000;}
+body{color:#e8e8e8;font-family:"Courier New","SimSun",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px;}
+.wrap{max-width:560px;width:100%;}
+.prelude{font-size:11px;color:#444;letter-spacing:2px;margin-bottom:32px;}
+.log{font-size:12px;line-height:2.4;color:#666;margin-bottom:32px;}
+.log .entry{display:flex;gap:24px;}
+.log .entry .ts{color:#444;flex-shrink:0;width:140px;}
+.log .entry .name{color:#999;}
+.log .entry .name.active{color:#e8e8e8;}
+.divider-line{border:none;border-top:1px solid #1a1a1a;margin:16px 0;}
+.conclusion{font-size:13px;color:#888;line-height:2;margin-bottom:24px;}
+.conclusion .hl{color:#e8e8e8;}
+.last-line{font-size:12px;color:#444;margin-top:32px;}
+.late-line{display:none;font-size:12px;color:#666;margin-top:20px;}
+.back-link{display:none;font-size:11px;color:#333;margin-top:36px;}
+.back-link a{color:#555;border-bottom:1px solid #2a2a2a;text-decoration:none;padding-bottom:1px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="prelude">结局 B — 终结</p>
+
+  <div class="log">
+    <div class="entry"><span class="ts">4年前 · 凌晨 02:38</span><span class="name">仟歌 — 最后登录</span></div>
+    <div class="entry"><span class="ts">3年前 · 凌晨 01:19</span><span class="name">那可 — 最后登录</span></div>
+    <div class="entry"><span class="ts">2年前 · 凌晨 00:47</span><span class="name">长迪 — 最后登录</span></div>
+    <div class="entry"><span class="ts">1年前 · 凌晨 02:01</span><span class="name">荷宝 — 最后登录</span></div>
+    <div class="entry"><span class="ts">11个月前 · 凌晨 01:55</span><span class="name">衫田 — 最后登录</span></div>
+    <div class="entry"><span class="ts">4个月前 · 凌晨 01:32</span><span class="name">然然 — 最后登录</span></div>
+    <div class="entry"><span class="ts">3个月前 · 凌晨 00:44</span><span class="name">十三 — 最后登录</span></div>
+    <div class="entry"><span class="ts">3周前 · 凌晨 01:44</span><span class="name">小月 — 最后登录</span></div>
+    <div class="entry"><span class="ts">1个月前 · 凌晨 02:15</span><span class="name">肖凯 — 最后登录</span></div>
+    <hr class="divider-line">
+    <div class="entry"><span class="ts" id="nowTs">——</span><span class="name active">你 — 此刻</span></div>
+  </div>
+
+  <div class="conclusion">
+    链条在你这里断掉了。<br>
+    没有第十一个人。<br>
+    没有第十条规则。<br><br>
+    <span class="hl">但是你的分数还在。</span><br>
+    你的名字还在排行榜上。<br>
+    规则一到九，你没有传给任何人——<br>
+    但你已经照做了。<br><br>
+    凌晨还是会来。<br>
+    分数不会自己消失。
+  </div>
+
+  <p class="last-line">游戏已结束。（但是你的分数还在。）</p>
+
+  <p class="late-line" id="lateLine">（排行榜已更新。你的名字上升了一位。）</p>
+
+  <p class="back-link" id="backLink"><a href="forum_search.html?q=排行榜&jx=1">回到论坛</a></p>
+</div>
+
+<script>
+(function(){
+  var d=new Date();
+  var h=d.getHours(),m=d.getMinutes();
+  var period=h<6?'凌晨':h<12?'上午':h<18?'下午':'晚上';
+  var hh=h%12||12;
+  var mm=m<10?'0'+m:m;
+  var ts='刚刚 · '+period+' '+hh+':'+mm;
+  document.getElementById('nowTs').textContent=ts;
+  /* 链条断了，债还在走 */
+  setTimeout(function(){document.getElementById('lateLine').style.display='block';},30000);
+  setTimeout(function(){document.getElementById('backLink').style.display='block';},34000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我在找这套规则的另一个版本 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post:last-child{border-bottom:none;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body p:last-child{margin-bottom:0;}
+.floor-tag{font-size:10px;color:#bbb;float:right;margin-top:2px;}
+.frag-box{background:#f8f8f4;border:1px dashed #d0d0c8;padding:12px 16px;margin:12px 0;font-size:12px;color:#666;line-height:1.9;}
+.frag-box .frag-label{font-size:10px;color:#bbb;margin-bottom:6px;letter-spacing:1px;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p01.html">综合讨论区</a><span class="sep">›</span>我在找这套规则的另一个版本
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">我在找这套规则的另一个版本，以及我找到了什么</div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#5a4a3a;">晨</div>
+        <span class="uname"><a href="#">晨奕</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：7个月前<br>发帖：4</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>1楼 · 7个月前</span></div>
+        <div class="post-body">
+          <p>我不是来分享心得的，我在研究这套凹分规则的来源。</p>
+          <p>我第一次接触这套规则，是从一个已经注销的账号那里。那个人给我发了一段话，说"这套规则我用了很久，你要的话可以拿去"。然后他就注销了。</p>
+          <p>他给我的版本，只有四条。不是九条，是四条。</p>
+          <div class="frag-box">
+            <div class="frag-label">【碎片文档 · 内容来源不可追溯】</div>
+            1. 在固定时间段打一局<br>
+            2. 打游戏前想一想今天接触过的人<br>
+            3. 取得最高分之后不要立刻截图、分享<br>
+            4. 偶尔，跟不玩这个游戏的人描述一下这个游戏
+          </div>
+          <p>第四条和现在流传版本的第五条很像，但不完全一样。"描述一下这个游戏"，不是"介绍5分钟攻略"。</p>
+          <p>我一直想知道：现在九条版本是谁加的？哪几条是后加的？从四条到九条这中间发生了什么？</p>
+          <p>如果有人知道，或者手上也有不同版本的规则，告诉我。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#4a6a5a;">路</div>
+        <span class="uname"><a href="#">路过研究者</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：6个月前<br>发帖：2</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>2楼 · 7个月前</span><span class="floor-tag">#2</span></div>
+        <div class="post-body">
+          <p>我也在追这个。我查到的是，九条版本的第七条"触发隐藏对话立刻退出"是后来加的，因为有人提到这一条出现得特别突然。</p>
+          <p>但是加这条的人是谁，我追不到。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#5a4a3a;">晨</div>
+        <span class="uname"><a href="#">晨奕</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：7个月前<br>发帖：4</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>3楼 · 7个月前</span><span class="floor-tag">#3</span></div>
+        <div class="post-body">
+          <p>谢谢。那条我也注意到了，时间轴上有个缺口。</p>
+          <p>我研究了三个月，找到的东西，比我预期的少，但也比我希望的多。</p>
+          <p>那个最初给我四条规则的账号，他注销前发了最后一条消息，不是给我的，是发在某个评论区下面的，我搜到了截图：</p>
+          <div class="frag-box">
+            <div class="frag-label">【截图文字记录，账号已注销，无法核实原文】</div>
+            "知道了也没什么用。规则就是规则。"
+          </div>
+          <p>我现在倾向于认为：他知道规则的来源，但选择不追了。</p>
+          <p>我还没决定我怎么选。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#6a5a4a;">问</div>
+        <span class="uname"><a href="#">问题太多了</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：5个月前<br>发帖：1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>4楼 · 6个月前</span><span class="floor-tag">#4</span></div>
+        <div class="post-body">
+          <p>@晨奕 后来你决定了吗？继续追还是不追了？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="thread-ops">
+      <span style="color:#aaa;font-size:11px;">楼主 4个月前起停止回复</span>
+      <span style="margin-left:auto;color:#bbb;">浏览：214 · 回复：3</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>荷宝 的个人主页 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;display:grid;grid-template-columns:200px 1fr;gap:12px;}
+.profile-card{background:#fff;border:1px solid #d0d0c8;padding:16px 14px;text-align:center;}
+.profile-card .av{width:64px;height:64px;border-radius:4px;background:#7a3a5a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:#fff;margin:0 auto 10px;}
+.profile-card .uname{font-size:15px;font-weight:bold;color:#1a1a1a;margin-bottom:4px;}
+.profile-card .ulevel{display:inline-block;font-size:10px;color:#888;background:#e8e8e0;padding:1px 8px;border-radius:2px;margin-bottom:12px;}
+.profile-card .ustat-table{width:100%;font-size:11px;color:#888;text-align:left;border-collapse:collapse;}
+.profile-card .ustat-table td{padding:3px 2px;border-bottom:1px solid #f0f0ea;}
+.profile-card .ustat-table td:first-child{color:#aaa;width:52%;}
+.profile-card .ubio{font-size:12px;color:#777;margin-top:12px;padding-top:10px;border-top:1px solid #eee;text-align:left;line-height:1.7;}
+.main-panel{min-width:0;}
+.panel-block{background:#fff;border:1px solid #d0d0c8;margin-bottom:10px;}
+.panel-title{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:6px 12px;font-size:12px;font-weight:bold;color:#555;}
+.post-stub{padding:10px 16px;border-bottom:1px solid #f0f0ea;display:flex;align-items:flex-start;gap:10px;text-decoration:none;color:inherit;}
+.post-stub:last-child{border-bottom:none;}
+.post-stub:hover{background:#f8f8f4;}
+.post-stub .ps-icon{font-size:16px;color:#ccc;flex-shrink:0;margin-top:1px;}
+.post-stub .ps-title{font-size:12px;color:#2b5cad;}
+.post-stub:hover .ps-title{text-decoration:underline;}
+.post-stub .ps-meta{font-size:11px;color:#ddd;margin-top:2px;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{display:flex;flex-direction:column;gap:8px;}
+  .profile-card{max-width:100%;}
+  .main-panel{min-width:0;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span>用户中心<span class="sep">›</span>荷宝
+</div></div>
+
+<div class="container">
+  <div class="profile-card">
+    <div class="av">荷</div>
+    <div class="uname">荷宝</div>
+    <span class="ulevel">新人</span>
+    <table class="ustat-table">
+      <tr><td>注册时间</td><td>11个月前</td></tr>
+      <tr><td>发帖数</td><td>4</td></tr>
+      <tr><td>最后登录</td><td>6个月前</td></tr>
+      <tr><td>所在版块</td><td>凹分心得</td></tr>
+    </table>
+    <div class="ubio">高中生 / 学美术<br>凌晨在线</div>
+  </div>
+
+  <div class="main-panel">
+    <div class="panel-block">
+      <div class="panel-title">全部发帖（4）</div>
+      <a class="post-stub" href="forum_p08d.html">
+        <span class="ps-icon">📄</span>
+        <div>
+          <div class="ps-title">凹分第18天，今天又凌晨一点多打完了</div>
+          <div class="ps-meta">凹分心得 · 9个月前 · 5条回复</div>
+        </div>
+      </a>
+      <a class="post-stub" href="forum_p08e.html">
+        <span class="ps-icon">📄</span>
+        <div>
+          <div class="ps-title">今天美术老师说我最近状态不对</div>
+          <div class="ps-meta">综合讨论区 · 10个月前 · 3条回复</div>
+        </div>
+      </a>
+      <div class="post-stub" style="cursor:default;">
+        <span class="ps-icon">📄</span>
+        <div>
+          <div class="ps-title" style="color:#bbb;">跟着攻略做的</div>
+          <div class="ps-meta">凹分心得 · 8个月前 · 已设为仅自己可见</div>
+        </div>
+      </div>
+      <div class="post-stub" style="cursor:default;">
+        <span class="ps-icon">📄</span>
+        <div>
+          <div class="ps-title" style="color:#bbb;">[已删除]</div>
+          <div class="ps-meta">综合讨论区 · 7个月前</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

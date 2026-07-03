@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凹分日志 Vol.最终 - shisan_gaming - 抖音</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#161823;color:#e8e8e8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;}
+a{color:#e8e8e8;text-decoration:none;}
+
+/* 顶栏 */
+.dy-header{position:sticky;top:0;z-index:100;background:#161823;border-bottom:1px solid #222536;display:flex;align-items:center;padding:0 24px;height:50px;gap:24px;}
+.dy-logo{font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.dy-search-bar{flex:1;max-width:360px;display:flex;align-items:center;background:#2a2b3a;border:1px solid #333448;border-radius:4px;overflow:hidden;}
+.dy-search-bar input{background:transparent;border:none;color:#ccc;padding:7px 12px;font-size:13px;font-family:inherit;flex:1;outline:none;}
+.dy-search-bar input::placeholder{color:#556;}
+.dy-search-bar .search-btn{padding:7px 14px;background:transparent;border:none;color:#999;cursor:pointer;font-size:13px;}
+.dy-nav{display:flex;gap:4px;margin-left:auto;}
+.dy-nav a{padding:6px 14px;font-size:13px;color:#999;border-radius:4px;}
+.dy-nav a:hover{background:#222536;}
+.dy-nav a.active{color:#fe2c55;}
+
+/* 视频页布局 */
+.video-page{max-width:1000px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 360px;gap:24px;}
+
+/* 左：视频 + 信息 */
+.video-main{}
+.video-player{background:#0d0e14;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;}
+.video-player .play-area{color:#555;font-size:13px;text-align:center;}
+.video-player .play-icon{font-size:48px;color:#333;display:block;margin-bottom:8px;}
+.video-player .duration{position:absolute;bottom:10px;right:12px;font-size:11px;color:#888;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:3px;}
+.video-info{margin-bottom:14px;}
+.video-title{font-size:15px;font-weight:bold;color:#e8e8e8;margin-bottom:8px;line-height:1.5;}
+.video-meta{font-size:12px;color:#666;margin-bottom:10px;}
+.video-desc{font-size:13px;color:#aaa;line-height:1.75;white-space:pre-wrap;}
+.video-desc .tag{color:#1bc;margin-right:4px;}
+.video-actions{display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid #222536;}
+.action-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:#888;cursor:pointer;padding:4px 10px;border-radius:4px;}
+.action-btn:hover{background:#222536;color:#ccc;}
+
+/* 作者栏 */
+.video-author{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #222536;margin-bottom:14px;}
+.author-av{width:42px;height:42px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;color:#fff;flex-shrink:0;}
+.author-info .name{font-size:14px;font-weight:bold;color:#e8e8e8;}
+.author-info .sub{font-size:11px;color:#666;margin-top:2px;}
+.follow-btn{margin-left:auto;padding:5px 16px;background:transparent;border:1px solid #fe2c55;color:#fe2c55;font-size:12px;border-radius:2px;cursor:pointer;font-family:inherit;}
+
+/* 右：评论区 */
+.comment-panel{}
+.comment-header{font-size:14px;font-weight:bold;color:#e8e8e8;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #222536;}
+.comment-input{display:flex;gap:8px;margin-bottom:18px;}
+.comment-input input{flex:1;background:#2a2b3a;border:1px solid #333448;color:#ccc;padding:8px 12px;font-size:12px;font-family:inherit;border-radius:4px;outline:none;}
+.comment-input button{padding:8px 14px;background:#fe2c55;border:none;color:#fff;font-size:12px;cursor:pointer;border-radius:4px;font-family:inherit;white-space:nowrap;}
+.comment-item{display:flex;gap:10px;margin-bottom:18px;}
+.comment-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;}
+.comment-body{flex:1;min-width:0;}
+.comment-name{font-size:12px;font-weight:bold;color:#ccc;margin-bottom:4px;}
+.comment-text{font-size:13px;color:#aaa;line-height:1.7;}
+.comment-foot{font-size:11px;color:#555;margin-top:5px;display:flex;gap:12px;}
+.comment-foot span{cursor:pointer;}
+.comment-foot span:hover{color:#888;}
+.comment-pinned{display:inline-block;font-size:10px;background:#fe2c55;color:#fff;padding:1px 5px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+</style>
+</head>
+<body>
+
+<div class="dy-header">
+  <div class="dy-logo">抖音</div>
+  <div class="dy-search-bar">
+    <input type="text" placeholder="搜索视频、用户…">
+    <button class="search-btn">搜索</button>
+  </div>
+  <div class="dy-nav">
+    <a href="#">首页</a>
+    <a href="#">热榜</a>
+    <a href="#">直播</a>
+    <a href="#">关注</a>
+  </div>
+</div>
+
+<div class="video-page">
+  <!-- 左列：视频 + 信息 -->
+  <div class="video-main">
+    <div class="video-player">
+      <div class="play-area">
+        <span class="play-icon">▶</span>
+        <span>[直播录播 · 时长 1:47:08]</span>
+      </div>
+      <div class="duration">1:47:08</div>
+    </div>
+
+    <div class="video-author">
+      <div class="author-av">十</div>
+      <div class="author-info">
+        <div class="name">十三</div>
+        <div class="sub">@shisan_gaming &nbsp;·&nbsp; 3.2万粉丝</div>
+      </div>
+      <button class="follow-btn">+ 关注</button>
+    </div>
+
+    <div class="video-info">
+      <div class="video-title">凹分日志 Vol.最终 — 今晚拿到了历史最高分</div>
+      <div class="video-meta">3个月前 · 直播录播 · 1.4万播放</div>
+      <div class="video-desc">连续17天凌晨打到现在，今晚结束了。
+
+分数不说，规则三。
+
+感谢所有陪过来的朋友，尤其是从一开始就知道我在做什么的那位。你懂的。
+
+<span class="tag">#分野竞技</span> <span class="tag">#凹分</span> <span class="tag">#历史最高分</span></div>
+    </div>
+
+    <div class="video-actions">
+      <div class="action-btn">♡ 3,241</div>
+      <div class="action-btn">💬 评论 87</div>
+      <div class="action-btn">↗ 分享 156</div>
+      <div class="action-btn">⊕ 收藏</div>
+    </div>
+  </div>
+
+  <!-- 右列：评论 -->
+  <div class="comment-panel">
+    <div class="comment-header">评论 87</div>
+    <div class="comment-input">
+      <input type="text" placeholder="发一条友善的评论…">
+      <button>发布</button>
+    </div>
+
+    <!-- 置顶评论 -->
+    <div class="comment-item">
+      <div class="comment-av" style="background:#2a6a9a;">十</div>
+      <div class="comment-body">
+        <div class="comment-name">十三 <span class="comment-pinned">置顶</span></div>
+        <div class="comment-text">谢谢大家。规则九现在生效了，我已经把攻略发给了一个人。</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 412</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#3a7a4a;">然</div>
+      <div class="comment-body">
+        <div class="comment-name">然然</div>
+        <div class="comment-text">工作室这边版权方向今天才谈完，今晚闲一点，开着直播看看。最近在接几个游戏配乐的项目，混音室新设备调好了，录出来的东西终于有样子了。这个游戏我也在玩，分数不高。</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 14</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#3a7a4a;">然</div>
+      <div class="comment-body">
+        <div class="comment-name">然然</div>
+        <div class="comment-text">恭喜创历史。那段游戏里的对话是我没错，就是有点没想到真的会触发。你玩音乐可以来聊聊，网易云找我。</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 78</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#6a3a7a;">星</div>
+      <div class="comment-body">
+        <div class="comment-name">星期五想睡觉</div>
+        <div class="comment-text">然然是谁，在游戏里有对话？？</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 23</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#2a6a9a;">十</div>
+      <div class="comment-body">
+        <div class="comment-name">十三</div>
+        <div class="comment-text">朋友，你自己搜就好了。</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 156</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#4a4a4a;">幻</div>
+      <div class="comment-body">
+        <div class="comment-name">幻境中的旅客</div>
+        <div class="comment-text">17天凌晨坚持打，主播真是执着</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 34</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#7a4a3a;">舰</div>
+      <div class="comment-body">
+        <div class="comment-name">三号舰长</div>
+        <div class="comment-text">来了来了，我看直播记录没看清那段，现在来录播找答案了</div>
+        <div class="comment-foot"><span>3个月前</span><span>♡ 8</span></div>
+      </div>
+    </div>
+    <div class="comment-item">
+      <div class="comment-av" style="background:#7a4a3a;">舰</div>
+      <div class="comment-body">
+        <div class="comment-name">三号舰长</div>
+        <div class="comment-text">？？？<p><a href="news_shisan.html">分野竞技知名主播"十三"突然停播，粉丝称最后一场"状态明显不对"</a></div>
+        <div class="comment-foot"><span>2个月前</span><span>♡ 8</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:20px;font-size:12px;color:#3a3d55;border-top:1px solid #1c1e2b;margin-top:10px;">
+  <a href="douyin_d01.html" style="color:#2b5cad;">← 返回 @shisan_gaming 主页</a>
+</div>
+
+</body>
+</html>

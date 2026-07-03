@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于凹分的一些观察 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#3a3a5a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#000000;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body .divider{border:none;border-top:1px solid #eee;margin:14px 0;}
+.post-body .rule{margin-bottom:14px;}
+.post-body .rule-title{font-weight:bold;margin-bottom:4px;}
+.post-body .archive-note{font-size:11px;color:#aaa;border-top:1px solid #e8e8e0;padding-top:12px;margin-top:12px;}
+.post-footer-bar{padding:8px 12px;border-top:1px solid #f0f0ea;font-size:11px;color:#999;display:flex;gap:14px;background:#fafafa;}
+.post-footer-bar a{color:#2b5cad;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+.sr-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:999;}
+.sr-box{background:#f5f5f0;border:1px solid #c0c0b8;padding:26px 34px;max-width:360px;width:90%;text-align:center;}
+.sr-box .sr-t{font-size:14px;color:#444;margin-bottom:8px;}
+.sr-box .sr-h{font-size:11px;color:#888;margin-bottom:18px;line-height:1.7;}
+.sr-box button{background:#1e3858;color:#fff;border:none;padding:5px 22px;cursor:pointer;font-size:12px;font-family:inherit;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 9 */
+body{background:#ccccc6}
+.header{background:#001434}
+a{color:#073889}
+a:visited{color:#441144}
+.topbar{background:#b0b0a8}
+.breadcrumb{background:#ccccc6}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#dbdbdb}
+.post-author{background:#d6d6d4}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#c4c4bc}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#acaca4}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p01.html">综合讨论区</a><span class="sep">›</span>关于凹分的一些观察
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      关于凹分的一些观察（原帖存档）
+    </div>
+    <div class="post">
+      <div class="post-author">
+        <div class="av">仟</div>
+        <span class="uname"><a href="#">仟歌</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：4年前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>1楼 · 4年前 · 凌晨 02:38</span>
+          <span><a href="#">引用</a> · <a href="#">举报</a></span>
+        </div>
+        <div class="post-body">
+          <p>发现了一些规律，记录一下。不确定有没有意义，先写出来。</p>
+          <p>任何在意义上的获得都会有其<span style="color:#111111;">等价</span>的代价。这不是诅咒，是结构。游戏分数也不例外。</p>
+
+          <hr class="divider">
+
+          <div class="rule">
+            <div class="rule-title">【第零条】</div>
+            分不是白来的。你得到的每一分，都有来处，也都有去处。
+          </div>
+
+          <div class="rule">
+            <div class="rule-title">【第一条】</div>
+            连续七天，每天在凌晨十二点到两点之间至少打一局。不能补，错过就要重新计算。
+          </div>
+
+          <div class="rule">
+            <div class="rule-title">【第二条】</div>
+            每局开始之前，在心里过一遍今天接触过的人，最多三个。
+          </div>
+
+          <div class="rule">
+            <div class="rule-title">【第三条】</div>
+            拿到当日最高分之后，不数局数，不截图，不对任何人说出你的具体分数。
+          </div>
+
+          <hr class="divider">
+
+          <p>这套方法不是我想出来的，我只是第一个把它写下来的人。</p>
+          <p>写完之后我回头看，觉得有些句子不像是我写的。不是字迹不像——字是我打的。是语气不像。有些规则读起来像是另一个人借了我的手，把话放在了帖子里。</p>
+          <p>如果后续有人想到新的补充，可以跟帖。但我有一个直觉：你不会是"想到"的。你会觉得它们是自己来的。就像我一样。</p>
+          <p>我不知道最早是谁想到的。我只是接住了它。</p>
+
+          <div class="archive-note">
+            ▸ 此帖由系统自动归档。原帖发布于论坛早期版本，部分格式可能与当前版本不一致。<br>
+            ▸ 发帖人最后登录时间：3年前。
+          </div>
+        </div>
+        <div class="post-footer-bar">
+          <a href="forum_p11a.html">查看跟帖记录（48条）</a>
+          <span>·</span>
+          <a href="forum_p11b.html">查看楼主草稿</a>
+        </div>
+      </div>
+    </div>
+    <div class="thread-ops">
+      <a href="forum_p11a.html">查看全部 48 条回复</a>
+      <span style="margin-left:auto;color:#bbb;">浏览：3,412 · 最后回复：11个月前</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

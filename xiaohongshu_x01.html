@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>荷宝 - 小红书</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  background: #fff;
+  color: #333;
+  font-family: "Microsoft YaHei", PingFang SC, "SimSun", sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { text-decoration: none; color: inherit; }
+
+/* 顶栏 */
+.xhs-header {
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky; top: 0; z-index: 100;
+}
+.xhs-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 24px; height: 52px;
+  display: flex; align-items: center; gap: 20px;
+}
+.xhs-logo {
+  font-size: 20px; font-weight: 900;
+  color: #ff2442; letter-spacing: -0.5px; flex-shrink: 0;
+}
+.xhs-search {
+  flex: 1; max-width: 300px;
+  display: flex; align-items: center;
+  border: 1px solid #f0f0f0; border-radius: 16px;
+  padding: 0 12px; height: 34px; gap: 6px;
+  background: #f8f8f8;
+}
+.xhs-search input {
+  flex: 1; background: none; border: none; outline: none;
+  font-size: 13px; color: #666; font-family: inherit;
+}
+.xhs-search input::placeholder { color: #bbb; }
+.xhs-search span { font-size: 13px; color: #bbb; }
+.xhs-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.xhs-nav a { font-size: 13px; color: #999; padding: 6px 10px; }
+.xhs-nav a:hover { color: #ff2442; }
+.xhs-nav .xhs-login {
+  background: #ff2442; color: #fff;
+  padding: 6px 16px; border-radius: 16px; font-size: 13px;
+}
+.xhs-nav .xhs-login:hover { background: #e81e3a; }
+
+/* 个人信息区 */
+.profile-wrap {
+  max-width: 900px; margin: 0 auto; padding: 32px 24px 0;
+}
+.profile-top {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding-bottom: 24px; border-bottom: 1px solid #f5f5f5;
+}
+.avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: #f5dede;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: #cc8888; font-weight: bold;
+  flex-shrink: 0;
+}
+.profile-info { flex: 1; }
+.p-name {
+  font-size: 20px; font-weight: bold; color: #1a1a1a;
+  margin-bottom: 4px;
+}
+.p-uid { font-size: 12px; color: #bbb; margin-bottom: 8px; }
+.p-bio { font-size: 13px; color: #999; line-height: 1.7; margin-bottom: 16px; }
+.p-stats { display: flex; gap: 24px; }
+.p-stat { text-align: center; }
+.p-stat-num { font-size: 17px; font-weight: bold; color: #1a1a1a; }
+.p-stat-label { font-size: 11px; color: #bbb; margin-top: 2px; }
+.follow-btn {
+  flex-shrink: 0; align-self: flex-start; margin-top: 6px;
+  padding: 8px 24px; background: #ff2442;
+  color: #fff; font-size: 14px; font-weight: bold;
+  border: none; border-radius: 20px; cursor: default;
+}
+
+/* Tab */
+.tabs-wrap {
+  max-width: 900px; margin: 0 auto; padding: 0 24px;
+  display: flex; border-bottom: 1px solid #f5f5f5;
+}
+.tabs-wrap a {
+  padding: 14px 20px; font-size: 14px; color: #bbb;
+  position: relative;
+}
+.tabs-wrap a.active { color: #1a1a1a; font-weight: bold; }
+.tabs-wrap a.active::after {
+  content: '';
+  position: absolute; bottom: 0; left: 20px; right: 20px;
+  height: 2px; background: #ff2442;
+}
+.tabs-wrap a:hover { color: #333; }
+
+/* 笔记网格 */
+.notes-wrap {
+  max-width: 900px; margin: 0 auto; padding: 16px 24px 48px;
+}
+.note-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.note-card {
+  border-radius: 10px; overflow: hidden;
+  background: #fff; border: 1px solid #f0f0f0;
+}
+.note-card:hover { border-color: #e0e0e0; }
+.note-card.clickable { cursor: pointer; }
+.note-cover {
+  aspect-ratio: 3 / 4;
+  background: #f5f5f5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #ccc; position: relative;
+}
+.note-cover.warm { background: #f8f0ec; }
+.note-cover.chat { background: #f0f4f8; }
+.note-cover-label {
+  font-size: 11px; color: #ddd; text-align: center; padding: 0 10px;
+      max-width: 100%;
+    overflow: hidden; /* 隐藏溢出内容 */
+}
+.note-cover-label img {
+    max-width: 100%;
+    height: auto; /* 保持比例 */
+    display: block; /* 去除图片底部间隙 */
+}
+.note-cover .tag-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(0,0,0,.22); color: #fff;
+  font-size: 10px; padding: 2px 7px; border-radius: 10px;
+}
+.note-body { padding: 10px 12px 12px; }
+.note-title {
+  font-size: 13px; color: #333; line-height: 1.5; margin-bottom: 8px;
+}
+.note-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.note-author { font-size: 11px; color: #bbb; display: flex; align-items: center; gap: 5px; }
+.note-author .mini-avatar {
+  width: 18px; height: 18px; border-radius: 50%; background: #f5dede;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #cc8888;
+}
+.note-likes { font-size: 11px; color: #bbb; display: flex; align-items: center; gap: 3px; }
+
+/* 返回 */
+.back-row {
+  text-align: center; padding: 14px;
+  border-top: 1px solid #f5f5f5;
+  font-size: 12px; color: #ddd;
+}
+.back-row a { color: #2b5cad; }
+.back-row a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="xhs-header">
+  <div class="xhs-header-inner">
+    <div class="xhs-logo">小红书</div>
+    <div class="xhs-search">
+      <span>⌕</span>
+      <input type="text" placeholder="搜索…" readonly>
+    </div>
+    <div class="xhs-nav">
+      <a href="#">首页</a>
+      <a href="#">发现</a>
+      <a href="#">消息</a>
+      <a href="#" class="xhs-login">登录</a>
+    </div>
+  </div>
+</div>
+
+<!-- 个人信息 -->
+<div class="profile-wrap">
+  <div class="profile-top">
+    <div class="avatar">荷</div>
+    <div class="profile-info">
+      <div class="p-name">荷宝</div>
+      <div class="p-uid">小红书号：hebao_gamer</div>
+      <div class="p-bio">游戏日常 · 高二 · 随缘更新</div>
+      <div class="p-stats">
+        <div class="p-stat">
+          <div class="p-stat-num">89</div>
+          <div class="p-stat-label">关注</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">142</div>
+          <div class="p-stat-label">粉丝</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">523</div>
+          <div class="p-stat-label">获赞与收藏</div>
+        </div>
+      </div>
+    </div>
+    <button class="follow-btn">关注</button>
+  </div>
+</div>
+
+<!-- Tab -->
+<div class="tabs-wrap">
+  <a href="#" class="active">笔记&nbsp;<span style="font-size:12px;font-weight:normal;color:#bbb;">37</span></a>
+  <a href="#">收藏</a>
+  <a href="xiaohongshu_x06.html" style="color:#ccc;">草稿&nbsp;<span style="font-size:11px;color:#e03a5c;">1</span></a>
+</div>
+
+<!-- 笔记网格 -->
+<div class="notes-wrap">
+  <div class="note-grid">
+
+    <!-- X02 游戏攻略帖 -->
+    <a class="note-card clickable" href="xiaohongshu_x02.html">
+      <div class="note-cover">
+        <div class="note-cover-label"><img src="xiaohongshu_x02_1.png"/></div>
+        <span class="tag-badge">攻略</span>
+      </div>
+      <div class="note-body">
+        <div class="note-title">分野竞技攻略｜萌新到钻石我用了三个月</div>
+        <div class="note-footer">
+          <div class="note-author">
+            <div class="mini-avatar">荷</div>
+            荷宝
+          </div>
+          <div class="note-likes">♡ 24</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- X05 cos合影帖 -->
+    <a class="note-card clickable" href="xiaohongshu_x05.html">
+      <div class="note-cover" style="background:#f5eef5;">
+        <div class="note-cover-label"><img src="xiaohongshu_x03_1.png"/></div>
+        <span class="tag-badge">cos</span>
+      </div>
+      <div class="note-body">
+        <div class="note-title">和游戏圈前辈第一次线下！一起出cos</div>
+        <div class="note-footer">
+          <div class="note-author">
+            <div class="mini-avatar">荷</div>
+            荷宝
+          </div>
+          <div class="note-likes">♡ 312</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- X03 星座聊天帖（主线索） -->
+    <a class="note-card clickable" href="xiaohongshu_x03.html">
+      <div class="note-cover chat">
+        <div class="note-cover-label"><img src="xiaohongshu_x03_2.png"/></div>
+      </div>
+      <div class="note-body">
+        <div class="note-title">和游戏圈认识的一个前辈聊了一晚上星座</div>
+        <div class="note-footer">
+          <div class="note-author">
+            <div class="mini-avatar">荷</div>
+            荷宝
+          </div>
+          <div class="note-likes">♡ 47</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- X04 日常帖 1 -->
+    <a class="note-card clickable" href="xiaohongshu_x04.html">
+      <div class="note-cover warm">
+        <div class="note-cover-label">[日常照片]</div>
+      </div>
+      <div class="note-body">
+        <div class="note-title">今日份的快乐 打游戏+好吃的</div>
+        <div class="note-footer">
+          <div class="note-author">
+            <div class="mini-avatar">荷</div>
+            荷宝
+          </div>
+          <div class="note-likes">♡ 31</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- X04 日常帖 2 -->
+    <a class="note-card clickable" href="xiaohongshu_x04.html">
+      <div class="note-cover">
+        <div class="note-cover-label">[日常照片]</div>
+      </div>
+      <div class="note-body">
+        <div class="note-title">一些日常碎片 好多人问我游戏id是多少</div>
+        <div class="note-footer">
+          <div class="note-author">
+            <div class="mini-avatar">荷</div>
+            荷宝
+          </div>
+          <div class="note-likes">♡ 18</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="forum_p08.html">← 返回论坛 · 荷宝相关帖子</a>
+</div>
+
+</body>
+</html>

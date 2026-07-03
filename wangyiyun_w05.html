@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一个人。 - 内部人员 的歌单 - 网易云音乐</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#1a1a1a;color:#dadada;font-family:"Microsoft YaHei","微软雅黑","SimSun",sans-serif;line-height:1.5;min-height:100vh;padding-bottom:62px;}
+a{text-decoration:none;color:inherit;}
+
+.wy-header{background:#242424;border-bottom:1px solid #2e2e2e;height:50px;display:flex;align-items:center;position:sticky;top:0;z-index:100;}
+.wy-header-inner{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:0;width:100%;}
+.wy-logo{font-size:16px;font-weight:bold;color:#cc0000;letter-spacing:1px;margin-right:28px;flex-shrink:0;}
+.wy-nav{display:flex;flex:1;}
+.wy-nav a{padding:0 14px;height:50px;display:flex;align-items:center;font-size:12px;color:#888;}
+.wy-nav a:hover{color:#ddd;}
+.wy-nav a.active{color:#fff;border-bottom:2px solid #cc0000;}
+.wy-header-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.wy-search-box{display:flex;align-items:center;background:#333;border-radius:2px;padding:0 10px;height:28px;gap:6px;width:200px;}
+.wy-search-box input{flex:1;background:none;border:none;outline:none;font-size:12px;color:#aaa;font-family:inherit;}
+.wy-search-box input::placeholder{color:#555;}
+.wy-search-box span{font-size:12px;color:#555;}
+.wy-login-btn{font-size:12px;color:#cc0000;border:1px solid #cc0000;padding:4px 12px;border-radius:2px;white-space:nowrap;}
+
+.main-content{max-width:980px;margin:0 auto;padding:24px 20px;}
+
+/* 歌单头部 */
+.pl-header{display:flex;gap:28px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid #2a2a2a;margin-bottom:24px;}
+.pl-cover{width:180px;height:180px;flex-shrink:0;background:#1c2a1c;display:flex;align-items:center;justify-content:center;font-size:60px;color:#2a4a2a;}
+.pl-meta{flex:1;}
+.pl-type{font-size:11px;background:#cc0000;color:#fff;padding:2px 7px;border-radius:2px;display:inline-block;margin-bottom:10px;}
+.pl-name{font-size:24px;font-weight:bold;color:#fff;margin-bottom:14px;line-height:1.3;}
+.pl-creator{font-size:13px;color:#888;margin-bottom:8px;}
+.pl-creator a{color:#cc0000;}
+.pl-time{font-size:12px;color:#555;margin-bottom:14px;}
+.pl-desc{font-size:13px;color:#666;line-height:1.8;max-width:480px;border-left:2px solid #333;padding-left:12px;}
+.pl-actions{display:flex;gap:12px;margin-top:18px;}
+.pl-btn{padding:7px 20px;font-size:12px;border:none;border-radius:2px;cursor:default;font-family:inherit;}
+.pl-btn.primary{background:#cc0000;color:#fff;}
+.pl-btn.secondary{background:transparent;border:1px solid #444;color:#888;}
+
+/* 歌曲列表 */
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+.section-title{font-size:16px;font-weight:bold;color:#fff;}
+.section-sub{font-size:12px;color:#555;}
+
+.song-list{margin-top:2px;}
+.song-list-header{display:flex;align-items:center;padding:6px 10px;border-bottom:1px solid #2a2a2a;font-size:11px;color:#555;}
+.song-list-header .s-idx{width:36px;text-align:center;}
+.song-list-header .s-name{flex:1;}
+.song-list-header .s-artist{width:180px;}
+.song-list-header .s-dur{width:60px;text-align:right;}
+.song-list-header .s-time{width:120px;text-align:right;padding-right:10px;}
+
+.song-row{display:flex;align-items:center;padding:0 10px;height:52px;border-bottom:1px solid #222;cursor:default;}
+.song-row:hover{background:#222;}
+.song-row.clickable{cursor:pointer;}
+.song-row:last-child{border-bottom:none;}
+.song-row .s-idx{width:36px;text-align:center;color:#555;font-size:13px;flex-shrink:0;}
+.song-row:hover .s-idx .play-icon{display:inline;}
+.song-row:hover .s-idx .num{display:none;}
+.play-icon{display:none;color:#cc0000;}
+.song-row .s-cover{width:40px;height:40px;background:#2a2a2a;margin-right:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#444;}
+.song-row .s-info{flex:1;min-width:0;}
+.song-row .s-title{font-size:14px;color:#ddd;}
+.song-row.odd-mark .s-title{color:#8a5a5a;}
+.song-row .s-artist-txt{font-size:12px;color:#555;margin-top:2px;}
+.song-row .s-artist-txt a{color:#555;}
+.song-row .s-artist-txt a:hover{color:#cc0000;}
+.song-row .s-actions{display:none;gap:12px;margin-right:14px;}
+.song-row:hover .s-actions{display:flex;}
+.s-actions span{font-size:12px;color:#555;}
+.s-actions span:hover{color:#cc0000;}
+.song-row .s-dur{width:60px;text-align:right;font-size:12px;color:#555;flex-shrink:0;}
+.song-row .s-time{width:120px;text-align:right;padding-right:10px;font-size:11px;color:#555;flex-shrink:0;}
+.s-time.odd{color:#8a5a5a;}
+
+/* 评论区 */
+.comment-divider{margin:28px 0 16px;border-top:1px solid #2a2a2a;padding-top:18px;}
+.comment-title{font-size:15px;font-weight:bold;color:#ccc;margin-bottom:14px;}
+.comment-item{display:flex;gap:12px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #222;}
+.comment-item:last-child{border-bottom:none;}
+.c-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;color:#fff;}
+.c-body{flex:1;}
+.c-name{font-size:12px;color:#888;margin-bottom:5px;}
+.c-text{font-size:13px;color:#aaa;line-height:1.8;}
+.c-foot{font-size:11px;color:#444;margin-top:6px;display:flex;gap:14px;}
+
+.back-row{text-align:center;padding:14px;border-top:1px solid #2a2a2a;font-size:12px;color:#3a3a3a;margin-top:10px;}
+.back-row a{color:#2b5cad;}
+.back-row a:hover{text-decoration:underline;}
+
+/* 底部播放器 */
+.wy-player{position:fixed;bottom:0;left:0;right:0;height:62px;background:#2a2a2a;border-top:1px solid #3a3a3a;display:flex;align-items:center;padding:0 20px;gap:16px;z-index:200;}
+.player-cover{width:42px;height:42px;background:#1c2a1c;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#2a4a2a;}
+.player-info{flex-shrink:0;}
+.player-song{font-size:13px;color:#ddd;}
+.player-artist{font-size:11px;color:#666;margin-top:2px;}
+.player-controls{display:flex;align-items:center;gap:18px;margin:0 auto;}
+.player-controls .ctrl{font-size:18px;color:#888;cursor:default;}
+.player-controls .ctrl-play{font-size:26px;color:#ddd;}
+.player-progress{flex:1;max-width:400px;display:flex;align-items:center;gap:10px;}
+.progress-bar{flex:1;height:3px;background:#3a3a3a;border-radius:2px;position:relative;}
+.progress-fill{width:22%;height:100%;background:#cc0000;border-radius:2px;}
+.progress-dot{position:absolute;top:50%;right:78%;transform:translateY(-50%);width:10px;height:10px;background:#ddd;border-radius:50%;margin-right:-5px;}
+.player-time{font-size:11px;color:#555;white-space:nowrap;flex-shrink:0;}
+.player-right{display:flex;align-items:center;gap:14px;}
+.player-right span{font-size:14px;color:#666;cursor:default;}
+.volume-bar{width:64px;height:3px;background:#3a3a3a;border-radius:2px;}
+.volume-fill{width:70%;height:100%;background:#555;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="wy-header">
+  <div class="wy-header-inner">
+    <div class="wy-logo">网易云音乐</div>
+    <nav class="wy-nav">
+      <a href="#">发现音乐</a>
+      <a href="#">播客</a>
+      <a href="#">音乐人</a>
+      <a href="#">商城</a>
+      <a href="#">云村</a>
+    </nav>
+    <div class="wy-header-right">
+      <div class="wy-search-box">
+        <span>⌕</span>
+        <input type="text" placeholder="搜索音乐、歌手…" readonly>
+      </div>
+      <a href="#" class="wy-login-btn">登录</a>
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <!-- 歌单头部 -->
+  <div class="pl-header">
+    <div class="pl-cover">♫</div>
+    <div class="pl-meta">
+      <div class="pl-type">歌单</div>
+      <div class="pl-name">第一个人。</div>
+      <div class="pl-creator">创建者：<a href="wangyiyun_w04.html">内部人员</a></div>
+      <div class="pl-time">创建于 6个月前 &nbsp;·&nbsp; 最后更新：6个月前 &nbsp;·&nbsp; 播放 847 次</div>
+      <div class="pl-desc">如果每一分都有来处，那第一个得到这分数的人，他得到了什么，又失去了什么。<br><br>我不认识他。但分不是白来的，这一点他早就知道了。<br><br>——写给一个想法本来就在那里的人。</div>
+      <div class="pl-actions">
+        <button class="pl-btn primary">▶ 播放全部</button>
+        <button class="pl-btn secondary">♡ 收藏</button>
+        <button class="pl-btn secondary">↑ 分享</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 歌曲列表 -->
+  <div class="section-header">
+    <div class="section-title">歌曲列表</div>
+    <div class="section-sub">7 首</div>
+  </div>
+
+  <div class="song-list">
+    <div class="song-list-header">
+      <span class="s-idx">#</span>
+      <span style="width:40px;margin-right:14px;"></span>
+      <span class="s-name">歌曲</span>
+      <span class="s-artist">歌手</span>
+      <span class="s-dur">时长</span>
+      <span class="s-time">添加时间</span>
+    </div>
+
+    <!-- 1 -->
+    <div class="song-row clickable" onclick="window.location.href='wangyiyun_w01.html'">
+      <div class="s-idx"><span class="num">1</span><span class="play-icon">▶</span></div>
+      <div class="s-cover">[封面]</div>
+      <div class="s-info">
+        <div class="s-title">负空间</div>
+        <div class="s-artist-txt"><a href="wangyiyun_w01.html">然然</a></div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">04:05</div>
+      <div class="s-time">6个月前</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="song-row">
+      <div class="s-idx"><span class="num">2</span><span class="play-icon">▶</span></div>
+      <div class="s-cover">[封面]</div>
+      <div class="s-info">
+        <div class="s-title">等待触发</div>
+        <div class="s-artist-txt">ambient loop 002</div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">07:41</div>
+      <div class="s-time">6个月前</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="song-row odd-mark">
+      <div class="s-idx"><span class="num">3</span><span class="play-icon">▶</span></div>
+      <div class="s-cover" style="background:#1a2018;">[?]</div>
+      <div class="s-info">
+        <div class="s-title">空字段</div>
+        <div class="s-artist-txt">内部人员</div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">03:18</div>
+      <div class="s-time s-time odd">凌晨 02:11</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="song-row">
+      <div class="s-idx"><span class="num">4</span><span class="play-icon">▶</span></div>
+      <div class="s-cover">[封面]</div>
+      <div class="s-info">
+        <div class="s-title">门打开了</div>
+        <div class="s-artist-txt">（未知艺人）</div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">05:22</div>
+      <div class="s-time">6个月前</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="song-row clickable" onclick="window.location.href='wangyiyun_w01.html'">
+      <div class="s-idx"><span class="num">5</span><span class="play-icon">▶</span></div>
+      <div class="s-cover">[封面]</div>
+      <div class="s-info">
+        <div class="s-title">赛道</div>
+        <div class="s-artist-txt"><a href="wangyiyun_w01.html">然然</a></div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">03:21</div>
+      <div class="s-time">6个月前</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="song-row">
+      <div class="s-idx"><span class="num">6</span><span class="play-icon">▶</span></div>
+      <div class="s-cover">[封面]</div>
+      <div class="s-info">
+        <div class="s-title">连续七天</div>
+        <div class="s-artist-txt">ambient loop 009</div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">08:03</div>
+      <div class="s-time">6个月前</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="song-row clickable" onclick="window.location.href='wangyiyun_w03.html'">
+      <div class="s-idx"><span class="num">7</span><span class="play-icon">▶</span></div>
+      <div class="s-cover" style="background:#1a2030;">[?]</div>
+      <div class="s-info">
+        <div class="s-title">未命名</div>
+        <div class="s-artist-txt"><a href="wangyiyun_w01.html">然然</a> · 上传时间异常</div>
+      </div>
+      <div class="s-actions"><span>♡</span><span>↑</span><span>···</span></div>
+      <div class="s-dur">02:47</div>
+      <div class="s-time s-time odd">凌晨 1:32</div>
+    </div>
+
+  </div>
+
+  <!-- 评论区 -->
+  <div class="comment-divider">
+    <div class="comment-title">精彩评论 <span style="font-size:13px;color:#555;">(共 4 条)</span></div>
+
+    <div class="comment-item">
+      <div class="c-av" style="background:#1e3a5a;">然</div>
+      <div class="c-body">
+        <div class="c-name">然然</div>
+        <div class="c-text">我在这个歌单里。谢谢你把"负空间"放进来。</div>
+        <div class="c-foot"><span>6个月前</span><span>♡ 12</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="c-av" style="background:#2a4a2a;">衫</div>
+      <div class="c-body">
+        <div class="c-name">内部人员 <span style="font-size:10px;background:#444;color:#aaa;padding:1px 5px;border-radius:2px;margin-left:4px;vertical-align:middle;">创建者</span></div>
+        <div class="c-text">我知道。你做的那首"负空间"是这个歌单的起点。放进来是因为，我叫“衫田”，我一直想知道：如果那段对话没有被回滚，你会不会来找我。</div>
+        <div class="c-foot"><span>6个月前</span><span>♡ 8</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="c-av" style="background:#4a4a4a;">⊙</div>
+      <div class="c-body">
+        <div class="c-name" style="color:#555;">（已注销用户）</div>
+        <div class="c-text" style="color:#555;">分不是白来的。</div>
+        <div class="c-foot"><span>5个月前</span><span>♡ 31</span></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="back-row">
+  <a href="wangyiyun_w04.html">← 内部人员 的主页</a>
+  &nbsp;·&nbsp;
+  <a href="wangyiyun_w01.html">然然 的主页</a>
+</div>
+
+<!-- 底部播放器（静态） -->
+<div class="wy-player">
+  <div class="player-cover">[♫]</div>
+  <div class="player-info">
+    <div class="player-song">负空间</div>
+    <div class="player-artist">然然</div>
+  </div>
+  <div class="player-controls">
+    <span class="ctrl">⇄</span>
+    <span class="ctrl">⏮</span>
+    <span class="ctrl ctrl-play">⏸</span>
+    <span class="ctrl">⏭</span>
+    <span class="ctrl">↻</span>
+  </div>
+  <div class="player-progress">
+    <span class="player-time" style="color:#555;">00:54</span>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <span class="player-time">04:05</span>
+  </div>
+  <div class="player-right">
+    <span title="歌词">词</span>
+    <span title="音量">♪</span>
+    <div class="volume-bar"><div class="volume-fill"></div></div>
+  </div>
+</div>
+
+</body>
+</html>

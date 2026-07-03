@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>段位到瓶颈了 试试看这个方法 - shisan_gaming - 抖音</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#161823;color:#e8e8e8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;}
+a{color:#e8e8e8;text-decoration:none;}
+
+.dy-header{position:sticky;top:0;z-index:100;background:#161823;border-bottom:1px solid #222536;display:flex;align-items:center;padding:0 24px;height:50px;gap:24px;}
+.dy-logo{font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.dy-logo em{color:#fe2c55;font-style:normal;}
+.dy-search-bar{flex:1;max-width:360px;display:flex;align-items:center;background:#2a2b3a;border:1px solid #333448;border-radius:4px;overflow:hidden;}
+.dy-search-bar input{background:transparent;border:none;color:#ccc;padding:7px 12px;font-size:13px;font-family:inherit;flex:1;outline:none;}
+.dy-search-bar input::placeholder{color:#556;}
+.dy-search-bar .search-btn{padding:7px 14px;background:transparent;border:none;color:#999;cursor:pointer;font-size:13px;}
+.dy-nav{display:flex;gap:4px;margin-left:auto;}
+.dy-nav a{padding:6px 14px;font-size:13px;color:#999;border-radius:4px;}
+.dy-nav a:hover{background:#222536;}
+.dy-nav a.active{color:#fe2c55;}
+
+.video-page{max-width:1000px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 360px;gap:24px;}
+
+.video-main{}
+.video-player{background:#0d0e14;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;}
+.video-player .play-area{color:#555;font-size:13px;text-align:center;}
+.video-player .play-icon{font-size:48px;color:#333;display:block;margin-bottom:8px;}
+.video-player .duration{position:absolute;bottom:10px;right:12px;font-size:11px;color:#888;background:rgba(0,0,0,.5);padding:2px 6px;border-radius:3px;}
+.video-info{margin-bottom:14px;}
+.video-title{font-size:15px;font-weight:bold;color:#e8e8e8;margin-bottom:8px;line-height:1.5;}
+.video-meta{font-size:12px;color:#666;margin-bottom:10px;}
+.video-desc{font-size:13px;color:#aaa;line-height:1.75;white-space:pre-wrap;}
+.video-desc .tag{color:#1bc;margin-right:4px;}
+.video-actions{display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid #222536;}
+.action-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:#888;cursor:pointer;padding:4px 10px;border-radius:4px;}
+.action-btn:hover{background:#222536;color:#ccc;}
+
+.video-author{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #222536;margin-bottom:14px;}
+.author-av{width:42px;height:42px;border-radius:50%;background:#2a3a5a;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;color:#7ab4e0;flex-shrink:0;}
+.author-info .name{font-size:14px;font-weight:bold;color:#e8e8e8;}
+.author-info .sub{font-size:11px;color:#666;margin-top:2px;}
+.follow-btn{margin-left:auto;padding:5px 16px;background:transparent;border:1px solid #fe2c55;color:#fe2c55;font-size:12px;border-radius:2px;cursor:pointer;font-family:inherit;}
+
+.comment-panel{}
+.comment-header{font-size:14px;font-weight:bold;color:#e8e8e8;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #222536;}
+.comment-input{display:flex;gap:8px;margin-bottom:18px;}
+.comment-input input{flex:1;background:#2a2b3a;border:1px solid #333448;color:#ccc;padding:8px 12px;font-size:12px;font-family:inherit;border-radius:4px;outline:none;}
+.comment-input button{padding:8px 14px;background:#fe2c55;border:none;color:#fff;font-size:12px;cursor:pointer;border-radius:4px;font-family:inherit;white-space:nowrap;}
+.comment-item{display:flex;gap:10px;margin-bottom:18px;}
+.comment-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;}
+.comment-body{flex:1;min-width:0;}
+.comment-name{font-size:12px;font-weight:bold;color:#ccc;margin-bottom:4px;}
+.comment-text{font-size:13px;color:#aaa;line-height:1.7;}
+.comment-foot{font-size:11px;color:#555;margin-top:5px;display:flex;gap:12px;}
+.comment-foot span{cursor:pointer;}
+.comment-foot span:hover{color:#888;}
+.comment-pinned{display:inline-block;font-size:10px;background:#fe2c55;color:#fff;padding:1px 5px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+.comment-reply{margin-top:8px;padding:8px 10px;background:#1c1e2b;border-radius:4px;font-size:12px;color:#888;line-height:1.7;}
+
+.back-row{text-align:center;padding:14px;border-top:1px solid #222536;font-size:12px;color:#3a3d55;margin-top:24px;}
+.back-row a{color:#2b5cad;}
+.back-row a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="dy-header">
+  <div class="dy-logo"><em>抖</em>音</div>
+  <div class="dy-search-bar">
+    <input type="text" placeholder="搜索视频、用户…" readonly>
+    <button class="search-btn">搜索</button>
+  </div>
+  <div class="dy-nav">
+    <a href="#">首页</a>
+    <a href="#">热榜</a>
+    <a href="#">直播</a>
+    <a href="#">关注</a>
+  </div>
+</div>
+
+<div class="video-page">
+  <!-- 左列：视频 + 信息 -->
+  <div class="video-main">
+    <div class="video-player">
+      <div class="play-area">
+        <span class="play-icon">▶</span>
+        <span>[游戏录像 · 时长 05:34]</span>
+      </div>
+      <div class="duration">05:34</div>
+    </div>
+
+    <div class="video-author">
+      <div class="author-av">十</div>
+      <div class="author-info">
+        <div class="name">十三</div>
+        <div class="sub">@shisan_gaming &nbsp;·&nbsp; 3.2万粉丝</div>
+      </div>
+      <button class="follow-btn">+ 关注</button>
+    </div>
+
+    <div class="video-info">
+      <div class="video-title">段位到瓶颈了？试试这个方法——我连续做了30天，分数涨了40%</div>
+      <div class="video-meta">5个月前 · 游戏录像 · 3,881 播放</div>
+      <div class="video-desc">从三个月前开始跟一套规则做，今天是第30天，把数据截图都放视频里了。
+
+方法不是我想出来的，我也是跟着帖子学的。规则很奇怪，但是有效。
+
+详细规则在这里：分野竞技论坛，搜"凹分心得"置顶帖。
+
+<span class="tag">#分野竞技</span> <span class="tag">#凹分</span> <span class="tag">#方法论</span></div>
+    </div>
+
+    <div class="video-actions">
+      <div class="action-btn">♡ 892</div>
+      <div class="action-btn">💬 评论 34</div>
+      <div class="action-btn">↗ 分享 67</div>
+      <div class="action-btn">⊕ 收藏</div>
+    </div>
+  </div>
+
+  <!-- 右列：评论 -->
+  <div class="comment-panel">
+    <div class="comment-header">评论 34</div>
+    <div class="comment-input">
+      <input type="text" placeholder="发一条友善的评论…">
+      <button>发布</button>
+    </div>
+
+    <!-- 置顶评论：十三 -->
+    <div class="comment-item">
+      <div class="comment-av" style="background:#2a6a9a;">十</div>
+      <div class="comment-body">
+        <div class="comment-name">十三 <span class="comment-pinned">置顶</span></div>
+        <div class="comment-text">有人问规则完整版在哪：分野竞技论坛，搜那个帖子就有了。我是照着全部九条做的，这个视频只说了前五条。</div>
+        <div class="comment-foot"><span>5个月前</span><span>♡ 203</span></div>
+      </div>
+    </div>
+
+    <!-- 小月评论 -->
+    <div class="comment-item">
+      <div class="comment-av" style="background:#5a3a7a;">月</div>
+      <div class="comment-body">
+        <div class="comment-name">小月测评</div>
+        <div class="comment-text">你好，我是做游戏测评的，专门做数据分析类内容。看了你的视频，觉得这个方法值得系统测试一下。能私信我吗？想了解你记录的完整数据，以及那套规则的原始来源。</div>
+        <div class="comment-foot"><span>5个月前</span><span>♡ 41</span></div>
+        <!-- 十三的回复 -->
+        <div class="comment-reply">
+          <strong style="color:#ccc;">十三</strong> 回复：可以，私信过去了。<a href="douyin_d04.html">查看相关私信记录</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#4a7a4a;">舰</div>
+      <div class="comment-body">
+        <div class="comment-name">三号舰长</div>
+        <div class="comment-text">主播真的在做数据啊，我以为只是说说</div>
+        <div class="comment-foot"><span>5个月前</span><span>♡ 28</span></div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#6a4a2a;">中</div>
+      <div class="comment-body">
+        <div class="comment-name">中不中都要问_本人</div>
+        <div class="comment-text">主播你在视频里说的"分数不是白来的"是什么意思</div>
+        <div class="comment-foot"><span>5个月前</span><span>♡ 12</span></div>
+        <div class="comment-reply">
+          <strong style="color:#ccc;">十三</strong> 回复：字面意思。你跟着做就知道了。
+        </div>
+      </div>
+    </div>
+
+    <div class="comment-item">
+      <div class="comment-av" style="background:#3a5a7a;">风</div>
+      <div class="comment-body">
+        <div class="comment-name">风中浮尘</div>
+        <div class="comment-text">我也跟着做了，第7天开始有感觉了。凌晨打游戏有点上瘾</div>
+        <div class="comment-foot"><span>5个月前</span><span>♡ 56</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="douyin_d01.html">← 返回 @shisan_gaming 主页</a>
+  &nbsp;·&nbsp;
+  <a href="douyin_d04.html">查看相关私信记录</a>
+</div>
+
+</body>
+</html>

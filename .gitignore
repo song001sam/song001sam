@@ -1,0 +1,4 @@
+.reasonix/
+.playwright-mcp/
+tmp/
+*.zip

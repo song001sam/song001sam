@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分野竞技论坛</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  background: #f0f0ea;
+  color: #1a1a1a;
+  font-family: "Microsoft YaHei", "微软雅黑", Tahoma, "SimSun", sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { color: #2b5cad; text-decoration: none; }
+a:visited { color: #800080; }
+a:hover { text-decoration: underline; }
+
+/* 顶部用户信息栏 */
+.topbar {
+  background: #d4d4cc;
+  border-bottom: 1px solid #c4c4bc;
+  font-size: 11px;
+  color: #666;
+}
+.topbar-inner {
+  max-width: 980px; margin: 0 auto; padding: 4px 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.topbar a { color: #555; margin-left: 10px; }
+.topbar a:hover { text-decoration: underline; }
+
+/* 论坛头部 */
+.header { background: #1e3858; }
+.header-inner {
+  max-width: 980px; margin: 0 auto;
+  padding: 12px 12px 0;
+  display: flex; align-items: flex-end; gap: 16px;
+}
+.logo-block { padding-bottom: 10px; }
+.logo-block .logo {
+  font-size: 22px; font-weight: bold; color: #fff; letter-spacing: 1px;
+}
+.logo-block .logo .fy { color: #7eb8e8; }
+.logo-block .tagline { font-size: 11px; color: #5a8aac; margin-top: 2px; letter-spacing: 2px; }
+.header-search {
+  margin-left: auto; padding-bottom: 11px;
+  display: flex; align-items: center; gap: 6px;
+}
+.header-search input {
+  width: 220px; padding: 5px 8px;
+  border: 1px solid #2a5280; background: #162840;
+  color: #ccc; font-size: 12px; font-family: inherit;
+}
+.header-search input::placeholder { color: #486880; }
+.header-search button {
+  padding: 5px 14px; background: #2a5a96;
+  border: 1px solid #3a6aaa; color: #fff;
+  font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.header-search button:hover { background: #3a6aaa; }
+
+/* 导航栏 */
+.navbar { background: #162e48; border-top: 1px solid #0e2030; }
+.navbar-inner { max-width: 980px; margin: 0 auto; padding: 0 12px; display: flex; }
+.navbar a {
+  display: block; padding: 8px 14px;
+  font-size: 12px; color: #8ab0cc; text-decoration: none;
+  border-right: 1px solid #0e2030;
+}
+.navbar a:first-child { border-left: 1px solid #0e2030; }
+.navbar a:hover { background: #1e4068; color: #fff; text-decoration: none; }
+.navbar a.active { background: #f0f0ea; color: #1e3858; font-weight: bold; }
+
+/* 面包屑 */
+.breadcrumb { background: #e6e6e0; border-bottom: 1px solid #d0d0c8; }
+.breadcrumb-inner {
+  max-width: 980px; margin: 0 auto;
+  padding: 4px 12px; font-size: 11px; color: #888;
+}
+.breadcrumb-inner a { color: #2b5cad; }
+.breadcrumb-inner .sep { margin: 0 5px; color: #bbb; }
+
+/* 主容器 */
+.container {
+  max-width: 980px; margin: 10px auto;
+  padding: 0 12px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+
+/* 左侧边栏 */
+.sl { width: 155px; flex-shrink: 0; }
+.sl .box { background: #e8e8e0; border: 1px solid #d0d0c8; margin-bottom: 10px; }
+.sl .box-title {
+  background: #d0d0c8; padding: 5px 8px;
+  font-size: 12px; font-weight: bold; color: #333;
+  border-bottom: 1px solid #c0c0b8;
+}
+.sl .box a {
+  display: block; padding: 5px 8px;
+  font-size: 12px; color: #2b5cad;
+  border-bottom: 1px solid #dededd;
+}
+.sl .box a:last-child { border-bottom: none; }
+.sl .box a:hover { background: #ddd; text-decoration: none; }
+.sl .box a.cur { color: #c00; font-weight: bold; background: #f4f4ee; }
+
+/* 主内容 */
+.main { flex: 1; min-width: 0; }
+
+.board-notice {
+  background: #fffbe6; border: 1px solid #e8d89a;
+  padding: 6px 10px; font-size: 12px; color: #886600;
+  margin-bottom: 8px;
+}
+
+/* 帖子列表 */
+.tt { border: 1px solid #d0d0c8; background: #fff; margin-bottom: 8px; }
+.tt-head {
+  background: #e8e8e0; display: flex; padding: 6px 10px;
+  font-size: 11px; font-weight: bold; color: #555;
+  border-bottom: 1px solid #d0d0c8;
+}
+.tt-head .c-title { flex: 1; }
+.tt-head .c-auth { width: 70px; text-align: center; }
+.tt-head .c-stat { width: 76px; text-align: center; }
+.tt-head .c-last { width: 112px; text-align: center; }
+
+.tr {
+  display: flex; align-items: stretch;
+  border-bottom: 1px solid #eeeeea; min-height: 46px;
+}
+.tr:last-child { border-bottom: none; }
+.tr:hover { background: #f8f8f4; }
+.tr.sticky { background: #f8f8f0; }
+.tr.sticky:hover { background: #f2f2e8; }
+
+.tr .c-title {
+  flex: 1; padding: 8px 10px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.tr .c-auth {
+  width: 70px; padding: 8px 4px;
+  display: flex; align-items: center; justify-content: center;
+  border-left: 1px solid #eeeeea;
+  font-size: 11px; color: #555; text-align: center;
+}
+.tr .c-stat {
+  width: 76px; padding: 8px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-left: 1px solid #eeeeea; gap: 1px;
+}
+.tr .c-last {
+  width: 112px; padding: 8px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-left: 1px solid #eeeeea; gap: 2px;
+}
+
+.tag {
+  display: inline-block; font-size: 10px;
+  padding: 1px 4px; border-radius: 2px;
+  color: #fff; vertical-align: middle; margin-right: 4px;
+}
+.tag-s { background: #c00; }
+.tag-m { background: #2b4a6a; }
+.tag-h { background: #d07000; }
+
+.ttl {
+  font-size: 13px; display: inline;
+}
+a.ttl { color: #2b5cad; }
+a.ttl:visited { color: #800080; }
+a.ttl:hover { text-decoration: underline; }
+.sticky .ttl { font-weight: bold; }
+
+.tr-meta { font-size: 11px; color: #999; margin-top: 3px; }
+
+.stat-r { font-size: 13px; font-weight: bold; color: #b00; }
+.stat-v { font-size: 10px; color: #bbb; }
+
+.last-a { font-size: 11px; color: #2b5cad; }
+.last-t { font-size: 10px; color: #aaa; }
+.last-t.odd { color: #a00; }
+
+/* 分页 */
+.pager { text-align: right; font-size: 11px; color: #888; padding: 6px 2px; }
+.pager a {
+  display: inline-block; padding: 2px 7px;
+  border: 1px solid #d0d0c8; margin-left: 3px;
+  background: #fff; color: #2b5cad;
+}
+.pager a:hover { background: #e8e8e0; text-decoration: none; }
+.pager .cur-p {
+  display: inline-block; padding: 2px 7px;
+  border: 1px solid #1e3858; margin-left: 3px;
+  background: #1e3858; color: #fff;
+}
+
+/* 右侧边栏 */
+.sr { width: 188px; flex-shrink: 0; }
+.widget { background: #e8e8e0; border: 1px solid #d0d0c8; margin-bottom: 10px; }
+.widget-title {
+  background: #d0d0c8; padding: 5px 8px;
+  font-size: 12px; font-weight: bold; color: #333;
+  border-bottom: 1px solid #c0c0b8;
+}
+.widget-body { padding: 8px 9px; }
+.online-num { font-size: 24px; font-weight: bold; color: #2a7a2a; line-height: 1; }
+.online-sub { font-size: 10px; color: #888; margin-top: 2px; }
+.online-detail { font-size: 11px; color: #666; margin-top: 6px; }
+.ni { margin-bottom: 7px; padding-bottom: 7px; border-bottom: 1px solid #e0e0d8; }
+.ni:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.ni a { font-size: 12px; display: block; color: #2b5cad; }
+.ni .nd { font-size: 10px; color: #aaa; margin-top: 2px; }
+.stat-line {
+  display: flex; justify-content: space-between;
+  padding: 3px 0; border-bottom: 1px solid #e0e0d8;
+  font-size: 11px; color: #555;
+}
+.stat-line:last-child { border-bottom: none; }
+.stat-line .v { color: #2b5cad; font-weight: bold; }
+
+/* 页脚 */
+.footer {
+  border-top: 1px solid #d0d0c8; margin-top: 16px;
+  padding: 12px 0; text-align: center;
+  font-size: 11px; color: #999;
+}
+.footer-inner { max-width: 980px; margin: 0 auto; padding: 0 12px; }
+.footer a { color: #aaa; }
+.footer a:hover { text-decoration: underline; }
+
+/* 无结果弹窗 */
+.sr-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center; z-index: 999;
+}
+.sr-box {
+  background: #f5f5f0; border: 1px solid #c0c0b8;
+  padding: 26px 34px; max-width: 360px; width: 90%; text-align: center;
+}
+.sr-box .sr-t { font-size: 14px; color: #444; margin-bottom: 8px; }
+.sr-box .sr-h { font-size: 11px; color: #888; margin-bottom: 18px; line-height: 1.7; }
+.sr-box button {
+  background: #1e3858; color: #fff; border: none;
+  padding: 5px 22px; cursor: pointer; font-size: 12px; font-family: inherit;
+}
+.sr-box button:hover { background: #2b4a6a; }
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 700px) {
+  .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* 侧边栏在移动端隐藏 */
+  .sl, .sr { display: none; }
+
+  /* 头部适配 */
+  .header-inner {
+    flex-direction: column; align-items: flex-start; gap: 4px;
+    padding: 8px 10px 0;
+  }
+  .logo-block { padding-bottom: 4px; }
+  .logo-block .logo { font-size: 18px; }
+  .header-search { margin-left: 0; padding-bottom: 8px; width: 100%; display: flex; }
+  .header-search input { flex: 1; width: auto; min-width: 0; }
+
+  /* 导航栏横滚 */
+  .navbar-inner { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .navbar a { white-space: nowrap; font-size: 11px; padding: 6px 10px; }
+
+  /* 帖子表头：隐藏回复/查看和最后回帖列 */
+  .tt-head .c-stat, .tt-head .c-last { display: none; }
+  .tr .c-stat, .tr .c-last { display: none; }
+  .tr .c-auth { width: 52px; font-size: 10px; }
+
+  /* 帖子标题 */
+  .ttl { font-size: 12px; }
+  .tr-meta { font-size: 10px; }
+  .tr .c-title { padding: 6px 8px; }
+  .tr { min-height: 38px; }
+
+  /* 面包屑 */
+  .breadcrumb-inner { font-size: 10px; padding: 3px 10px; }
+
+  /* 公告 */
+  .board-notice { font-size: 11px; padding: 5px 8px; }
+
+  /* 分页 */
+  .pager { text-align: center; font-size: 10px; }
+
+  /* 顶部用户栏 */
+  .topbar-inner { font-size: 10px; padding: 3px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部用户栏 -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>分野竞技论坛 &nbsp;｜&nbsp; 欢迎您，游客</span>
+    <span>
+      <a href="#">登录</a>
+      <a href="#">注册</a>
+      <a href="#">帮助</a>
+      <a href="#">收藏本站</a>
+    </span>
+  </div>
+</div>
+
+<!-- 头部 -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo"><span class="fy">分野</span>竞技论坛</div>
+      <div class="tagline">专注竞技 · 凹分之路</div>
+    </div>
+    <div class="header-search">
+      <input type="text" id="searchBox" placeholder="搜索帖子、用户…">
+      <button onclick="doSearch()">搜索</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导航 -->
+<div class="navbar">
+  <div class="navbar-inner">
+    <a href="#">论坛首页</a>
+    <a href="#" class="active">综合讨论</a>
+    <a href="#">游戏攻略</a>
+    <a href="#">凹分心得</a>
+    <a href="#">排行榜</a>
+    <a href="#">档案馆</a>
+    <a href="forum_a06.html">站务公告</a>
+  </div>
+</div>
+
+<!-- 面包屑 -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    当前位置：<a href="#">论坛首页</a><span class="sep">›</span>综合讨论区
+  </div>
+</div>
+
+<!-- 主体 -->
+<div class="container">
+
+  <!-- 左侧 -->
+  <div class="sl">
+    <div class="box">
+      <div class="box-title">板块列表</div>
+      <a href="#" class="cur">▸ 综合讨论</a>
+      <a href="#">▸ 游戏攻略</a>
+      <a href="#">▸ 凹分心得</a>
+      <a href="#">▸ 排行榜讨论</a>
+      <a href="#">▸ 档案馆</a>
+      <a href="#">▸ 站务公告</a>
+    </div>
+    <div class="box">
+      <div class="box-title">热门标签</div>
+      <a href="#">#段位突破</a>
+      <a href="#">#版本更新</a>
+      <a href="#">#新手入门</a>
+      <a href="#">#数据分析</a>
+      <a href="#">#凹分攻略</a>
+    </div>
+  </div>
+
+  <!-- 帖子列表 -->
+  <div class="main">
+    <div class="board-notice">
+      📌 板块规则：禁止人身攻击，内容须与竞技游戏相关，违规帖将予以删除。
+    </div>
+
+    <div class="tt">
+      <div class="tt-head">
+        <div class="c-title">主题</div>
+        <div class="c-auth">作者</div>
+        <div class="c-stat">回复 / 查看</div>
+        <div class="c-last">最后回帖</div>
+      </div>
+
+      <!-- 置顶：肖凯攻略帖 -->
+      <div class="tr sticky">
+        <div class="c-title">
+          <div><span class="tag tag-s">置顶</span><a class="ttl" href="forum_p02.html">凹分心得：9 条实测有效的规则，跟着做分数自然涨</a></div>
+          <div class="tr-meta">发布于 1 个月前</div>
+        </div>
+        <div class="c-auth">肖凯</div>
+        <div class="c-stat"><span class="stat-r">23</span><span class="stat-v">查看 1,247</span></div>
+        <div class="c-last"><span class="last-a">小新手w</span><span class="last-t">3 天前</span></div>
+      </div>
+
+      <!-- 置顶：版规 -->
+      <div class="tr sticky">
+        <div class="c-title">
+          <div><span class="tag tag-m">公告</span><a class="ttl" href="#">2025 年板块管理规则修订说明</a></div>
+          <div class="tr-meta">发布于 2 个月前</div>
+        </div>
+        <div class="c-auth">版主admin</div>
+        <div class="c-stat"><span class="stat-r">5</span><span class="stat-v">查看 382</span></div>
+        <div class="c-last"><span class="last-a">版主admin</span><span class="last-t">2 个月前</span></div>
+      </div>
+
+      <!-- 寻人帖：开局钩子 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><span class="tag tag-h">热</span><a class="ttl" href="forum_p15.html">【寻人】我在找我室友肖凯，他给几个人发过私信</a></div>
+          <div class="tr-meta">发布于 2 周前</div>
+        </div>
+        <div class="c-auth">阿枫</div>
+        <div class="c-stat"><span class="stat-r">7</span><span class="stat-v">查看 892</span></div>
+        <div class="c-last"><span class="last-a">阿枫</span><span class="last-t">2 天前</span></div>
+      </div>
+
+      <!-- 普通帖 1 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><a class="ttl" href="#">这版本是不是暗改了匹配机制？连着输五把</a></div>
+          <div class="tr-meta">发布于 3 天前</div>
+        </div>
+        <div class="c-auth">风一样的男子</div>
+        <div class="c-stat"><span class="stat-r">15</span><span class="stat-v">查看 386</span></div>
+        <div class="c-last"><span class="last-a">落叶不扫</span><span class="last-t">1 天前</span></div>
+      </div>
+
+      <!-- 普通帖 2 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><a class="ttl" href="#">新人求问：段位重置后从哪个分段开始打？</a></div>
+          <div class="tr-meta">发布于 5 天前</div>
+        </div>
+        <div class="c-auth">新手小白</div>
+        <div class="c-stat"><span class="stat-r">8</span><span class="stat-v">查看 203</span></div>
+        <div class="c-last"><span class="last-a">版主admin</span><span class="last-t">4 天前</span></div>
+      </div>
+
+      <!-- 普通帖 3 - 热门 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><span class="tag tag-h">热</span><a class="ttl" href="#">排行榜前三名的数据看了一下，有点离谱</a></div>
+          <div class="tr-meta">发布于 1 周前</div>
+        </div>
+        <div class="c-auth">数据党</div>
+        <div class="c-stat"><span class="stat-r">32</span><span class="stat-v">查看 1,021</span></div>
+        <div class="c-last"><span class="last-a">数据党</span><span class="last-t">5 天前</span></div>
+      </div>
+
+      <!-- 普通帖 4 - 时间戳异常 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><a class="ttl" href="#">有没有人知道"凹分"到底是谁开始的？</a></div>
+          <div class="tr-meta">发布于 2 年前</div>
+        </div>
+        <div class="c-auth">好奇者</div>
+        <div class="c-stat"><span class="stat-r">5</span><span class="stat-v">查看 147</span></div>
+        <div class="c-last"><span class="last-a">好奇者</span><span class="last-t odd">2 年前</span></div>
+      </div>
+
+      <!-- 普通帖 5 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><a class="ttl" href="#">关于最近服务器延迟的问题汇总</a></div>
+          <div class="tr-meta">发布于 2 周前</div>
+        </div>
+        <div class="c-auth">版主admin</div>
+        <div class="c-stat"><span class="stat-r">3</span><span class="stat-v">查看 89</span></div>
+        <div class="c-last"><span class="last-a">版主admin</span><span class="last-t">2 周前</span></div>
+      </div>
+
+      <!-- 普通帖 6 - 时间戳异常 -->
+      <div class="tr">
+        <div class="c-title">
+          <div><a class="ttl" href="#">冲上排行榜第一了，说点个人经验</a></div>
+          <div class="tr-meta">发布于 3 年前</div>
+        </div>
+        <div class="c-auth">过客</div>
+        <div class="c-stat"><span class="stat-r">11</span><span class="stat-v">查看 412</span></div>
+        <div class="c-last"><span class="last-a">过客</span><span class="last-t odd">3 年前</span></div>
+      </div>
+
+    </div><!-- /tt -->
+
+    <div class="pager">
+      共 8 帖 &nbsp;
+      <span class="cur-p">1</span>
+      <a href="#">2</a>
+      <a href="#">下一页 »</a>
+    </div>
+  </div><!-- /main -->
+
+  <!-- 右侧 -->
+  <div class="sr">
+    <div class="widget">
+      <div class="widget-title">当前在线</div>
+      <div class="widget-body">
+        <div class="online-num">47</div>
+        <div class="online-sub">人在线</div>
+        <div class="online-detail">注册用户&nbsp;<strong>35</strong>&nbsp;&nbsp;游客&nbsp;<strong>12</strong></div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-title">站务公告</div>
+      <div class="widget-body">
+        <div class="ni"><a href="forum_a06.html">站内搜索功能更新说明</a><div class="nd">3个月前</div></div>
+        <div class="ni"><a href="#">积分规则 v2.0 已更新</a><div class="nd">2024-03</div></div>
+        <div class="ni"><a href="#">举报通道现已开放</a><div class="nd">2024-11</div></div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-title">论坛统计</div>
+      <div class="widget-body">
+        <div class="stat-line"><span>今日发帖</span><span class="v">12</span></div>
+        <div class="stat-line"><span>总帖子数</span><span class="v">8,432</span></div>
+        <div class="stat-line"><span>注册用户</span><span class="v">2,381</span></div>
+        <div class="stat-line"><span>最新成员</span><span class="v" style="color:#2b5cad;">新手小白</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- 页脚 -->
+<div class="footer">
+  <div class="footer-inner">
+    Powered by Fenye Gaming Forum &copy; 2025 &nbsp;·&nbsp; 分野ICP备00000001号<br>
+    本站内容均为玩家自发讨论，与游戏官方无关 &nbsp;·&nbsp;
+    <a href="#">联系我们</a> &nbsp;·&nbsp;
+    <a href="#">违规举报</a> &nbsp;·&nbsp;
+    <a href="#">隐私政策</a>
+  </div>
+</div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

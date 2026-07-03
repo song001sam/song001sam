@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凹分日志（个人数据）- 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post:last-child{border-bottom:none;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#7a5a3a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:8px;}
+.post-body .divider{border:none;border-top:1px solid #eee;margin:14px 0;}
+.log-entry{margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed #eee;}
+.log-entry .day{font-weight:bold;color:#555;font-size:12px;margin-bottom:4px;}
+.log-entry .data{font-size:12px;color:#777;font-family:"Courier New",monospace;line-height:1.9;}
+.log-entry .note{font-size:13px;color:#444;margin-top:6px;}
+.log-entry .note.em{color:#8a3a3a;}
+.log-entry:last-child{border-bottom:none;}
+.draft-badge{display:inline-block;font-size:10px;background:#f0e0c0;color:#8a6a30;padding:1px 6px;border-radius:2px;margin-left:8px;vertical-align:middle;}
+.perm-notice{background:#f8f8f4;border-bottom:1px solid #e8e8e0;padding:5px 12px;font-size:11px;color:#ccc;letter-spacing:2px;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 8 */
+body{background:#d0d0ca}
+.header{background:#001838}
+a{color:#0b3c8d}
+a:visited{color:#441144}
+.topbar{background:#b4b4ac}
+.breadcrumb{background:#d0d0ca}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#dfdfdf}
+.post-author{background:#dadad8}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#c8c8c0}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#b0b0a8}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p10.html">那可的帖子</a><span class="sep">›</span>个人追踪日志
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      凹分日志 · 个人数据追踪（未公开） <span class="draft-badge">私密</span>
+    </div>
+    <div class="perm-notice">当前身份：——</div>
+    <div class="post">
+      <div class="post-author">
+        <div class="av">封</div>
+        <span class="uname"><a href="forum_u_nake.html">那可[已封禁]</a></span>
+        <span class="ulevel">已封禁会员</span>
+        <div class="ustat">注册：3年前<br>发帖：27</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>私密帖 · 仅自己可见 · 最后更新：2年前 · 凌晨 02:07</span>
+        </div>
+        <div class="post-body">
+          <p>仅用于个人数据追踪。不做公开发布。变量：分数(分)、睡眠时长(小时)、主观情绪(1-5)、体重(kg)。</p>
+
+          <hr class="divider">
+
+          <div class="log-entry">
+            <div class="day">Week 1 — 开始执行规则</div>
+            <div class="data">分数 avg: 9,100 → 9,840 ↑ +8.1% | 睡眠: 7.2h | 情绪: 4 | 体重: 68.2</div>
+            <div class="note">分数的涨速比预期快。我认为是安慰剂。连续两周后如果回落就停止记录。</div>
+          </div>
+
+          <div class="log-entry">
+            <div class="day">Week 3</div>
+            <div class="data">分数 avg: 10,620 ↑ +17% | 睡眠: 6.8h | 情绪: 4 | 体重: 67.8</div>
+            <div class="note">分数还在涨。睡眠略有下降，可能是凌晨打游戏导致的。考虑调整。</div>
+          </div>
+
+          <div class="log-entry">
+            <div class="day">Week 6 — 新增规则 4-6</div>
+            <div class="data">分数 avg: 12,100 ↑ +33% | 睡眠: 5.9h | 情绪: 3 | 体重: 67.1</div>
+            <div class="note">加了三条规则后分数跳升了一个台阶。但睡眠明显变差了。上床后脑子里很清醒，完全没有困意。情绪从 4 掉到 3——不是抑郁，是一种持续的低度警觉。像有什么东西需要我保持清醒。</div>
+          </div>
+
+          <div class="log-entry">
+            <div class="day">Week 10</div>
+            <div class="data">分数 avg: 13,440 ↑ +48% | 睡眠: 5.1h | 情绪: 2 | 体重: 66.4</div>
+            <div class="note em">规则 5（向不玩游戏的人介绍）——这一条的效果比我想象的强。每次介绍完，第二天的分数涨得更快。我怀疑这一条不是"优化"，是"加速"。</div>
+          </div>
+
+          <div class="log-entry">
+            <div class="day">Week 14</div>
+            <div class="data">分数 avg: 14,610 ↑ +60% | 睡眠: 4.4h | 情绪: 2 | 体重: 65.8</div>
+            <div class="note em">相关性分析：分数与睡眠时长 r = -0.91，分数与体重 r = -0.88。这不符合任何我学过的统计模型。如果这是因果关系，方向是从分数到身体状态——不是反过来。</div>
+          </div>
+
+          <div class="log-entry">
+            <div class="day">Week 18</div>
+            <div class="data">分数 avg: 15,200 ↑ +67% | 睡眠: 3.8h | 情绪: 1 | 体重: 64.9</div>
+            <div class="note em">今天我试着不打游戏。凌晨一点，醒着。不是失眠——是清醒。像白天一样清醒。身体在等那个窗口，即使我不打算进去。</div>
+          </div>
+
+          <hr class="divider">
+
+          <p style="color:#8a3a3a;">最后一条记录，两周后。分数到了一个我从未想象过的数字。但我不打算更新表格了。我好像算错了——不是数据错了，是我把自己算进去了。我把"规则在优化分数"当成了前提，但规则在做的不是优化。它在把某种东西从一个人转移到另一个人。新增的 4-6 条没有保护任何人，只是加速了这个过程。如果有人在看这个——我说的不是你理解的那种"错了"。我说的是，我一开始就</p>
+        </div>
+      </div>
+    </div>
+    <div class="thread-ops">
+      <a href="forum_p10.html">← 返回那可主帖</a>
+      <span style="margin-left:auto;color:#bbb;">此帖仅作者本人可见 · 于那可停止活动后由系统自动归档</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

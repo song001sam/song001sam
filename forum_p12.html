@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{background:#ffffff;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑","SimSun",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px;}
+.wrap{max-width:540px;width:100%;}
+.content{font-size:14px;color:#2a2a2a;line-height:2;margin-bottom:40px;}
+.content p{margin-bottom:18px;}
+.content .label{font-size:11px;color:#aaa;letter-spacing:2px;margin-bottom:24px;}
+.content .structure{background:#f8f8f8;border-left:3px solid #d0d0c8;padding:14px 18px;font-size:13px;color:#444;line-height:1.9;margin:20px 0;}
+.search-area{margin-top:0;}
+.search-area input{width:100%;padding:10px 14px;border:none;border-bottom:1px solid #c0c0c0;font-size:14px;font-family:inherit;color:#1a1a1a;outline:none;background:transparent;}
+.search-area input:focus{border-bottom-color:#666;}
+.search-area input::placeholder{color:#bbb;}
+.note{font-size:12px;color:#aaa;margin-top:16px;min-height:20px;line-height:1.7;}
+.echo-head{font-size:11px;color:#bbb;letter-spacing:1px;margin-top:28px;}
+.echo-list{margin-top:8px;border-top:1px solid #eee;}
+.echo-item{padding:13px 2px;border-bottom:1px solid #f2f2f0;}
+.echo-title{font-size:13px;color:#2b5cad;margin-bottom:4px;line-height:1.6;}
+.echo-meta{font-size:11px;color:#bbb;margin-bottom:4px;}
+.echo-excerpt{font-size:12px;color:#888;line-height:1.8;}
+.echo-final{padding:22px 2px;font-size:14px;color:#1a1a1a;line-height:2;}
+.echo-final a{color:#1a1a1a;margin-right:28px;text-decoration:none;border-bottom:1px solid #999;padding-bottom:2px;}
+.echo-final a:hover{border-bottom-color:#1a1a1a;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="content">
+    <p class="label">你找到这里了。</p>
+
+    <p>所有人的分数都涨了。然后他们停止登录这个论坛了。</p>
+
+    <p>也许是心理暗示，也许不是——不重要，因为你已经在这里了。</p>
+
+    <p>仟歌到那可，六个月。那可到长迪，六个月。往后越来越短——五个月，四个月，两个月，一个月。肖凯到你，七十二小时。</p>
+
+    <div class="structure">
+      仟歌 → 那可 → 长迪 → 荷宝 → 衫田 → 然然 → 十三 → 小月 → 肖凯 → 你
+    </div>
+
+    <p>你是第十环。</p>
+
+    <p>肖凯执行了规则九，把攻略发给了你。那条私信——"这个攻略真的有用，你也试试"——是规则九的最后一个步骤。七十二小时内，传给一个新目标。</p>
+
+    <p>现在这套攻略在你手里。</p>
+	<p>【继续】传递下去</p>
+	<p>【终结】这个链条</p>
+  </div>
+
+  <div class="search-area">
+    <input type="text" id="searchBox" placeholder="你知道该怎么做了。" autocomplete="off">
+    <p class="note" id="note"></p>
+    <div id="echoArea"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var n=0;
+var CONT=['继续','继续写','继续下去','传出去'];
+var END=['终结','结束','停止','断掉','终止'];
+
+/* 你一路上用过的词。它们还认得你。 */
+var known={
+  '肖凯':{t:'凹分心得：9条实测有效的规则，跟着做分数自然涨',e:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。'},
+  '小月':{t:'【数据整理】关于「分野竞技」凹分规则有效性的初步实验记录（N=8）',e:'案例 9 的数据栏是空白的。'},
+  '十三':{t:'【文字记录】十三 20250928 凹分最终局全程（节选·建议收藏）',e:'从开播到最终局结束大概 3 小时的内容。'},
+  '然然':{t:'关于游戏里那段对话，以及为什么我主动触发了它',e:'朋友推荐我试试这个游戏，说"会有意思的"。'},
+  '衫田':{t:'那段被回滚的NPC对话，是我写的',e:'既然已经有人发现了，就说一下。'},
+  '荷宝':{t:'跟着攻略做的',e:'不多说了。'},
+  '长迪':{t:'用户主页：长迪',e:'最后上线：8个月前。'},
+  'changdi':{t:'用户主页：长迪',e:'最后上线：8个月前。'},
+  '那可':{t:'用户主页：那可（该账号已被系统封禁）',e:'非正常时段高频访问。'},
+  '仟歌':{t:'关于凹分的一些观察（原帖存档）',e:'任何在意义上的获得都会有其等价的代价。'},
+  '规则':{t:'凹分心得：9条实测有效的规则，跟着做分数自然涨',e:'不强迫，不解释，做了就知道。'},
+  '攻略':{t:'凹分心得：9条实测有效的规则，跟着做分数自然涨',e:'不强迫，不解释，做了就知道。'},
+  '凹分':{t:'凹分心得：9条实测有效的规则，跟着做分数自然涨',e:'不强迫，不解释，做了就知道。'},
+  '失踪':{t:'【寻人】然然两周没出现了，有认识的朋友吗',e:'他两周没来录音室了。'},
+  '寻人':{t:'【寻人】我女儿最近不接电话了，有认识她的吗',e:'上一次联系是6月份。'},
+  '运气守恒':{t:'关于"运气守恒"假说的未竟手稿——纪念一位失踪的同行',e:'在一个封闭系统内，运气是一个守恒量。'},
+  '等价':{t:'补充说明（未发布） · 楼主草稿',e:'我反复提到"等价"，不是比喻。'},
+  '溯源计划':{t:'溯源计划｜我们找到了这套"规则"最早的记录者',e:'由谁写下。'},
+  '数理边缘':{t:'关于"运气守恒"假说的未竟手稿——纪念一位失踪的同行',e:'他已经不在了。'},
+  '第零条':{t:'关于凹分的一些观察（原帖存档）',e:'分不是白来的。'},
+  '分不是白来的':{t:'关于凹分的一些观察（原帖存档)',e:'你得到的每一分，都有来处，也都有去处。'},
+  '排行榜':{t:'分野竞技历史排行榜（快照）',e:'含已注销账号。'},
+  '分野':{t:'分野竞技论坛 · 首页',e:'专注竞技 · 凹分之路'},
+  '还差一分':{t:'用户主页：还差一分',e:'最后登录：3天前 · 凌晨 01:57。他也搜过你现在搜的这些词。'}
+};
+
+var voices=[
+  '你在 1 个月前收到了一条私信。',
+  '你已经连续七天在凌晨登录了。',
+  '你没有数你打了多少局。对吗。',
+  '你读过这一页。你读过每一页。',
+  '分不是白来的。你已经知道了。',
+  '有人在等。'
+];
+var vi=0;
+
+function degrade(s,lv){
+  var r=lv===1?0.12:0.3,out='';
+  for(var i=0;i<s.length;i++){
+    var c=s.charAt(i);
+    var x=(s.charCodeAt(i)*31+i*7+n*13)%100/100; /* 伪随机：同一次渲染内稳定 */
+    if(x<r){out+=(x<r/2?'▓':c+c);}else{out+=c;}
+  }
+  if(lv>1&&out.length>8){out=out.slice(0,Math.ceil(out.length*0.72))+'——';}
+  return out;
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderEcho(q){
+  var area=document.getElementById('echoArea');
+  var note=document.getElementById('note');
+  var k=known[q]||known[q.toLowerCase()];
+
+  if(n>=5){
+    note.textContent='';
+    area.innerHTML='<p class="echo-head">找到 1 条与「'+esc(q)+'」相关的内容</p>'
+      +'<div class="echo-list"><div class="echo-final">只剩两个词能搜到东西了。<br>'
+      +'<a href="forum_jx_a.html">【继续】</a><a href="forum_jx_b.html">【终结】</a></div></div>';
+    return;
+  }
+
+  if(n<=2){
+    if(k){
+      note.textContent='';
+      area.innerHTML='<p class="echo-head">找到 1 条与「'+esc(q)+'」相关的内容</p>'
+        +'<div class="echo-list"><div class="echo-item">'
+        +'<div class="echo-title">'+esc(k.t)+'</div>'
+        +'<div class="echo-meta">作者：你 · 发帖：此刻</div>'
+        +'<div class="echo-excerpt">'+esc(k.e)+'</div>'
+        +'</div></div>';
+    }else{
+      note.textContent='找到 0 条结果。你找过的词不止这一个。';
+      area.innerHTML='';
+    }
+    return;
+  }
+
+  /* n=3,4：劣化 */
+  var title=k?degrade(k.t,n-2):degrade(q,2);
+  var voice=voices[vi%voices.length];vi++;
+  note.textContent='';
+  area.innerHTML='<p class="echo-head">找到 1 条与「'+esc(q)+'」相关的内容（其余条目已不可见）</p>'
+    +'<div class="echo-list"><div class="echo-item">'
+    +'<div class="echo-title">'+esc(title)+'</div>'
+    +'<div class="echo-meta">作者：你 · 发帖：此刻</div>'
+    +'<div class="echo-excerpt">'+esc(voice)+'</div>'
+    +'</div></div>';
+}
+
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim();
+  if(!q)return;
+  if(CONT.indexOf(q)!==-1){window.location.href='forum_jx_a.html';return;}
+  if(END.indexOf(q)!==-1){window.location.href='forum_jx_b.html';return;}
+  n++;
+  renderEcho(q);
+}
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

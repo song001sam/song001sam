@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私信记录 · 十三 × 小月测评 - 抖音</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#161823;color:#e8e8e8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;}
+a{color:#e8e8e8;text-decoration:none;}
+
+.dy-header{position:sticky;top:0;z-index:100;background:#161823;border-bottom:1px solid #222536;display:flex;align-items:center;padding:0 24px;height:50px;gap:24px;}
+.dy-logo{font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.dy-logo em{color:#fe2c55;font-style:normal;}
+.dy-nav{display:flex;gap:4px;margin-left:auto;}
+.dy-nav a{padding:6px 14px;font-size:13px;color:#999;border-radius:4px;}
+.dy-nav a:hover{background:#222536;}
+
+/* 私信界面 */
+.dm-wrap{max-width:680px;margin:0 auto;padding:20px;}
+.dm-notice{background:#1c1e2b;border:1px solid #2a2b3a;padding:8px 14px;font-size:11px;color:#555;text-align:center;margin-bottom:18px;border-radius:4px;}
+.dm-header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #222536;margin-bottom:20px;}
+.dm-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;color:#fff;flex-shrink:0;}
+.dm-name{font-size:15px;font-weight:bold;color:#e8e8e8;}
+.dm-sub{font-size:11px;color:#555;margin-top:2px;}
+
+.dm-timeline{display:flex;flex-direction:column;gap:20px;}
+.dm-day{font-size:11px;color:#444;text-align:center;position:relative;margin:10px 0;}
+.dm-day::before,.dm-day::after{content:'';display:inline-block;width:80px;height:1px;background:#222536;vertical-align:middle;margin:0 10px;}
+.dm-msg{display:flex;gap:10px;align-items:flex-start;}
+.dm-msg.outgoing{flex-direction:row-reverse;}
+.dm-msg-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;}
+.dm-msg-body{max-width:70%;}
+.dm-bubble{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.7;color:#e8e8e8;}
+.dm-msg.incoming .dm-bubble{background:#2a2b3a;border-top-left-radius:4px;}
+.dm-msg.outgoing .dm-bubble{background:#1a3a6a;border-top-right-radius:4px;text-align:left;}
+.dm-time{font-size:10px;color:#444;margin-top:4px;}
+.dm-msg.outgoing .dm-time{text-align:right;}
+.dm-link-card{background:#1c1e2b;border:1px solid #2a2b3a;padding:10px 12px;border-radius:8px;margin-top:8px;font-size:12px;}
+.dm-link-card .lc-title{color:#7ab4e0;margin-bottom:4px;}
+.dm-link-card .lc-sub{color:#555;}
+.dm-link-card .lc-link{color:#2b5cad;margin-top:4px;display:block;}
+
+.back-row{text-align:center;padding:20px;font-size:12px;color:#3a3d55;margin-top:24px;}
+.back-row a{color:#2b5cad;}
+.back-row a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="dy-header">
+  <div class="dy-logo"><em>抖</em>音</div>
+  <div class="dy-nav">
+    <a href="#">首页</a>
+    <a href="#">关注</a>
+    <a href="#" class="active" style="color:#fe2c55;">消息</a>
+    <a href="#">我</a>
+  </div>
+</div>
+
+<div class="dm-wrap">
+  <div class="dm-notice">— 以下为双方私信记录节选（5个月前至4个月前）—</div>
+
+  <div class="dm-header">
+    <div class="dm-av" style="background:#5a3a7a;">月</div>
+    <div>
+      <div class="dm-name">小月测评</div>
+      <div class="dm-sub">游戏测评博主 · 粉丝：8.2万</div>
+    </div>
+  </div>
+
+  <div class="dm-timeline">
+
+    <div class="dm-day">5个月前</div>
+
+    <!-- 小月 发起 -->
+    <div class="dm-msg incoming">
+      <div class="dm-msg-av" style="background:#5a3a7a;">月</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">你好，看了你的视频，我是做游戏测评和数据分析的博主。你描述的那套"凹分规则"，我觉得有系统性测试的价值。你愿意把完整规则的来源给我吗？我想招募几个参与者做对照实验，看看是不是真的有效。数据会公开，但参与者可以匿名。</div>
+        <div class="dm-time">凌晨 01:48</div>
+      </div>
+    </div>
+
+    <!-- 十三 回复 -->
+    <div class="dm-msg outgoing">
+      <div class="dm-msg-av" style="background:#2a6a9a;">十</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">可以。我也想有人来帮我验证这个，一个人做数据总觉得说服力不够。规则来自这个论坛的帖子，全部9条都在里面：</div>
+        <div class="dm-link-card">
+          <div class="lc-title">凹分心得：9条实测有效的规则，跟着做分数自然涨</div>
+          <div class="lc-sub">分野竞技论坛 · 综合讨论区 · 置顶帖</div>
+          <a class="lc-link" href="forum_p02.html">forum_p02.html → 查看帖子</a>
+        </div>
+        <div class="dm-bubble" style="margin-top:8px;">有一条特别注意：规则九要求在达到历史最高分的72小时内，把这套方法分享给一个玩这个游戏、但从来没来过这个论坛的人。你招募实验对象的时候要选这种人。</div>
+        <div class="dm-time">凌晨 02:03</div>
+      </div>
+    </div>
+
+    <!-- 小月 -->
+    <div class="dm-msg incoming">
+      <div class="dm-msg-av" style="background:#5a3a7a;">月</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">收到，谢谢。这几条规则……第五条（向不玩这个游戏的人介绍5分钟）和第九条（传播给从未来过论坛的人）组合起来，像是在设计一个扩散机制，不只是凹分方法。你有没有想过这可能不只是心理暗示？</div>
+        <div class="dm-time">凌晨 02:19</div>
+      </div>
+    </div>
+
+    <!-- 十三 -->
+    <div class="dm-msg outgoing">
+      <div class="dm-msg-av" style="background:#2a6a9a;">十</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">想过。但我不知道该怎么解释它，所以我就跟着做了。有什么感受你记录下来，数据出来之后告诉我。</div>
+        <div class="dm-time">凌晨 02:27</div>
+      </div>
+    </div>
+
+    <div class="dm-day">4个月后</div>
+
+    <!-- 小月 发回 -->
+    <div class="dm-msg incoming">
+      <div class="dm-msg-av" style="background:#5a3a7a;">月</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">实验做完了，数据整理成帖子发到论坛了。有一个案例（案例8）的数据我没有完全写进帖子，因为你执行规则九的目标对象也在测试里……你知道这意味着什么吗。</div>
+        <div class="dm-time">下午 2:33</div>
+      </div>
+    </div>
+
+    <!-- 十三 -->
+    <div class="dm-msg outgoing">
+      <div class="dm-msg-av" style="background:#2a6a9a;">十</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">我知道。</div>
+        <div class="dm-time">下午 2:51</div>
+      </div>
+    </div>
+
+    <!-- 小月 -->
+    <div class="dm-msg incoming">
+      <div class="dm-msg-av" style="background:#5a3a7a;">月</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">帖子地址：分野竞技论坛，搜"小月"或"N=8"。我达到最高分了，现在我要执行规则九了。</div>
+        <div class="dm-time">下午 2:53</div>
+      </div>
+    </div>
+
+    <!-- 十三 最后 -->
+    <div class="dm-msg outgoing">
+      <div class="dm-msg-av" style="background:#2a6a9a;">十</div>
+      <div class="dm-msg-body">
+        <div class="dm-bubble">我知道你会找到合适的人的。</div>
+        <div class="dm-time">下午 3:02</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="back-row">
+  <a href="douyin_d03.html">← 返回视频页</a>
+  &nbsp;·&nbsp;
+  <a href="douyin_d01.html">@shisan_gaming 主页</a>
+</div>
+
+</body>
+</html>

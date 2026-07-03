@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>那段被回滚的NPC对话，是我写的 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#3a5a3a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body .divider{border:none;border-top:1px solid #eee;margin:14px 0;}
+.post-footer-bar{padding:8px 12px;border-top:1px solid #f0f0ea;font-size:11px;color:#999;display:flex;gap:14px;background:#fafafa;}
+.post-footer-bar a{color:#2b5cad;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+.sr-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:999;}
+.sr-box{background:#f5f5f0;border:1px solid #c0c0b8;padding:26px 34px;max-width:360px;width:90%;text-align:center;}
+.sr-box .sr-t{font-size:14px;color:#444;margin-bottom:8px;}
+.sr-box .sr-h{font-size:11px;color:#888;margin-bottom:18px;line-height:1.7;}
+.sr-box button{background:#1e3858;color:#fff;border:none;padding:5px 22px;cursor:pointer;font-size:12px;font-family:inherit;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 5 */
+body{background:#dcdcd6}
+.header{background:#0a2444}
+a{color:#174899}
+a:visited{color:#441144}
+.topbar{background:#c0c0b8}
+.breadcrumb{background:#dcdcd6}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#ebebeb}
+.post-author{background:#e6e6e4}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#d4d4cc}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#bcbcb4}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p01.html">综合讨论区</a><span class="sep">›</span>那段被回滚的NPC对话
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      那段被回滚的NPC对话，是我写的
+    </div>
+    <div class="post">
+      <div class="post-author">
+        <div class="av">衫</div>
+        <span class="uname"><a href="#">衫田</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：1年前<br>发帖：2</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>1楼 · 5个月前 · 上午 10:44</span>
+          <span><a href="#">引用</a> · <a href="#">举报</a></span>
+        </div>
+        <div class="post-body">
+          <p>既然已经有人发现了，就说一下。</p>
+          <p>我在这个游戏的开发组做策划。三个月前，我在后台做某个数据测试，发现了一个异常——有一段时间，玩家的分数曲线和我在游戏外的某件事的时间轴高度重叠。是另一个人的事，不是我的。</p>
+          <p>我没办法解释这件事，所以我去找了源头。"源头"是另一个玩家，高中生，我们在游戏里认识的，她叫我哥，算是网上妹妹。备考阶段还在偷偷打游戏。她说这套规则是从别人那里传来的，叫我也试试，把她自己的数据截图发给我看。我对比过，确实吻合。</p>
+          <p>她当时正好跨了一个段位。按她说的规则，跨段位之后要在论坛上发一个帖，只写「跟着攻略做」，不许说别的。她就这么发了。</p>
+          <hr class="divider">
+          <p>我之所以把"然然"写进NPC对话，是因为我在数据里发现了一个重复出现的现象：某个玩家触发高分的时间节点，和另一段音乐上传时间高度吻合。那段音乐的作者叫然然。</p>
+          <p>我不知道他们之间有没有关联，也许只是巧合。但我想知道然然会不会注意到。</p>
+          <p>他注意到了。</p>
+          <hr class="divider">
+          <p>那段对话已经被版本更新回滚了，但触发条件还在，只是内容变成空字段。你触发的时候看到的是一个张嘴没声音的NPC。</p>
+          <p>我没有告诉任何人我做了这件事，直到现在然然在论坛发帖，我觉得我应该说一下。</p>
+          <p>她（那个高中生）的数据截图里有一些我在主帖里没提到的东西。</p>
+          <hr class="divider">
+          <p>关于第七条规则——就是那条"触发隐藏对话立刻退出一小时"——我不确定它是不是我写的。</p>
+          <p>我的意思是，字是我打的，这一点没有问题。但那是在我连续看了三周异常数据之后。我每天凌晨两点盯着那条曲线，看着它往一个不应该存在的方向延伸。到了第三周的某一天，我关掉表格，打开帖子编辑页面，就把第七条加进去了。整个过程没有犹豫，没有思考——像是有一步流程在我脑子里预先排好了，我只是在执行它。</p>
+          <p>我后来回想，那条规则没有任何数据支持。我没有任何证据表明"退出一小时"能产生任何效果。但我就是知道它应该在那里。这种"知道"不是说"我推测"——是那种你拿起电话之前就知道谁会打过来的感觉。你不会解释它，因为你觉得它就是真的。</p>
+          <p>我现在回头看，后台那条异常曲线，和我在写第七条规则时的心理状态——这两件事应该是同一种东西的不同表现。</p>
+        </div>
+        <div class="post-footer-bar">
+          <a href="forum_p07a.html">查看同事评论（5条）</a>
+          <span>·</span>
+          <a href="forum_p07b.html">查看数据截图帖</a>
+        </div>
+      </div>
+    </div>
+    <div class="thread-ops">
+      <a href="forum_p07a.html">查看全部 5 条回复</a>
+      <a href="#">回复此帖</a>
+      <span style="margin-left:auto;color:#bbb;">浏览：314</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

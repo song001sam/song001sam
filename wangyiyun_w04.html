@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内部人员 - 网易云音乐</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#1a1a1a;color:#dadada;font-family:"Microsoft YaHei","微软雅黑","SimSun",sans-serif;line-height:1.5;min-height:100vh;padding-bottom:62px;}
+a{text-decoration:none;color:inherit;}
+
+.wy-header{background:#242424;border-bottom:1px solid #2e2e2e;height:50px;display:flex;align-items:center;position:sticky;top:0;z-index:100;}
+.wy-header-inner{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:0;width:100%;}
+.wy-logo{font-size:16px;font-weight:bold;color:#cc0000;letter-spacing:1px;margin-right:28px;flex-shrink:0;}
+.wy-nav{display:flex;flex:1;}
+.wy-nav a{padding:0 14px;height:50px;display:flex;align-items:center;font-size:12px;color:#888;}
+.wy-nav a:hover{color:#ddd;}
+.wy-nav a.active{color:#fff;border-bottom:2px solid #cc0000;}
+.wy-header-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.wy-search-box{display:flex;align-items:center;background:#333;border-radius:2px;padding:0 10px;height:28px;gap:6px;width:200px;}
+.wy-search-box input{flex:1;background:none;border:none;outline:none;font-size:12px;color:#aaa;font-family:inherit;}
+.wy-search-box input::placeholder{color:#555;}
+.wy-search-box span{font-size:12px;color:#555;}
+.wy-login-btn{font-size:12px;color:#cc0000;border:1px solid #cc0000;padding:4px 12px;border-radius:2px;white-space:nowrap;}
+
+.main-content{max-width:980px;margin:0 auto;padding:24px 20px;}
+
+/* 用户头部 */
+.user-banner{display:flex;gap:28px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid #2a2a2a;margin-bottom:24px;}
+.user-av{width:100px;height:100px;border-radius:50%;background:#2a3a2a;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;color:#4a7a4a;}
+.user-meta{flex:1;}
+.user-name{font-size:22px;font-weight:bold;color:#fff;margin-bottom:6px;}
+.user-id{font-size:12px;color:#555;margin-bottom:10px;}
+.user-bio{font-size:13px;color:#777;line-height:1.8;margin-bottom:14px;max-width:480px;}
+.user-stats{display:flex;gap:28px;}
+.user-stat-num{font-size:16px;font-weight:bold;color:#fff;}
+.user-stat-label{font-size:11px;color:#666;margin-top:2px;}
+.edit-btn{align-self:flex-start;margin-left:auto;padding:7px 20px;background:transparent;border:1px solid #444;color:#888;font-size:12px;border-radius:2px;cursor:default;font-family:inherit;}
+
+/* 歌单列表 */
+.section-title{font-size:15px;font-weight:bold;color:#ddd;margin-bottom:16px;margin-top:28px;}
+.playlist-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.pl-card{cursor:pointer;}
+.pl-card:hover .pl-cover{border-color:#cc0000;}
+.pl-cover{width:100%;aspect-ratio:1;background:#222;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;font-size:11px;color:#444;position:relative;margin-bottom:8px;}
+.pl-cover .pl-icon{font-size:28px;color:#333;}
+.pl-cover .pl-count{position:absolute;top:6px;right:8px;font-size:10px;color:#aaa;}
+.pl-title{font-size:12px;color:#bbb;line-height:1.4;}
+.pl-sub{font-size:11px;color:#555;margin-top:2px;}
+
+/* 关注列表 */
+.follow-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.follow-item{display:flex;align-items:center;gap:10px;padding:10px;background:#222;border-radius:4px;}
+.follow-av{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;color:#fff;}
+.follow-info .fn{font-size:13px;color:#ddd;}
+.follow-info .fs{font-size:11px;color:#555;margin-top:2px;}
+
+.back-row{text-align:center;padding:14px;border-top:1px solid #2a2a2a;font-size:12px;color:#3a3a3a;margin-top:28px;}
+.back-row a{color:#2b5cad;}
+.back-row a:hover{text-decoration:underline;}
+
+/* 底部播放器 */
+.wy-player{position:fixed;bottom:0;left:0;right:0;height:62px;background:#2a2a2a;border-top:1px solid #3a3a3a;display:flex;align-items:center;padding:0 20px;gap:16px;z-index:200;}
+.player-cover{width:42px;height:42px;background:#1e2a3a;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#3a4a5a;}
+.player-info{flex-shrink:0;}
+.player-song{font-size:13px;color:#ddd;}
+.player-artist{font-size:11px;color:#666;margin-top:2px;}
+.player-controls{display:flex;align-items:center;gap:18px;margin:0 auto;}
+.player-controls .ctrl{font-size:18px;color:#888;cursor:default;}
+.player-controls .ctrl-play{font-size:26px;color:#ddd;}
+.player-progress{flex:1;max-width:400px;display:flex;align-items:center;gap:10px;}
+.progress-bar{flex:1;height:3px;background:#3a3a3a;border-radius:2px;position:relative;}
+.progress-fill{width:0%;height:100%;background:#cc0000;border-radius:2px;}
+.player-time{font-size:11px;color:#555;white-space:nowrap;flex-shrink:0;}
+.player-right{display:flex;align-items:center;gap:14px;}
+.player-right span{font-size:14px;color:#666;cursor:default;}
+.volume-bar{width:64px;height:3px;background:#3a3a3a;border-radius:2px;}
+.volume-fill{width:70%;height:100%;background:#555;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="wy-header">
+  <div class="wy-header-inner">
+    <div class="wy-logo">网易云音乐</div>
+    <nav class="wy-nav">
+      <a href="#">发现音乐</a>
+      <a href="#">播客</a>
+      <a href="#">音乐人</a>
+      <a href="#">商城</a>
+      <a href="#">云村</a>
+    </nav>
+    <div class="wy-header-right">
+      <div class="wy-search-box">
+        <span>⌕</span>
+        <input type="text" placeholder="搜索音乐、歌手…" readonly>
+      </div>
+      <a href="#" class="wy-login-btn">登录</a>
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <!-- 用户头部 -->
+  <div class="user-banner">
+    <div class="user-av">内</div>
+    <div class="user-meta">
+      <div class="user-name">内部人员</div>
+      <div class="user-id">网易云 ID：shantiannull</div>
+      <div class="user-bio">
+        游戏策划 / 偶尔写写东西 / 分野游戏项目组<br>
+        <span style="color:#555;">关注的音乐制作人比我做过的东西多。</span>
+      </div>
+      <div class="user-stats">
+        <div>
+          <div class="user-stat-num">12</div>
+          <div class="user-stat-label">关注</div>
+        </div>
+        <div>
+          <div class="user-stat-num">3</div>
+          <div class="user-stat-label">粉丝</div>
+        </div>
+        <div>
+          <div class="user-stat-num">1</div>
+          <div class="user-stat-label">歌单</div>
+        </div>
+      </div>
+    </div>
+    <button class="edit-btn">+ 关注</button>
+  </div>
+
+  <!-- 创建的歌单 -->
+  <div class="section-title">创建的歌单</div>
+  <div class="playlist-grid">
+
+    <div class="pl-card" onclick="window.location.href='wangyiyun_w05.html'">
+      <div class="pl-cover" style="background:#1c2a1c;">
+        <div class="pl-icon" style="color:#3a5a3a;">♫</div>
+        <div class="pl-count">7首</div>
+      </div>
+      <div class="pl-title">第一个人。</div>
+      <div class="pl-sub">内部人员 创建 · 6个月前</div>
+    </div>
+
+  </div>
+
+  <!-- 关注 -->
+  <div class="section-title">关注（12人）<span style="font-size:12px;color:#555;font-weight:normal;margin-left:8px;">以下仅展示部分</span></div>
+  <div class="follow-list">
+
+    <a class="follow-item" href="wangyiyun_w01.html">
+      <div class="follow-av" style="background:#1e3a5a;">然</div>
+      <div class="follow-info">
+        <div class="fn">然然</div>
+        <div class="fs">音乐人 · 12,483 粉丝</div>
+      </div>
+    </a>
+
+    <div class="follow-item">
+      <div class="follow-av" style="background:#3a3a3a;">⊙</div>
+      <div class="follow-info">
+        <div class="fn" style="color:#555;">（已注销）</div>
+        <div class="fs">账号不可见</div>
+      </div>
+    </div>
+
+    <div class="follow-item">
+      <div class="follow-av" style="background:#2a2a2a;">···</div>
+      <div class="follow-info">
+        <div class="fn" style="color:#555;">+10 人</div>
+        <div class="fs">登录后查看</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="back-row">
+  <a href="wangyiyun_w01.html">← 然然的网易云主页</a>
+</div>
+
+<!-- 底部播放器（静态） -->
+<div class="wy-player">
+  <div class="player-cover">[♪]</div>
+  <div class="player-info">
+    <div class="player-song" style="color:#555;">未在播放</div>
+    <div class="player-artist" style="color:#444;">—</div>
+  </div>
+  <div class="player-controls">
+    <span class="ctrl">⇄</span>
+    <span class="ctrl">⏮</span>
+    <span class="ctrl ctrl-play" style="color:#555;">▶</span>
+    <span class="ctrl">⏭</span>
+    <span class="ctrl">↻</span>
+  </div>
+  <div class="player-progress">
+    <span class="player-time" style="color:#444;">00:00</span>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <span class="player-time" style="color:#444;">00:00</span>
+  </div>
+  <div class="player-right">
+    <span title="歌词">词</span>
+    <span title="音量">♪</span>
+    <div class="volume-bar"><div class="volume-fill"></div></div>
+  </div>
+</div>
+
+</body>
+</html>

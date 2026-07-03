@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索结果 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+
+/* 搜索结果页专用 */
+.sr-header{background:#fff;border:1px solid #d0d0c8;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.sr-header .sr-label{font-size:12px;color:#888;white-space:nowrap;}
+.sr-header .sr-keyword{font-size:14px;font-weight:bold;color:#1a1a1a;}
+.sr-header .sr-count{font-size:12px;color:#888;}
+
+.result-list{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.result-item{padding:14px 16px;border-bottom:1px solid #eee;display:block;}
+.result-item:last-child{border-bottom:none;}
+.result-item:hover{background:#f8f8f4;text-decoration:none;}
+.result-title{font-size:14px;font-weight:bold;color:#2b5cad;margin-bottom:5px;line-height:1.4;}
+.result-item:hover .result-title{text-decoration:underline;}
+.result-meta{font-size:11px;color:#aaa;margin-bottom:5px;display:flex;gap:10px;flex-wrap:wrap;}
+.result-meta span{display:flex;align-items:center;gap:3px;}
+.result-excerpt{font-size:12px;color:#666;line-height:1.7;}
+
+/* 无结果状态 */
+.no-result{background:#fff;border:1px solid #d0d0c8;padding:32px 24px;text-align:center;color:#888;}
+.no-result .nr-kw{font-size:16px;color:#444;margin-bottom:10px;}
+.no-result .nr-hint{font-size:12px;color:#aaa;line-height:1.8;}
+
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search">
+    <input type="text" id="searchBox" placeholder="搜索帖子、用户…">
+    <button onclick="doSearch()">搜索</button>
+  </div>
+</div></div>
+
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span>搜索结果
+</div></div>
+
+<div class="container">
+  <div class="sr-header">
+    <span class="sr-label">搜索范围：全站</span>
+    <span>·</span>
+    <span class="sr-label">关键词：</span><span class="sr-keyword" id="srKeyword"></span>
+    <span>·</span>
+    <span class="sr-count" id="srCount"></span>
+  </div>
+  <div id="resultArea"></div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+
+var db = {
+  '肖凯': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  },{
+    url:'forum_p15.html',
+    title:'【寻人】我在找我室友肖凯，他给几个人发过私信',
+    board:'综合讨论区', author:'阿枫', time:'2周前',
+    excerpt:'他一个月前把一个攻略链接私信发给了几个人，之后就联系不上了。如果你也收到了他的私信，请回复我。'
+  },{
+    url:'news_xiaokai.html',
+    title:'男子长期熬夜打游戏后行为异常，家属称其"不再与人交流但始终在线"',
+    board:'外部新闻', author:'羊城晚报', time:'2025-11-14',
+    excerpt:'近日，广州市民肖先生向本报反映，其同住的弟弟近两个月来出现了令人担忧的行为变化——长期在凌晨时段保持清醒、几乎不与家人交流，但奇怪的是，他的多个社交账号及游戏账号始终显示在线状态。'
+  }],
+  '肖凯的攻略': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '凹分攻略': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '凹分': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '凹分规则': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '9条规则': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '小月数据附录': [{
+    url:'forum_p03a.html',
+    title:'数据附录：各案例分数变化与关键节点',
+    board:'综合讨论区', author:'小月', time:'3周前',
+    excerpt:'附属于主帖《凹分规则有效性初步实验记录（N=8）》。案例8参与者频道 ID 及相关数据见本附录。'
+  }],
+  '小月': [{
+    url:'forum_p03.html',
+    title:'【数据整理】关于「分野竞技」凹分规则有效性的初步实验记录（N=8）',
+    board:'综合讨论区', author:'小月', time:'3周前',
+    excerpt:'看到论坛里有人分享了一套凹分规则，我本职做数据测评，职业病犯了，就找了一些愿意参与的玩家记录了一下数据。'
+  },{
+    url:'news_xiaoyue.html',
+    title:'一位做出"完美实验"的数据测评博主，在发帖当天消失了',
+    board:'外部新闻', author:'数据脉搏', time:'2025-11-08',
+    excerpt:'如果你关注独立测评圈，你可能听说过"小月测评"这个ID。她的最后一篇帖子标注样本量N=8，却描述了9个案例——"案例9"的数据栏全部空白，她把自己从数据里删掉了。'
+  }],
+  '小月测评': [{
+    url:'forum_p03.html',
+    title:'【数据整理】关于「分野竞技」凹分规则有效性的初步实验记录（N=8）',
+    board:'综合讨论区', author:'小月', time:'3周前',
+    excerpt:'看到论坛里有人分享了一套凹分规则，我本职做数据测评，职业病犯了，就找了一些愿意参与的玩家记录了一下数据。'
+  }],
+  '测评': [{
+    url:'forum_p03.html',
+    title:'【数据整理】关于「分野竞技」凹分规则有效性的初步实验记录（N=8）',
+    board:'综合讨论区', author:'小月', time:'3周前',
+    excerpt:'本职做数据测评，职业病犯了，找了 N=8 的样本做了完整记录。案例 8 的数据指标与规则本身产生了直接关联。'
+  }],
+  '测评博主': [{
+    url:'forum_p03.html',
+    title:'【数据整理】关于「分野竞技」凹分规则有效性的初步实验记录（N=8）',
+    board:'综合讨论区', author:'小月', time:'3周前',
+    excerpt:'本职做数据测评，职业病犯了，找了 N=8 的样本做了完整记录。案例 8 的数据指标与规则本身产生了直接关联。'
+  }],
+  'N=8': [{
+    url:'forum_p03.html',
+    title:'【数据整理】关于「分野竞技」凹分规则有效性的初步实验记录（N=8）',
+    board:'综合讨论区', author:'小月', time:'3周前',
+    excerpt:'本职做数据测评，职业病犯了，找了 N=8 的样本做了完整记录。案例 8 的数据指标与规则本身产生了直接关联。'
+  }],
+  '十三': [{
+    url:'forum_p04.html',
+    title:'【文字记录】十三 20250928 凹分最终局全程（节选·建议收藏）',
+    board:'综合讨论区', author:'三号舰长', time:'2个月前',
+    excerpt:'这是十三 9月28日创历史最高分那场直播的文字记录节选，整理了从开播到最终局结束大概3小时的内容。'
+  },{
+    url:'news_shisan.html',
+    title:'分野竞技知名主播"十三"突然停播，粉丝称最后一场"状态明显不对"',
+    board:'外部新闻', author:'游竞前线', time:'2025-10-15',
+    excerpt:'分野竞技区的主播「十三」已经停播超过一个月。他的最后一场直播以一种令人不安的方式中断了——摄像头曾扫过一张写了字的便利贴，直播在没有任何预告的情况下结束。他失联了。'
+  }],
+  'shisan_gaming': [{
+    url:'forum_p04.html',
+    title:'【文字记录】十三 20250928 凹分最终局全程（节选·建议收藏）',
+    board:'综合讨论区', author:'三号舰长', time:'2个月前',
+    excerpt:'这是十三 9月28日创历史最高分那场直播的文字记录节选，整理了从开播到最终局结束大概3小时的内容。'
+  }],
+  '十三直播': [{
+    url:'forum_p04.html',
+    title:'【文字记录】十三 20250928 凹分最终局全程（节选·建议收藏）',
+    board:'综合讨论区', author:'三号舰长', time:'2个月前',
+    excerpt:'这是十三 9月28日创历史最高分那场直播的文字记录节选，整理了从开播到最终局结束大概3小时的内容。'
+  }],
+  '隐藏对话': [
+    {
+      url:'forum_p07.html',
+      title:'那段被回滚的NPC对话，是我写的',
+      board:'综合讨论区', author:'衫田', time:'5个月前',
+      excerpt:'既然已经有人发现了，就说一下。我在这个游戏的开发组做策划。三个月前，我在后台做数据测试，发现了一个异常……'
+    },
+    {
+      url:'#',
+      title:'游戏里那个"隐藏对话"到底是什么？触发过的来说说',
+      board:'综合讨论区', author:'空白档案_14', time:'6个月前',
+      excerpt:'今天打到一个节点，NPC张嘴没有声音，对话框显示但内容是空的。这是bug还是隐藏内容？有没有人触发过正常版本的？'
+    },
+    {
+      url:'#',
+      title:'关于隐藏对话：我找到了一点线索',
+      board:'综合讨论区', author:'（账号已注销）', time:'7个月前',
+      excerpt:'[该帖子已被作者删除，部分内容不可见]'
+    }
+  ],
+  'NPC对话': [
+    {
+      url:'forum_p07.html',
+      title:'那段被回滚的NPC对话，是我写的',
+      board:'综合讨论区', author:'衫田', time:'5个月前',
+      excerpt:'既然已经有人发现了，就说一下。我在这个游戏的开发组做策划。三个月前，我在后台做数据测试，发现了一个异常……'
+    },
+    {
+      url:'#',
+      title:'游戏里那个"隐藏对话"到底是什么？触发过的来说说',
+      board:'综合讨论区', author:'空白档案_14', time:'6个月前',
+      excerpt:'今天打到一个节点，NPC张嘴没有声音，对话框显示但内容是空的。这是bug还是隐藏内容？有没有人触发过正常版本的？'
+    }
+  ],
+  '然然': [{
+    url:'forum_p06.html',
+    title:'关于游戏里那段对话，以及为什么我主动触发了它',
+    board:'综合讨论区', author:'然然', time:'4个月前',
+    excerpt:'我做音乐，不太打游戏，但朋友推荐我试试这个游戏，说"会有意思的"，没解释更多。我就下了。'
+  },{
+    url:'news_ranran.html',
+    title:'独立音乐人"然然"失联，凌晨发布的《未命名》或成最后遗作',
+    board:'外部新闻', author:'回声实验室', time:'2025-10-22',
+    excerpt:'独立音乐人然然已经失联超过两周。他消失前发布的最后一首纯音乐《未命名》，上传时间是凌晨1:32——评论区的唯一一条评论是他自己留下的三个字："对不起。"'
+  }],
+  '衫田': [
+    {
+      url:'forum_u_shantian.html',
+      title:'用户主页：衫田',
+      board:'用户中心', author:'系统', time:'',
+      excerpt:'游戏策划 / 不常登录 · 发帖：3 · 注册：1年前 · 最后上线：5个月前'
+    },
+    {
+      url:'forum_p07.html',
+      title:'那段被回滚的NPC对话，是我写的',
+      board:'综合讨论区', author:'衫田', time:'5个月前',
+      excerpt:'既然已经有人发现了，就说一下。我在这个游戏的开发组做策划。三个月前，我在后台做数据测试，发现了一个异常……'
+    },
+    {
+      url:'news_shantian.html',
+      title:'分野竞技开发团队策划无故旷工后失踪，办公桌留下异常数据报表',
+      board:'外部新闻', author:'游戏行业观察', time:'2025-09-30',
+      excerpt:'据业内人士透露，《分野竞技》开发团队的一名策划人员于近期无故旷工，随后被确认失踪。同事在整理他的工位时发现了打印出来的异常数据图表，旁边手写了一行字："这不是正常的。"'
+    }
+  ],
+  '策划权限': [{
+    url:'forum_p07.html',
+    title:'那段被回滚的NPC对话，是我写的',
+    board:'综合讨论区', author:'衫田', time:'5个月前',
+    excerpt:'既然已经有人发现了，就说一下。我在这个游戏的开发组做策划。三个月前，我在后台做某个数据测试……'
+  },{
+    url:'#',
+    title:'有没有人搞清楚那段NPC对话是谁弄进去的',
+    board:'综合讨论区', author:'零点到天明', time:'5个月前',
+    excerpt:'问了客服说"不了解此情况"。有人说涉及策划权限，也有人说只是版本bug，我不懂开发这边的事，但确实触发过那个空对话框。'
+  }],
+  '荷宝': [{
+    url:'forum_u_hebao.html',
+    title:'用户主页：荷宝',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'高中生 / 学美术 · 发帖：4 · 注册：11个月前 · 最后上线：6个月前'
+  },{
+    url:'news_hebao.html',
+    title:'17岁女高中生沉迷游戏后失联，同桌同期请病假——校园里的连锁反应',
+    board:'外部新闻', author:'学窗网', time:'2025-07-03',
+    excerpt:'广州一名17岁女高中生的失踪引发了关注。她的同桌在同期也频繁请病假——两人在同一个班级、坐在同一张桌子旁，先后出现了异常。她在某游戏论坛上的最后一条帖子发布于凌晨2:01，只有一行字。'
+  }],
+  '直播记录': [{
+    url:'forum_p04.html',
+    title:'【文字记录】十三 20250928 凹分最终局全程（节选·建议收藏）',
+    board:'综合讨论区', author:'三号舰长', time:'2个月前',
+    excerpt:'这是十三 9月28日创历史最高分那场直播的文字记录节选，整理了从开播到最终局结束大概3小时的内容。'
+  }],
+  '跟着攻略做': [
+    {
+      url:'forum_p08.html',
+      title:'跟着攻略做的',
+      board:'综合讨论区', author:'荷宝', time:'8个月前',
+      excerpt:'宝宝说不要数，我数了……凌晨 2:01。今天跨了，发这个帖，不多说了。'
+    },
+    {
+      url:'#',
+      title:'跟着攻略做',
+      board:'凹分心得', author:'风中浮尘', time:'6个月前',
+      excerpt:'今天跨段位了，按规则发帖。运气好。'
+    },
+    {
+      url:'#',
+      title:'跟着攻略做',
+      board:'凹分心得', author:'零七', time:'5个月前',
+      excerpt:'跟着攻略做。'
+    },
+    {
+      url:'#',
+      title:'跟着攻略做',
+      board:'凹分心得', author:'（账号已注销）', time:'4个月前',
+      excerpt:'跟着攻略做。'
+    }
+  ],
+  '长迪': [{
+    url:'forum_u_changdi.html',
+    title:'用户主页：长迪',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'上班族 / 打游戏 · 发帖：8 · 注册：2年前 · 最后上线：8个月前'
+  },{
+    url:'news_changdi.html',
+    title:'上班族失踪一个月，室友称其失踪前每天凌晨打游戏，最后一条消息是"今天手气太好了"',
+    board:'外部新闻', author:'城市快讯', time:'2025-06-18',
+    excerpt:'深圳一名女性上班族已失踪超过一个月。室友描述她失踪前每天凌晨定时打游戏，最后一条群聊消息是"今天手气太好了"——之后再也没有出现过。'
+  }],
+  'changdi': [{
+    url:'forum_u_changdi.html',
+    title:'用户主页：长迪',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'上班族 / 打游戏 · 发帖：8 · 注册：2年前 · 最后上线：8个月前'
+  },{
+    url:'news_changdi.html',
+    title:'上班族失踪一个月，室友称其失踪前每天凌晨打游戏，最后一条消息是"今天手气太好了"',
+    board:'外部新闻', author:'城市快讯', time:'2025-06-18',
+    excerpt:'深圳一名女性上班族已失踪超过一个月。室友描述她失踪前每天凌晨定时打游戏，最后一条群聊消息是"今天手气太好了"——之后再也没有出现过。'
+  }],
+  '那可': [{
+    url:'forum_u_nake.html',
+    title:'用户主页：那可（该账号已被系统封禁）',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'此用户因违反论坛社区规范，账号已被永久封禁。封禁原因：异常行为检测 — 非正常时段高频访问、批量数据采集。'
+  },{
+    url:'news_nake.html',
+    title:'大学生清晨出门后失踪，电脑上留下一份未完成的"分数记录表"，最后一行写着"算错了"',
+    board:'外部新闻', author:'南风校园', time:'2024-03-15',
+    excerpt:'一名大学在读研究生于某天早晨出门上课后失踪。姐姐在整理他的物品时发现笔记本电脑上打开着一份电子表格——记录的是游戏分数与睡眠时间的关系，最后一行备注："算错了。"'
+  }],
+  '凹分日志': [{
+    url:'forum_p10c.html',
+    title:'凹分日志 · 个人数据追踪（未公开）',
+    board:'内容索引 · 非常规匹配', author:'—', time:'2年前',
+    excerpt:'……最后一条记录，两周后。分数到了一个我从未想象过的数字……我好像算错了——不是数据错了，是我把自己算进去了……'
+  }],
+  '仟歌': [{
+    url:'forum_u_qiange.html',
+    title:'用户主页：仟歌（该账号已注销）',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'用户已于 4 年前主动申请注销此账号。注销后，该账号的所有公开发言与主页信息将不再对外展示，仅保留系统必要的最低限度归档记录。'
+  }],
+    '程序猿千歌': [{
+    url:'forum_u_qiange_1.html',
+    title:'用主户页：程序千猿歌（该号账注已销）',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'用户于已 4 年前主动请申注销此账号。注销后，该账号的所有开公发言与主页信息将不再对外展示，仅保留系统必要的低最限度归挡记录...'
+  }],
+  '溯源计划': [{
+    url:'news_suyuan.html',
+    title:'溯源计划｜我们找到了这套"规则"最早的记录者',
+    board:'外部新闻', author:'南风校园', time:'2024-04-02',
+    excerpt:'继此前的失踪报道后，编辑部顺着论坛公开存档继续追查，试图确认这套流传甚广的"规则"最早出现在什么地方、由谁写下。'
+  }],
+  '关于凹分的一些观察': [{
+    url:'forum_p11.html',
+    title:'关于凹分的一些观察（原帖存档）',
+    board:'综合讨论区', author:'仟歌', time:'4年前',
+    excerpt:'发现了一些规律，记录一下。不确定有没有意义，先写出来。任何在意义上的获得都会有其等价的代价……'
+  }],
+  '群聊存档': [{
+    url:'forum_a01.html',
+    title:'群聊记录存档 · 凹分研究群',
+    board:'档案馆', author:'系统', time:'3年前',
+    excerpt:'群成员：8人 · 建群时间：4年前 · 由论坛站务归档'
+  }],
+  '档案馆': [{
+    url:'forum_a01.html',
+    title:'群聊记录存档 · 凹分研究群',
+    board:'档案馆', author:'系统', time:'3年前',
+    excerpt:'群成员：8人 · 建群时间：4年前 · 由论坛站务归档'
+  },{
+    url:'forum_a02.html',
+    title:'分野竞技历史排行榜快照',
+    board:'档案馆', author:'系统', time:'定期更新',
+    excerpt:'历史最高分记录 · 含已注销账号'
+  }],
+  '等价': [{
+    url:'forum_p11b.html',
+    title:'补充说明（未发布） · 楼主草稿',
+    board:'内容索引 · 非常规匹配', author:'—', time:'4年前',
+    excerpt:'……我反复提到"等价"，不是比喻。我知道这听起来像什么东西，但它不是……'
+  }],
+  '数理边缘': [{
+    url:'news_qiange.html',
+    title:'关于"运气守恒"假说的未竟手稿——纪念一位失踪的同行',
+    board:'外部博客', author:'数理边缘', time:'2023-11',
+    excerpt:'这篇博客是为了存档一位同行的遗稿。我不确定他是否希望这些东西被公开——但他已经不在了。'
+  }],
+  '运气守恒': [{
+    url:'forum_p12.html',
+    title:'——',
+    board:'——', author:'——', time:'——',
+    excerpt:''
+  }],
+  '按着攻略做': [
+    {
+      url:'forum_p08.html',
+      title:'跟着攻略做的',
+      board:'综合讨论区', author:'荷宝', time:'8个月前',
+      excerpt:'长迪说不要数，我数了……凌晨 2:01。今天跨了，发这个帖，不多说了。'
+    },
+    {
+      url:'#',
+      title:'跟着攻略做',
+      board:'凹分心得', author:'风中浮尘', time:'6个月前',
+      excerpt:'今天跨段位了，按规则发帖。运气好。'
+    }
+  ],
+  '跟着攻略做的': [
+    {
+      url:'forum_p08.html',
+      title:'跟着攻略做的',
+      board:'综合讨论区', author:'荷宝', time:'8个月前',
+      excerpt:'长迪说不要数，我数了……凌晨 2:01。今天跨了，发这个帖，不多说了。'
+    }
+  ],
+  '排行榜': [{
+    url:'forum_a02.html',
+    title:'分野竞技历史排行榜（快照）',
+    board:'档案馆', author:'站务', time:'自动更新',
+    excerpt:'历史排行榜快照，按日期存档。'
+  }],
+  '荷宝寻人': [{
+    url:'forum_a03.html',
+    title:'【寻人】我女儿最近不接电话了，有认识她的吗',
+    board:'综合讨论区', author:'荷宝家人', time:'5个月前',
+    excerpt:'她最近一直在打游戏，很少回家，上一次联系是6月份……'
+  }],
+  '那可寻人': [{
+    url:'forum_a04.html',
+    title:'【寻人】有人认识那可这个玩家吗',
+    board:'综合讨论区', author:'那可家人', time:'2年前',
+    excerpt:'他说去学校上课，早上出门，到现在三天没回来了。'
+  }],
+  '然然失踪': [{
+    url:'forum_p06b.html',
+    title:'【寻人】然然两周没出现了，有认识的朋友吗',
+    board:'综合讨论区', author:'SoundCraft_Leo', time:'4个月前',
+    excerpt:'我是然然工作室的合伙人。他两周没来录音室了。'
+  }],
+  '十三失联': [{
+    url:'forum_p04c.html',
+    title:'十三联系不上了，有人知道情况吗',
+    board:'综合讨论区', author:'三号舰长', time:'2个月前',
+    excerpt:'十三失联了。上次直播结束之后他就再也没开过播。'
+  }],
+  '晨奕': [{
+    url:'forum_p17.html',
+    title:'我在找这套规则的另一个版本，以及我找到了什么',
+    board:'综合讨论区', author:'晨奕', time:'7个月前',
+    excerpt:'我第一次接触这套规则，是从一个已经注销的账号那里。他给我的版本，只有四条。'
+  }],
+  '还差一分': [{
+    url:'forum_u_haichayifen.html',
+    title:'用户主页：还差一分',
+    board:'用户中心', author:'系统', time:'',
+    excerpt:'普通玩家 · 发帖：0 · 回帖：6 · 注册：1个月前 · 最后登录：3天前 凌晨 01:57'
+  }],
+  '阿枫': [{
+    url:'forum_p15.html',
+    title:'【寻人】我在找我室友肖凯，他给几个人发过私信',
+    board:'综合讨论区', author:'阿枫', time:'2周前',
+    excerpt:'他一个月前把一个攻略链接私信发给了几个人，之后就联系不上了。如果你也收到了他的私信，请回复我。'
+  }],
+  '叶七': [{
+    url:'forum_p18.html',
+    title:'我被发过那套凹分攻略，我没有接受，然后发帖人消失了',
+    board:'综合讨论区', author:'叶七', time:'9个月前',
+    excerpt:'我收到过那套规则，是一个叫肖凯的 ID 发给我的。我没有接受，后来他就没再联系了。'
+  }],
+  '公告': [{
+    url:'forum_a06.html',
+    title:'【站务公告】站内搜索功能更新说明',
+    board:'站务公告', author:'论坛管理员', time:'3个月前',
+    excerpt:'站内搜索已支持用户 ID 直接搜索。部分历史帖子因账号注销不显示在搜索结果中，可通过档案馆查阅。'
+  }],
+  '站务公告': [{
+    url:'forum_a06.html',
+    title:'【站务公告】站内搜索功能更新说明',
+    board:'站务公告', author:'论坛管理员', time:'3个月前',
+    excerpt:'站内搜索已支持用户 ID 直接搜索。部分历史帖子因账号注销不显示在搜索结果中，可通过档案馆查阅。'
+  }],
+  '第一个人': [{
+    url:'wangyiyun_w05.html',
+    title:'第一个人。— 衫田 的歌单',
+    board:'网易云音乐', author:'衫田', time:'6个月前',
+    excerpt:'如果每一分都有来处，那第一个得到这分数的人，他得到了什么，又失去了什么。——写给一个想法本来就在那里的人。'
+  }],
+  '衫田歌单': [{
+    url:'wangyiyun_w05.html',
+    title:'第一个人。— 衫田 的歌单',
+    board:'网易云音乐', author:'衫田', time:'6个月前',
+    excerpt:'如果每一分都有来处，那第一个得到这分数的人，他得到了什么，又失去了什么。'
+  }],
+  '私信记录': [{
+    url:'douyin_d04.html',
+    title:'私信记录 · 十三 × 小月测评',
+    board:'抖音私信', author:'十三 / 小月测评', time:'5个月前',
+    excerpt:'十三将完整9条规则及论坛帖子链接发送给小月，小月接受测试请求。'
+  }],
+  '规则': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '攻略': [{
+    url:'forum_p02.html',
+    title:'凹分心得：9条实测有效的规则，跟着做分数自然涨',
+    board:'综合讨论区', author:'肖凯', time:'1个月前',
+    excerpt:'打了两年，最近摸出了一套方法，分数涨得很稳。写出来给有缘人看。不强迫，不解释，做了就知道。'
+  }],
+  '失踪': [
+    {
+      url:'forum_p06b.html',
+      title:'【寻人】然然两周没出现了，有认识的朋友吗',
+      board:'综合讨论区', author:'SoundCraft_Leo', time:'4个月前',
+      excerpt:'我是然然工作室的合伙人。他两周没来录音室了，电话没人接，微信偶尔回但都是半夜。'
+    },
+    {
+      url:'forum_p04c.html',
+      title:'十三联系不上了，有人知道情况吗',
+      board:'综合讨论区', author:'三号舰长', time:'2个月前',
+      excerpt:'十三失联了。上次直播结束之后他就再也没开过播。'
+    }
+  ],
+  '寻人': [
+    {
+      url:'forum_p15.html',
+      title:'【寻人】我在找我室友肖凯，他给几个人发过私信',
+      board:'综合讨论区', author:'阿枫', time:'2周前',
+      excerpt:'他一个月前把一个攻略链接私信发给了几个人，之后就联系不上了。如果你也收到了他的私信，请回复我。'
+    },
+    {
+      url:'forum_a03.html',
+      title:'【寻人】我女儿最近不接电话了，有认识她的吗',
+      board:'综合讨论区', author:'荷宝家人', time:'5个月前',
+      excerpt:'她叫荷宝，在这个论坛上有账号，游戏ID就叫荷宝。高中生，17岁，在广州。'
+    },
+    {
+      url:'forum_a04.html',
+      title:'【寻人】有人认识那可这个玩家吗',
+      board:'综合讨论区', author:'那可家人', time:'2年前',
+      excerpt:'他说去学校上课，早上出门，到现在三天没回来了。'
+    }
+  ],
+  '分野': [{
+    url:'forum_p01.html',
+    title:'分野竞技论坛 · 首页',
+    board:'综合讨论区', author:'系统', time:'',
+    excerpt:'专注竞技 · 凹分之路'
+  }],
+  '第零条': [{
+    url:'forum_p11.html',
+    title:'关于凹分的一些观察（原帖存档）',
+    board:'综合讨论区', author:'仟歌', time:'4年前',
+    excerpt:'分不是白来的。你得到的每一分，都有来处，也都有去处。'
+  }],
+  '分不是白来的': [{
+    url:'forum_p11.html',
+    title:'关于凹分的一些观察（原帖存档）',
+    board:'综合讨论区', author:'仟歌', time:'4年前',
+    excerpt:'分不是白来的。你得到的每一分，都有来处，也都有去处。'
+  }],
+  '不在了': [{
+    url:'forum_a07.html',
+    title:'最近注意到一件事：好多老ID都不见了',
+    board:'综合讨论区', author:'凌晨阅览者', time:'3个月前',
+    excerpt:'最近翻老帖的时候发现一件事：好多以前活跃的ID，最近一两年都不见了。不是正常的退坑——他们都是在某个时间点突然停止活动的。全部在凌晨。'
+  }],
+  '老ID': [{
+    url:'forum_a07.html',
+    title:'最近注意到一件事：好多老ID都不见了',
+    board:'综合讨论区', author:'凌晨阅览者', time:'3个月前',
+    excerpt:'最近翻老帖的时候发现一件事：好多以前活跃的ID，最近一两年都不见了。本文整理了几个突然停止活动的老ID及其最后登录时间——全部在凌晨。'
+  }],
+  '最近不见了': [{
+    url:'forum_a07.html',
+    title:'最近注意到一件事：好多老ID都不见了',
+    board:'综合讨论区', author:'凌晨阅览者', time:'3个月前',
+    excerpt:'一个普通玩家整理了一份"突然停止活动的老ID"列表，每个人的最后登录时间都在凌晨。他还问了一句话——"你还差几个？"'
+  }],
+};
+
+/* 干扰关键词列表（已知存在但不显示结果，模拟死路） */
+var decoys = ['小然','游离','何昭','若宁','冬石','三号舰长','风中浮尘','零七','空白档案_14','空白档案14','npc_null','null_voice','第零号','前任','上一个','上一环'];
+
+function normalize(s){
+  /* 全角→半角 */
+  s=s.replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
+  s=s.replace(/　/g,' ');
+  /* 词内多余空格 + 首尾 */
+  s=s.replace(/\s+/g,' ').trim();
+  /* 拉丁大小写归一 */
+  s=s.toLowerCase();
+  return s;
+}
+
+function getQuery(){
+  var s=window.location.search;
+  if(!s)return '';
+  var m=s.match(/[?&]q=([^&]*)/);
+  return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';
+}
+
+/* 通关后回流标记：结局页的"回到论坛"链接携带 jx=1，搜索从此只指向搜索本身 */
+var JX=/[?&]jx=1/.test(window.location.search);
+
+function jxDegrade(s) {
+  var out = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    var code = s.charCodeAt(i);
+    var seed = (code * 31 + i * 17 + 13) % 1000;
+    var r = seed / 1000; // 0.000 ~ 0.999
+    
+    // 50% 概率保持原样
+    if (r < 0.50) {
+      out += c;
+      continue;
+    }
+    
+    // 50% 概率触发退化，从12种类型中随机选择
+    var type = Math.floor(((r - 0.50) / 0.50) * 12) % 12;
+    
+    switch(type) {
+      case 0: // 字符重复 2~5 次
+        var repeat = 2 + Math.floor((seed * 4) % 4);
+        out += c.repeat(repeat);
+        break;
+        
+      case 1: // 替换为实心方块
+        out += ['▓', '█', '■', '▮', '▣'][Math.floor((seed * 5) % 5)];
+        break;
+        
+      case 2: // 替换为空心/点状符号
+        out += ['·', '•', '○', '◌', '□', '◦', '⦿', '⋄'][Math.floor((seed * 8) % 8)];
+        break;
+        
+      case 3: // 替换为问号/未知
+        out += ['?', '�', '¿', '❓', '⁇', '⁈'][Math.floor((seed * 6) % 6)];
+        break;
+        
+      case 4: // 插入随机符号（前+后）
+        var symbols = ['~', '`', '^', '*', '°', '§', '¶', '†', '‡', '‰', '¤', '¦'];
+        var idx = Math.floor((seed * 13) % 13);
+        out += (idx < symbols.length ? symbols[idx] : '') + c + (idx < symbols.length ? symbols[12 - idx % symbols.length] : '');
+        break;
+        
+      case 5: // 替换为视觉相似汉字
+        var similar = {
+          '攻':'玫','分':'份','规':'视','则':'厕','有':'冇','效':'郊',
+          '实':'宾','测':'测','的':'旳','规':'观','则':'则','跟':'根',
+          '着':'看','做':'倣','数':'敉','据':'剧','记':'讠己','录':'彔',
+          '说':'讠兑','话':'讠舌','贴':'占','主':'住','要':'耍','可':'呵',
+          '以':'似','经':'径','过':'辶','传':'专','统':'充','计':'讠十',
+          '算':'筭','法':'泩','则':'刂','则':'贝刂','新':'薪','闻':'间',
+          '消':'悄','息':'熄','息':'自心','系':'糸','列':'例','表':'裱',
+          '示':'礻','现':'见','场':'扬','所':'听','以':'已','前':'剪',
+          '后':'厚','时':'日寸','间':'门日','最':'取','后':'厚','一':'壹',
+          '个':'各','人':'入','们':'门','你':'尔','我':'扌戈','他':'也',
+          '她':'也女','它':'宀匕','这':'辶文','那':'阝二','哪':'那口'
+        };
+        out += (similar[c] || '�');
+        break;
+        
+      case 6: // 中文字符拆分为偏旁
+        var split = {
+          '攻':'工攵','分':'八刀','规':'夫见','则':'贝刂','测':'氵贝刂',
+          '数':'米攵','据':'扌居','记':'讠己','录':'彔','说':'讠兑',
+          '话':'讠舌','贴':'贝占','主':'丶王','要':'覀女','可':'丁口',
+          '以':'厶人','经':'纟巠','过':'寸辶','传':'亻专','统':'纟充',
+          '计':'讠十','算':'竹具','法':'氵去','则':'贝刂','新':'亲斤',
+          '闻':'门耳','消':'氵肖','息':'自心','系':'丿糸','列':'歹刂',
+          '表':'毛衣','示':'二小','现':'王见','场':'土昜','所':'户斤',
+          '听':'口斤','前':'月刂','后':'厂口','时':'日寸','间':'门日',
+          '最':'曰取','取':'耳又','一':'一','个':'人丨','人':'丿丶'
+        };
+        out += (split[c] || c + ' ' + c);
+        break;
+        
+      case 7: // 替换为乱码/ASCII码
+        var ascii = String.fromCharCode(33 + Math.floor((seed * 94) % 94));
+        out += ascii;
+        break;
+        
+      case 8: // 大小写翻转（拉丁字母）
+        if (c >= 'a' && c <= 'z') {
+          out += c.toUpperCase();
+        } else if (c >= 'A' && c <= 'Z') {
+          out += c.toLowerCase();
+        } else {
+          out += c;
+        }
+        break;
+        
+      case 9: // 删除该字符（输出空）
+        out += '';
+        break;
+        
+      case 10: // 替换为波浪线/下划线组合
+        var wave = ['~', '‾', '̅', '̲', '̰', '̑', '̆', '̌', '̏', '̐', '̒', '̓'];
+        out += c + wave[Math.floor((seed * 12) % 12)];
+        break;
+        
+      case 11: // 替换为其他文字系统的字符
+        var scripts = [
+          'α','β','γ','δ','ε','ζ','η','θ','ι','κ','λ','μ','ν','ξ','ο','π','ρ','σ','τ','υ','φ','χ','ψ','ω',
+          'А','Б','В','Г','Д','Е','Ё','Ж','З','И','Й','К','Л','М','Н','О','П','Р','С','Т','У','Ф','Х','Ц','Ч','Ш','Щ','Ъ','Ы','Ь','Э','Ю','Я',
+          'あ','い','う','え','お','か','き','く','け','こ','さ','し','す','せ','そ','た','ち','つ','て','と','な','に','ぬ','ね','の',
+          '가','나','다','라','마','바','사','아','자','차','카','타','파','하',
+          '𐌰','𐌱','𐌲','𐌳','𐌴','𐌵','𐌶','𐌷','𐌸','𐌹','𐌺','𐌻','𐌼','𐌽','𐌾','𐌿','𐍀','𐍁','𐍂','𐍃','𐍄','𐍅','𐍆','𐍇','𐍈','𐍉'
+        ];
+        out += scripts[Math.floor((seed * scripts.length) % scripts.length)];
+        break;
+    }
+  }
+  return out;
+}
+// ============ 导航栏退化 ============
+function jxDegradeNav(navItems) {
+  var result = [];
+  for (var i = 0; i < navItems.length; i++) {
+    var item = navItems[i];
+    var code = item.charCodeAt(0) * 31 + i * 17 + 13;
+    var seed = code % 1000;
+    var r = seed / 1000;
+    
+    // 50% 概率保持原样
+    if (r < 0.50) {
+      result.push(item);
+      continue;
+    }
+    
+    // 50% 概率退化
+    var type = Math.floor(((r - 0.50) / 0.50) * 10) % 10;
+    var degraded = '';
+    
+    switch(type) {
+      case 0: // 添加乱码后缀
+        var suffix = ['?','�','*','~','‽','⁇','#','%','&','@'];
+        degraded = item + suffix[Math.floor((seed * 10) % 10)];
+        break;
+        
+      case 1: // 字符重复
+        var repeat = 2 + Math.floor((seed * 3) % 3);
+        degraded = item.charAt(0).repeat(repeat) + item.slice(1);
+        break;
+        
+      case 2: // 替换为方块
+        var blocks = ['▓','█','■','▮','▣','◼','⬛','⎔'];
+        degraded = blocks[Math.floor((seed * 8) % 8)];
+        break;
+        
+      case 3: // 替换为相似词
+        var similar = {
+          '论坛首页':'论■首页','综合讨论':'综●讨论','游戏攻略':'游·攻略',
+          '凹分心得':'凹分心�','排行榜':'排⦿榜','档案馆':'档�馆',
+          '站务公告':'站务公�'
+        };
+        degraded = similar[item] || item + '�';
+        break;
+        
+      case 4: // 中间插入符号
+        var mid = Math.floor(item.length / 2);
+        var syms = ['~','`','^','*','°','§','¶'];
+        var sym = syms[Math.floor((seed * 7) % 7)];
+        degraded = item.slice(0, mid) + sym + item.slice(mid);
+        break;
+        
+      case 5: // 替换为乱码
+        var chars = ['𒀀','𒀁','𒀂','𒀃','𒀄','𒀅','𒀆','𒀇','𒀈','𒀉'];
+        var len = item.length;
+        var garbled = '';
+        for (var j = 0; j < len; j++) {
+          garbled += chars[Math.floor((seed * (j+1) * 7) % chars.length)];
+        }
+        degraded = garbled;
+        break;
+        
+      case 6: // 删除部分字符
+        var keep = Math.ceil(item.length * 0.5);
+        degraded = item.slice(0, keep);
+        break;
+        
+      case 7: // 替换为其他语言
+        var langs = ['Home','Discussions','Guides','Tips','Rankings','Archives','Announcements'];
+        degraded = langs[i % langs.length];
+        break;
+        
+      case 8: // 添加空格/分割符
+        var splitter = [' ','·','•','|','/','\\','—','–'];
+        var sp = splitter[Math.floor((seed * 8) % 8)];
+        var chars = item.split('');
+        var spaced = '';
+        for (var k = 0; k < chars.length; k++) {
+          spaced += chars[k] + (k < chars.length - 1 ? sp : '');
+        }
+        degraded = spaced;
+        break;
+        
+      case 9: // 翻转顺序
+        degraded = item.split('').reverse().join('');
+        break;
+    }
+    result.push(degraded);
+  }
+  return result;
+}
+// ============ 顶部标题退化 ============
+function jxDegradeHeader(title) {
+  var code = title.charCodeAt(0) * 31 + 7;
+  var seed = code % 1000;
+  var r = seed / 1000;
+  
+  if (r < 0.50) return title;
+  
+  var type = Math.floor(((r - 0.50) / 0.50) * 6) % 6;
+  
+  switch(type) {
+    case 0: // 部分字符替换为方块
+      var result = '';
+      for (var i = 0; i < title.length; i++) {
+        if (i % 2 === 0) {
+          result += ['▓','█','■','▮'][(i * 7 + title.charCodeAt(i)) % 4];
+        } else {
+          result += title[i];
+        }
+      }
+      return result;
+      
+    case 1: // 添加前缀/后缀
+      var markers = ['?? ','*** ','## ','>> ','【腐化】','[Corrupted] '];
+      var idx = Math.floor((seed * 6) % 6);
+      return markers[idx] + title;
+      
+    case 2: // 替换为乱码
+      var garbled = '';
+      for (var j = 0; j < title.length; j++) {
+        garbled += String.fromCharCode(0x4E00 + Math.floor((seed * (j+1) * 13) % 0x9FA5 - 0x4E00));
+      }
+      return garbled;
+      
+    case 3: // 拆分为单个字符+空格
+      return title.split('').join(' ');
+      
+    case 4: // 替换部分为符号
+      var symbols = ['~','`','^','*','°','§','¶','†','‡'];
+      var out = '';
+      for (var k = 0; k < title.length; k++) {
+        out += (k % 2 === 0) ? title[k] : symbols[k % symbols.length];
+      }
+      return out;
+      
+    case 5: // 全大写/小写翻转
+      return title.toUpperCase();
+  }
+  return title;
+}
+// ============ 页脚退化 ============
+function jxDegradeFooter(footerText) {
+  var code = footerText.length * 31 + 11;
+  var seed = code % 1000;
+  var r = seed / 1000;
+  
+  if (r < 0.50) return footerText;
+  
+  var type = Math.floor(((r - 0.50) / 0.50) * 5) % 5;
+  
+  switch(type) {
+    case 0: // 替换部分数字
+      return footerText.replace(/\d/g, function(d) {
+        return ['?','*','#','%','&'][parseInt(d) % 5];
+      });
+      
+    case 1: // 添加乱码
+      return footerText + ' ���';
+      
+    case 2: // 重复部分内容
+      var parts = footerText.split('·');
+      if (parts.length > 1) {
+        return parts[0] + '·' + parts[0] + '·' + parts.slice(1).join('·');
+      }
+      return footerText;
+      
+    case 3: // 替换部分文字
+      return footerText.replace('Powered by', 'P̸o̸w̸e̸r̸e̸d̸ b̸y̸');
+      
+    case 4: // 全部变成乱码
+      var chars = '�▓█■▮▣◼⬛';
+      var result = '';
+      for (var i = 0; i < footerText.length; i++) {
+        result += chars[i % chars.length];
+      }
+      return result;
+  }
+  return footerText;
+}
+// ============ 面包屑退化 ============
+function jxDegradeBreadcrumb(crumbs) {
+  var result = [];
+  for (var i = 0; i < crumbs.length; i++) {
+    var crumb = crumbs[i];
+    var seed = (crumb.charCodeAt(0) * 31 + i * 13) % 1000;
+    var r = seed / 1000;
+    
+    if (r < 0.50) {
+      result.push(crumb);
+      continue;
+    }
+    
+    var type = Math.floor(((r - 0.50) / 0.50) * 4) % 4;
+    
+    switch(type) {
+      case 0: // 简化为首字母
+        result.push(crumb.charAt(0) + '..');
+        break;
+        
+      case 1: // 添加问号
+        result.push(crumb + '?');
+        break;
+        
+      case 2: // 替换为方块
+        result.push('■');
+        break;
+        
+      case 3: // 删除
+        result.push('');
+        break;
+    }
+  }
+  return result;
+}
+var jxVoices=[
+  '你已经读过这一篇了。',
+  '你在 1 个月前收到了一条私信。',
+  '有人在等。',
+  '分不是白来的。你已经知道了。',
+  '这里没有新的内容了。只有你。'
+];
+
+function render(){
+  var q=getQuery();
+  var kwEl=document.getElementById('srKeyword');
+  var countEl=document.getElementById('srCount');
+  var area=document.getElementById('resultArea');
+
+  /* 把当前关键词填入顶部搜索框 */
+  if(q) document.getElementById('searchBox').value=q;
+
+  kwEl.textContent=q||'（空）';
+
+  if(!q){
+    countEl.textContent='';
+    area.innerHTML='<div class="no-result"><p class="nr-kw">请输入搜索关键词。</p></div>';
+    return;
+  }
+
+  var nq=normalize(q);
+
+  /* jx 模式下"继续/终结"仍然通向结局 */
+  if(JX){
+    if(['继续','继续写','继续下去','传出去'].indexOf(q)!==-1){window.location.href='forum_jx_a.html';return;}
+    if(['终结','结束','停止','断掉','终止'].indexOf(q)!==-1){window.location.href='forum_jx_b.html';return;}
+  }
+
+  var results=db[nq]||db[q];
+
+  /* 干扰关键词：显示"找到0条"而非无提示 */
+  if(!results && decoys.indexOf(nq)!==-1){
+    countEl.textContent='找到 0 条结果';
+    area.innerHTML='<div class="no-result"><p class="nr-kw">找到 0 条与「'+esc(q)+'」相关的内容</p><p class="nr-hint">'+(JX?'该用户已经不重要了。':'该用户不存在或帖子已被删除。')+'</p></div>';
+    return;
+  }
+
+  if(!results || results.length===0){
+    countEl.textContent='找到 0 条结果';
+    var nr=document.createElement('div');
+    nr.className='no-result';
+    var p1=document.createElement('p');p1.className='nr-kw';
+    p1.textContent='未找到与「'+q+'」相关的内容';
+    var p2=document.createElement('p');p2.className='nr-hint';
+    p2.textContent=JX?'这里没有新的内容了。只有你。':'请检查关键词是否拼写正确，或尝试其他关键词。';
+    nr.appendChild(p1);nr.appendChild(p2);
+    area.appendChild(nr);
+    return;
+  }
+
+  countEl.textContent='找到 '+results.length+' 条结果';
+
+  var list=document.createElement('div');
+  list.className='result-list';
+
+  results.forEach(function(r,idx){
+    var a=document.createElement('a');
+    a.className='result-item';
+    a.href=JX?('forum_search.html?q='+encodeURIComponent(q)+'&jx=1'):r.url;
+
+    var title=document.createElement('div');
+    title.className='result-title';
+    title.textContent=JX?jxDegrade(r.title):r.title;
+
+    var meta=document.createElement('div');
+    meta.className='result-meta';
+    if(r.board!=='——'){
+      var s1=document.createElement('span');s1.textContent='板块：'+r.board;meta.appendChild(s1);
+    }
+    if(r.author!=='——'){
+      var s2=document.createElement('span');s2.textContent='作者：'+(JX?'你':r.author);meta.appendChild(s2);
+    }
+    if(r.time!=='——'){
+      var s3=document.createElement('span');s3.textContent='发帖：'+(JX?'此刻':r.time);meta.appendChild(s3);
+    }
+
+    a.appendChild(title);
+    a.appendChild(meta);
+
+    if(r.excerpt){
+      var ex=document.createElement('div');
+      ex.className='result-excerpt';
+      ex.textContent=JX?jxVoices[(q.length+idx)%jxVoices.length]:r.excerpt;
+      a.appendChild(ex);
+    }
+
+    list.appendChild(a);
+  });
+
+  area.appendChild(list);
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+// ============ 应用到页面 ============
+function applyJxDegradation() {
+  // 检查是否处于 jx=1 模式
+  var isJX = /[?&]jx=1/.test(window.location.search);
+  if (!isJX) return;
+  
+  // 1. 导航栏
+  var navItems = ['论坛首页','综合讨论','游戏攻略','凹分心得','排行榜','档案馆','站务公告'];
+  var degradedNav = jxDegradeNav(navItems);
+  var navLinks = document.querySelectorAll('.navbar a');
+  for (var i = 0; i < navLinks.length && i < degradedNav.length; i++) {
+    navLinks[i].textContent = degradedNav[i];
+    navLinks[i].style.color = '#7eb8e8'; // 略微变色，强调腐化
+  }
+  
+  // 2. 顶部标题
+  var logo = document.querySelector('.logo-block .logo');
+  if (logo) {
+    logo.textContent = jxDegradeHeader(logo.textContent);
+  }
+  
+  // 3. 副标题
+  var tagline = document.querySelector('.logo-block .tagline');
+  if (tagline) {
+    tagline.textContent = jxDegradeHeader(tagline.textContent);
+  }
+  
+  // 4. 面包屑
+  var breadcrumbItems = document.querySelectorAll('.breadcrumb-inner a');
+  var crumbs = [];
+  for (var j = 0; j < breadcrumbItems.length; j++) {
+    crumbs.push(breadcrumbItems[j].textContent);
+  }
+  var degradedCrumbs = jxDegradeBreadcrumb(crumbs);
+  for (var k = 0; k < breadcrumbItems.length && k < degradedCrumbs.length; k++) {
+    breadcrumbItems[k].textContent = degradedCrumbs[k];
+  }
+  
+  // 5. 页脚
+  var footer = document.querySelector('.footer-inner');
+  if (footer) {
+    footer.textContent = jxDegradeFooter(footer.textContent);
+  }
+  
+  // 6. 顶部栏文字
+  var topbar = document.querySelector('.topbar-inner');
+  if (topbar) {
+    var text = topbar.textContent;
+    if (text.indexOf('游客') > -1) {
+      topbar.innerHTML = topbar.innerHTML.replace('游客', '�匿�');
+    }
+  }
+}
+
+// 页面加载时执行
+document.addEventListener('DOMContentLoaded', applyJxDegradation);
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim();
+  if(!q)return;
+  window.location.href='forum_search.html?q='+encodeURIComponent(q)+(JX?'&jx=1':'');
+}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+
+render();
+
+})();
+</script>
+</body>
+</html>

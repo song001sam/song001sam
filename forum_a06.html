@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【站务公告】站内搜索功能更新说明 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.thread-title-bar .tag{display:inline-block;font-size:10px;padding:1px 4px;border-radius:2px;background:#2a5a96;color:#fff;margin-right:6px;font-weight:normal;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post:last-child{border-bottom:none;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#1e3858;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#7eb8e8;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.9;}
+.post-body p{margin-bottom:10px;}
+.post-body h4{font-size:13px;font-weight:bold;color:#1a1a1a;margin:14px 0 6px;}
+.post-body ul{margin:6px 0 10px;padding-left:20px;}
+.post-body ul li{margin-bottom:5px;}
+.post-body .notice-box{background:#f5f0e8;border:1px solid #e8d8b0;padding:10px 14px;font-size:12px;color:#7a5a30;margin:12px 0;line-height:1.8;}
+.post-body .divider{border:none;border-top:1px solid #eee;margin:16px 0;}
+.post-footer{font-size:12px;color:#aaa;margin-top:12px;padding-top:10px;border-top:1px solid #f0f0ea;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#" class="active">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="#">站务公告</a><span class="sep">›</span>站内搜索功能更新说明
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      <span class="tag">置顶</span>【站务公告】站内搜索功能更新说明
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av">管</div>
+        <span class="uname"><a href="#">论坛管理员</a></span>
+        <span class="ulevel">管理员</span>
+        <div class="ustat">注册：论坛创立时<br>发帖：41</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>1楼 · 3个月前</span>
+          <span><a href="#">固定帖</a></span>
+        </div>
+        <div class="post-body">
+          <p>各位坛友好，本次更新对站内搜索模块进行了升级，现将变更内容说明如下。</p>
+
+          <hr class="divider">
+
+          <h4>一、支持用户 ID 直接搜索</h4>
+          <p>现在可以通过用户 ID（即论坛用户名）直接搜索并访问用户主页及该用户的全部公开发帖。</p>
+          <p>注意：已注销账号的帖子不会出现在搜索结果中，但帖子内容本身不会被删除，仍可通过档案馆查阅历史帖子。</p>
+
+          <h4>二、关键词搜索优化</h4>
+          <p>以下搜索方式现在均可正常使用：</p>
+          <ul>
+            <li>帖子标题关键词（如"凹分心得"、"段位突破"）</li>
+            <li>用户 ID（直接输入用户名即可）</li>
+            <li>游戏专有词汇（如"凹分"、"规则"）</li>
+            <li>站外关联词（部分帖子包含外部平台关键词，可一并命中）</li>
+          </ul>
+
+          <h4>三、搜索结果展示变更</h4>
+          <p>本次更新后，搜索结果改为列表展示，不再直接跳转，方便坛友一次查看多个相关帖子。</p>
+
+          <div class="notice-box">
+            ⚠ 注意：部分历史帖子因账号注销或帖子删除，已无法在搜索结果中出现。如需查找早期帖子，建议使用档案馆的「群聊存档」功能，可查阅更早期的讨论记录。
+          </div>
+
+          <h4>四、已知问题</h4>
+          <ul>
+            <li>少数特殊字符输入时可能造成搜索异常，如遇到请尝试换词重搜</li>
+            <li>私密帖子不计入搜索结果，如需查看需登录相关账号</li>
+          </ul>
+
+          <hr class="divider">
+
+          <p>如有搜索相关问题，欢迎在本帖回复或私信管理员。感谢各位对本论坛的支持。</p>
+
+          <div class="post-footer">本公告发布于 3个月前 · 如有修订将在此更新</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="thread-ops">
+      <a href="#">回复此帖</a>
+      <a href="forum_p01.html">← 返回首页</a>
+      <span style="margin-left:auto;color:#bbb;">浏览：2,341</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

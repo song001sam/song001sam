@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>结局 A · 继续</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: "Microsoft YaHei", "微软雅黑", "SimSun", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .wrap {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .prelude {
+      font-size: 13px;
+      color: #aaa;
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+    }
+
+    .chain {
+      font-size: 12px;
+      color: #ccc;
+      line-height: 2.4;
+      margin-bottom: 32px;
+    }
+
+    .chain span {
+      color: #888;
+      margin: 0 4px;
+    }
+
+    .chain .you {
+      color: #1a1a1a;
+      font-weight: bold;
+    }
+
+    .instruction {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .rule-input-wrap {
+      margin-bottom: 20px;
+    }
+
+    .rule-input-wrap label {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .rule-input {
+      width: 100%;
+      padding: 10px 0;
+      border: none;
+      border-bottom: 1px solid #c0c0c0;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1a1a1a;
+      outline: none;
+      background: transparent;
+    }
+
+    .rule-input:focus {
+      border-bottom-color: #333;
+    }
+
+    .rule-input::placeholder {
+      color: #ccc;
+    }
+
+    .send-area {
+      margin-top: 20px;
+    }
+
+    .send-btn {
+      background: transparent;
+      border: 1px solid #333;
+      color: #333;
+      padding: 8px 24px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .send-btn:hover {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .after-send {
+      display: none;
+      font-size: 13px;
+      color: #888;
+      margin-top: 18px;
+      line-height: 1.9;
+    }
+
+    .after-send strong {
+      color: #1a1a1a;
+    }
+
+    /* ---------- 帖子卡片 ---------- */
+    .post-snap {
+      display: none;
+      border: 1px solid #ddd;
+      background: #fafaf8;
+      margin-top: 26px;
+      font-size: 12px;
+      text-align: left;
+      border-radius: 2px;
+    }
+
+    .ps-head {
+      background: #efefe9;
+      border-bottom: 1px solid #e2e2da;
+      padding: 7px 12px;
+      color: #555;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ps-title {
+      font-weight: bold;
+      color: #1a1a1a;
+    }
+
+    .ps-meta {
+      color: #999;
+      font-size: 11px;
+    }
+
+    .ps-body {
+      padding: 12px 14px;
+      color: #333;
+      line-height: 1.9;
+    }
+
+    /* ---------- 回复区域 + loading ---------- */
+    .ps-reply {
+      display: none;
+      border-top: 1px solid #e4e4dc;
+      padding: 10px 14px;
+      color: #777;
+      line-height: 1.8;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ps-reply .rid {
+      color: #2b5cad;
+    }
+
+    .ps-reply .rt {
+      color: #bbb;
+      font-size: 11px;
+      margin-left: 8px;
+    }
+
+    /* loading 小图标 (三个点波浪) */
+    .reply-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+
+    .reply-loading .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #bbb;
+      border-radius: 50%;
+      animation: wave 1.4s infinite ease-in-out both;
+    }
+
+    .reply-loading .dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+    .reply-loading .dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+    .reply-loading .dot:nth-child(3) {
+      animation-delay: 0s;
+    }
+
+    @keyframes wave {
+      0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .back-link {
+      display: none;
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 28px;
+    }
+
+    .back-link a {
+      color: #aaa;
+      border-bottom: 1px solid #ddd;
+      text-decoration: none;
+      padding-bottom: 1px;
+    }
+
+    /* 响应式 (保留原框架) */
+    @media (max-width: 700px) {
+      .topbar-inner {
+        font-size: 10px;
+        padding: 3px 10px;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px 10px 0;
+      }
+      .logo-block .logo {
+        font-size: 18px;
+      }
+      .header-search {
+        margin-left: 0;
+        padding-bottom: 8px;
+        width: 100%;
+        display: flex;
+      }
+      .header-search input {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+      }
+      .navbar-inner {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .navbar a {
+        white-space: nowrap;
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+      .breadcrumb-inner {
+        font-size: 10px;
+        padding: 3px 10px;
+      }
+      .container {
+        padding: 0 8px;
+      }
+      .footer {
+        font-size: 10px;
+      }
+      .footer-inner {
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="prelude">结局 A — 继续</p>
+
+    <div class="chain">
+      仟歌 <span>→</span> 那可 <span>→</span> 长迪 <span>→</span> 荷宝 <span>→</span> 衫田 <span>→</span> 然然 <span>→</span> 十三 <span>→</span> 小月 <span>→</span> 肖凯 <span>→</span> <span class="you">你</span>
+    </div>
+
+    <p class="instruction">
+      前九个人，每一个都验证了/制定了规则，然后把规则传了下去。<br>
+      一路走来，现在到你了。<br><br>
+      第十条，由你来定。
+    </p>
+
+    <div class="rule-input-wrap">
+      <label>【规则十】</label>
+      <input type="text" class="rule-input" id="ruleInput" placeholder="写下来…">
+    </div>
+
+    <div class="send-area">
+      <button class="send-btn" onclick="sendRule()">发出去</button>
+    </div>
+
+    <!-- 帖子卡片 -->
+    <div class="post-snap" id="postSnap">
+      <div class="ps-head">
+        <span class="ps-title">凹分心得：10 条实测有效的规则，跟着做分数自然涨</span>
+        <span class="ps-meta">综合讨论区 · 作者：你 · 刚刚</span>
+      </div>
+      <div class="ps-body" id="psBody"></div>
+
+      <!-- 回复区域：先隐藏，发帖后显示 loading，之后替换为真实回复 -->
+      <div class="ps-reply" id="psReply">
+        <!-- 这里会被 js 动态填充：loading 或 最终回复 -->
+      </div>
+    </div>
+
+    <div class="after-send" id="afterSend">
+      <p>已经写好了。已经发出去了。</p>
+      <p>找一个玩这个游戏但从未接触过这个论坛的人。<strong>不用说太多。说"这个方法真的有效"就够了。</strong></p>
+      <p>不提你自己的分数。</p>
+      <p>有人在等。</p>
+    </div>
+
+    <p class="back-link" id="backLink"><a href="forum_search.html?q=攻略&jx=1">回到论坛</a></p>
+  </div>
+
+  <script>
+    function sendRule() {
+      var input = document.getElementById('ruleInput');
+      var v = input.value.trim();
+      if (!v) return;
+
+      // 隐藏输入区域
+      document.querySelector('.send-area').style.display = 'none';
+      document.querySelector('.rule-input-wrap').style.display = 'none';
+
+      // 填充帖子内容
+      var body = document.getElementById('psBody');
+      body.textContent = '规则十：' + v;
+      document.getElementById('postSnap').style.display = 'block';
+      document.getElementById('afterSend').style.display = 'block';
+
+      // 获取回复容器
+      var replyEl = document.getElementById('psReply');
+      // 清空并显示 loading (三个点)
+      replyEl.style.display = 'flex';
+      replyEl.innerHTML = `
+        <span style="color:#bbb;font-size:11px;">正在输入</span>
+        <span class="reply-loading">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </span>
+        <span class="rt" style="margin-left:auto;">刚刚</span>
+      `;
+
+      // 模拟回复延迟：15秒后显示真实回复 (替换 loading)
+      setTimeout(function() {
+        // 移除 loading，展示真实回复
+        replyEl.innerHTML = `
+          <span class="rid">今晚就上分</span>
+          ：真的有用吗？我试试
+          <span class="rt">1 分钟前</span>
+        `;
+        // 保持显示
+        replyEl.style.display = 'flex';
+      }, 5000);
+
+      // 20秒后显示“回到论坛”
+      setTimeout(function() {
+        document.getElementById('backLink').style.display = 'block';
+      }, 10000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例9 完整记录 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post:last-child{border-bottom:none;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#6a4a7a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body .divider{border:none;border-top:1px solid #eee;margin:14px 0;}
+.data-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0 16px;}
+.data-table th{background:#f0f0ea;color:#666;font-size:11px;font-weight:bold;padding:6px 10px;text-align:left;border:1px solid #e4e4dc;}
+.data-table td{padding:6px 10px;border:1px solid #eee;color:#333;}
+.data-table tr:nth-child(even) td{background:#fafaf8;}
+.data-table td.anomaly{color:#a03030;}
+.data-table td.note-cell{font-size:11px;color:#888;font-style:italic;}
+.draft-badge{display:inline-block;font-size:10px;background:#f0e0c0;color:#8a6a30;padding:1px 6px;border-radius:2px;margin-left:8px;vertical-align:middle;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 2 */
+body{background:#e8e8e2}
+.header{background:#163050}
+a{color:#2354a5}
+a:visited{color:#441144}
+.topbar{background:#ccccc4}
+.breadcrumb{background:#e8e8e2}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#f7f7f7}
+.post-author{background:#f2f2f0}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#e0e0d8}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#c8c8c0}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p03.html">凹分规则实验记录</a><span class="sep">›</span>案例9完整记录
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      案例 9 完整数据记录（未纳入统计） <span class="draft-badge">个人留存</span>
+    </div>
+    <div class="post">
+      <div class="post-author">
+        <div class="av">月</div>
+        <span class="uname"><a href="#">小月</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：1年前<br>发帖：17</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>私密记录 · 仅自己可见 · 最后更新：3周前 · 凌晨 01:58</span>
+        </div>
+        <div class="post-body">
+          <p>案例 9 = 本人。数据从执行规则第 1 天开始记录。以下为主帖中「暂不纳入」的完整数据集。</p>
+          <p>纳入原因写的是"观察者偏差"，真实原因在数据里。记完 30 天后我知道为什么不能放进去了。</p>
+
+          <hr class="divider">
+
+          <table class="data-table">
+            <thead>
+              <tr><th>天数</th><th>日最高分</th><th>前夜睡眠(h)</th><th>主观状态</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>8,240</td><td>7.2</td><td>正常</td><td></td></tr>
+              <tr><td>3</td><td>9,180</td><td>6.8</td><td>正常</td><td>分数开始上升</td></tr>
+              <tr><td>7</td><td>11,320</td><td>6.2</td><td>略疲劳</td><td class="note-cell">首次创历史最高分</td></tr>
+              <tr><td>10</td><td>12,050</td><td class="anomaly">5.5</td><td>清醒</td><td class="note-cell">即使睡得少也不困</td></tr>
+              <tr><td>14</td><td>13,780</td><td class="anomaly">4.8</td><td>清醒</td><td class="note-cell">凌晨打完会在黑暗中躺很久，不是失眠</td></tr>
+              <tr><td>18</td><td>14,900</td><td class="anomaly">4.2</td><td>清醒</td><td class="note-cell">今天照镜子，脸色不对。像另一个人的脸。</td></tr>
+              <tr><td>21</td><td>15,600</td><td class="anomaly">3.9</td><td>过度清醒</td><td class="note-cell">手指在键盘上不太听使唤。不是累——是一直处于一种兴奋状态</td></tr>
+              <tr><td>24</td><td>16,220</td><td class="anomaly">3.5</td><td>？？</td><td class="note-cell">今天照镜子，没认出自己。不是比喻。瞳孔收得很小，面色发灰。我拍了照片，看了一眼就删了。</td></tr>
+              <tr><td>27</td><td>17,100</td><td class="anomaly">3.0</td><td>——</td><td class="note-cell">已经不确定自己是不是在"醒着"打游戏了。操作是流畅的，分数在涨。但我觉得自己不在身体里。</td></tr>
+              <tr><td>30</td><td>17,840</td><td class="anomaly">2.7</td><td>——</td><td class="note-cell">数据的样本到此为止。不是因为数据不够。是因为记录者可能已经不是同一个人了。</td></tr>
+            </tbody>
+          </table>
+
+          <hr class="divider">
+
+          <p>总结：30 天周期，分数上升 116%。睡眠时长下降 62%。这两条曲线的 Pearson r = -0.97。</p>
+          <p>规则 8（分数创新高后回味运气好的瞬间）是我加进去的。我之所以加这一条，是因为在第 14 天左右我发现——如果不主动回想一件"好事"，那天晚上我会完全感觉不到任何情绪。不是难过，是空。所以规则 8 不是用来涨分的——是用来确认自己还活着。</p>
+          <p>我没有把这些写进主帖。</p>
+          <p>这套规则</p>
+        </div>
+      </div>
+    </div>
+    <div class="thread-ops">
+      <a href="forum_p03.html">← 返回小月主帖</a>
+      <span style="margin-left:auto;color:#bbb;">此帖仅作者本人可见 · 于小月停止活动后由系统自动归档</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

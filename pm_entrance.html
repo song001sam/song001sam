@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消息</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  background: #e8e8e2;
+  color: #1a1a1a;
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "SimSun", sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: #2b5cad; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 消息窗口容器 — 模拟游戏客户端/聊天软件 */
+.msg-window {
+  width: 100%; max-width: 720px;
+  background: #fff;
+  border: 1px solid #d0d0c8;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  overflow: hidden;
+  min-height: 480px;
+  display: flex;
+}
+
+/* 左栏：会话列表 */
+.msg-list {
+  width: 200px; flex-shrink: 0;
+  border-right: 1px solid #e8e8e0;
+  background: #f8f8f4;
+}
+.msg-list-header {
+  padding: 10px 14px;
+  font-size: 13px; font-weight: bold; color: #333;
+  background: #eee; border-bottom: 1px solid #ddd;
+  display: flex; align-items: center; gap: 8px;
+}
+.msg-list-header .app-icon {
+  width: 22px; height: 22px; border-radius: 4px;
+  background: #4a7a5a; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: bold;
+}
+.msg-list-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eeeeea;
+  cursor: default; display: flex; gap: 10px; align-items: flex-start;
+}
+.msg-list-item.active { background: #fff; border-right: 2px solid #4a7a5a; }
+
+.msg-avatar {
+  width: 38px; height: 38px; border-radius: 4px;
+  background: #c8d8e8; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: bold; color: #4a6a8a;
+}
+.msg-avatar.offline { background: #d8d8d8; color: #888; }
+
+.msg-item-meta { flex: 1; min-width: 0; }
+.msg-item-name {
+  font-size: 13px; font-weight: bold; color: #333;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.msg-item-name .msg-time { font-size: 10px; color: #aaa; font-weight: normal; }
+.msg-item-preview {
+  font-size: 11px; color: #888; margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.msg-unread-dot {
+  display: inline-block; width: 6px; height: 6px;
+  background: #c00; border-radius: 50%; margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* 右栏：对话区 */
+.msg-conv { flex: 1; display: flex; flex-direction: column; }
+.msg-conv-header {
+  padding: 10px 16px;
+  background: #eee; border-bottom: 1px solid #ddd;
+  font-size: 13px; font-weight: bold; color: #333;
+  display: flex; align-items: center; gap: 10px;
+}
+.msg-conv-header .status-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #ccc;
+  flex-shrink: 0;
+}
+.msg-messages {
+  flex: 1; padding: 20px 16px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.msg-msg { display: flex; gap: 10px; align-items: flex-start; }
+.msg-msg.right { flex-direction: row-reverse; }
+.msg-msg.right .msg-msg-body { text-align: right; }
+.msg-msg.right .msg-msg-meta { justify-content: flex-end; }
+.msg-msg.right .msg-msg-content { text-align: left; }
+.msg-msg-avatar {
+  width: 36px; height: 36px; border-radius: 4px;
+  background: #c8d8e8; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: bold; color: #4a6a8a;
+}
+.msg-msg-body { flex: 1; }
+.msg-msg-meta {
+  font-size: 11px; color: #999; margin-bottom: 5px;
+  display: flex; align-items: center; gap: 8px;
+}
+.msg-msg-meta .from { color: #555; font-weight: bold; font-size: 12px; }
+.msg-msg-content {
+  background: #f0f0ea;
+  border: 1px solid #e4e4dc;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 13px; color: #2a2a2a; line-height: 1.8;
+  display: inline-block; max-width: 480px;
+  word-break: break-word;
+}
+.msg-msg-content a { color: #2b5cad; }
+
+.msg-reply {
+  border-top: 1px solid #e0e0d8;
+  padding: 10px 16px;
+  background: #f8f8f4;
+  display: flex; gap: 8px; align-items: flex-end;
+}
+.msg-reply textarea {
+  flex: 1; height: 56px; padding: 6px 8px;
+  border: 1px solid #c8c8c0; background: #fff;
+  font-size: 12px; font-family: inherit; color: #555;
+  resize: none; outline: none;
+}
+.msg-reply button {
+  padding: 6px 18px; background: #4a7a5a;
+  border: none; color: #fff; font-size: 12px;
+  cursor: pointer; font-family: inherit; border-radius: 2px;
+}
+.msg-notice {
+  text-align: center; font-size: 11px; color: #bbb;
+  padding: 6px 0;
+}
+
+/* 底部免责 */
+.msg-footer {
+  padding: 6px 12px; text-align: center;
+  font-size: 10px; color: #bbb; background: #fafaf8;
+  border-top: 1px solid #eee;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+  body { padding: 0; align-items: stretch; }
+
+  .msg-window {
+    max-width: none;
+    min-height: 100vh;
+    border: none; border-radius: 0;
+    flex-direction: column;
+  }
+
+  /* 会话列表折叠为顶部条 */
+  .msg-list {
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid #e8e8e0;
+  }
+  .msg-list-item { padding: 8px 12px; }
+  .msg-avatar { width: 32px; height: 32px; font-size: 12px; }
+  .msg-item-name { font-size: 12px; }
+  .msg-item-preview { font-size: 10px; }
+
+  .msg-conv-header { padding: 8px 12px; }
+
+  .msg-messages { padding: 14px 10px; gap: 12px; }
+  .msg-msg-avatar { width: 30px; height: 30px; font-size: 12px; }
+  .msg-msg-content {
+    max-width: calc(100vw - 90px);
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .msg-reply { padding: 8px 10px; }
+  .msg-reply textarea {
+    font-size: 16px; /* 防止 iOS 输入框自动放大 */
+    height: 44px;
+  }
+  .msg-reply button {
+    padding: 6px 14px; font-size: 13px;
+    min-width: 56px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="msg-window">
+
+  <!-- 左栏：会话列表 -->
+  <div class="msg-list">
+    <div class="msg-list-header">
+      <div class="app-icon">游</div>
+      消息 <span style="color:#c00;font-weight:normal;font-size:11px;">(1)</span>
+    </div>
+
+    <div class="msg-list-item active">
+      <div class="msg-avatar offline">肖</div>
+      <div class="msg-item-meta">
+        <div class="msg-item-name">
+          <span><span class="msg-unread-dot"></span>肖凯</span>
+          <span class="msg-time">3 天前</span>
+        </div>
+        <div class="msg-item-preview">别数你打了几局。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右栏：对话 -->
+  <div class="msg-conv">
+    <div class="msg-conv-header">
+      <span class="status-dot"></span>
+      与 肖凯 的对话
+    </div>
+
+    <div class="msg-messages">
+      <div class="msg-notice">—— 对话开始 ——</div>
+
+      <!-- 肖凯发来的消息 -->
+      <div class="msg-msg">
+        <div class="msg-msg-avatar">肖</div>
+        <div class="msg-msg-body">
+          <div class="msg-msg-meta">
+            <span class="from">肖凯</span>
+            <span>1 个月前</span>
+          </div>
+          <div class="msg-msg-content">
+            我刚打出个人最高分，这个攻略真的有用，你也试试。<br><br>
+            <a href="forum_p01.html">分野竞技论坛 · 综合讨论区</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 你的回复 -->
+      <div class="msg-msg right">
+        <div class="msg-msg-avatar" style="background:#4a7a5a;">你</div>
+        <div class="msg-msg-body">
+          <div class="msg-msg-meta" style="justify-content:flex-end;">
+            <span class="from" style="color:#4a7a5a;">你</span>
+            <span>1 个月前</span>
+          </div>
+          <div class="msg-msg-content" style="background:#e6f0e6;">
+            真的假的，我去试试
+          </div>
+        </div>
+      </div>
+
+      <!-- 几天后——你的第二条消息 -->
+      <div class="msg-msg right">
+        <div class="msg-msg-avatar" style="background:#4a7a5a;">你</div>
+        <div class="msg-msg-body">
+          <div class="msg-msg-meta" style="justify-content:flex-end;">
+            <span class="from" style="color:#4a7a5a;">你</span>
+            <span>3 周前</span>
+          </div>
+          <div class="msg-msg-content" style="background:#e6f0e6;">
+            我去，真的分数高了，这是玄学吧。<br><br>
+            你怎么发现的？
+          </div>
+        </div>
+      </div>
+
+      <!-- 你的第三条消息（跟进提问） -->
+      <div class="msg-msg right">
+        <div class="msg-msg-avatar" style="background:#4a7a5a;">你</div>
+        <div class="msg-msg-body">
+          <div class="msg-msg-meta" style="justify-content:flex-end;">
+            <span class="from" style="color:#4a7a5a;">你</span>
+            <span>2 周前</span>
+          </div>
+          <div class="msg-msg-content" style="background:#e6f0e6;">
+            肖凯？肖大神？<br>
+            人呢？
+          </div>
+        </div>
+      </div>
+
+      <!-- 未读分隔线 -->
+      <div class="msg-notice">—— 肖凯未读你的消息 ——</div>
+
+      <!-- 两周没读消息的账号，突然发来一句没有上下文的话 -->
+      <div class="msg-msg">
+        <div class="msg-msg-avatar" style="background:#d8d8d8;color:#888;">肖</div>
+        <div class="msg-msg-body">
+          <div class="msg-msg-meta">
+            <span class="from">肖凯</span>
+            <span>3 天前 · 凌晨 01:57</span>
+          </div>
+          <div class="msg-msg-content">
+            别数你打了几局。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="msg-reply">
+      <textarea placeholder="输入回复…"></textarea>
+      <button>发送</button>
+    </div>
+
+    <div class="msg-footer">
+      本消息来自游戏好友 · 内容均由玩家自主发布
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

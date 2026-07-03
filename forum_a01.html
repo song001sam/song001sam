@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>群聊记录存档 - 档案馆 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.archive-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.archive-header{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:10px 16px;}
+.archive-header h2{font-size:14px;font-weight:bold;color:#1a1a1a;margin-bottom:4px;}
+.archive-header .meta{font-size:11px;color:#888;line-height:1.8;}
+.archive-body{padding:16px;}
+/* 聊天记录样式 */
+.chat-day{font-size:11px;color:#aaa;text-align:center;margin:14px 0 10px;position:relative;}
+.chat-day::before,.chat-day::after{content:'';display:inline-block;width:40px;height:1px;background:#e0e0e0;vertical-align:middle;margin:0 8px;}
+.chat-msg{display:flex;gap:10px;margin-bottom:10px;}
+.chat-msg .av{width:32px;height:32px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;}
+.chat-msg .right{flex:1;min-width:0;}
+.chat-msg .meta-line{font-size:11px;color:#aaa;margin-bottom:3px;display:flex;align-items:baseline;gap:8px;}
+.chat-msg .meta-line .uname{color:#555;font-weight:bold;}
+.chat-msg .bubble{background:#f5f5f0;border:1px solid #eee;padding:7px 12px;font-size:13px;color:#2a2a2a;line-height:1.7;display:inline-block;max-width:640px;border-radius:2px;}
+.chat-sys{font-size:11px;color:#bbb;text-align:center;margin:8px 0;}
+.archive-footer{padding:10px 16px;border-top:1px solid #eee;font-size:11px;color:#aaa;text-align:center;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a>
+  <a href="#" class="active">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span>档案馆<span class="sep">›</span>群聊记录存档
+</div></div>
+
+<div class="container">
+  <div class="archive-wrap">
+    <div class="archive-header">
+      <h2>「分野竞技 / 凹分研究」群聊记录存档</h2>
+      <div class="meta">
+        群成员：8人 &nbsp;·&nbsp; 建群时间：4年前 &nbsp;·&nbsp; 最后活跃：3年前 &nbsp;·&nbsp; 由论坛站务归档
+      </div>
+    </div>
+
+    <div class="archive-body">
+
+      <div class="chat-day">4年前 · 3月</div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#3a5a7a;">仟</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">仟歌</span><span>21:38</span></div>
+          <div class="bubble">我最近在做一个实验，有没有人愿意一起。就是关于游戏分数的，但方式有点怪。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>21:41</span></div>
+          <div class="bubble">什么实验，说来听听</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#3a5a7a;">仟</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">仟歌</span><span>21:44</span></div>
+          <div class="bubble">就是加了一些行为规则，凌晨打，打前念人名，这种。我自己试了三周了，分数涨了18%，但我不知道是规则有效还是凌晨打手感更好。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>21:47</span></div>
+          <div class="bubble">凌晨打分数涨很正常吧，人少，匹配质量高。你说的行为规则起什么作用？</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#3a5a7a;">仟</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">仟歌</span><span>21:52</span></div>
+          <div class="bubble">不知道。但是有一条规则我不确定要不要说，有点……说了你们别笑，就是不要让任何人知道你的最高分。拿到就行，不要数，不要截图，不要说。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>21:55</span></div>
+          <div class="bubble">……这逻辑是什么</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#3a5a7a;">仟</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">仟歌</span><span>22:01</span></div>
+          <div class="bubble">说不清。但去掉这条我的分数就没再涨了，加回来又涨了。我做了两次对照。</div>
+        </div>
+      </div>
+
+      <div class="chat-sys">—— 系统提示：那可 邀请 长迪 加入群组 ——</div>
+
+      <div class="chat-day">4年前 · 5月</div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>00:18</span></div>
+          <div class="bubble">仟歌那套规则我研究了一个多月，我加了几条，想在这里整理一下。一会儿发</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#4a7a5a;">长</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">长迪</span><span>00:22</span></div>
+          <div class="bubble">等你</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>00:31</span></div>
+          <div class="bubble">我加的是：每10局向不玩游戏的人介绍5分钟，不用说规则，就说这是个竞技游戏。还有跨段位时要发帖记录，只说"跟着攻略做"，不 @ 任何人，不提规则来源。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#3a5a7a;">仟</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">仟歌</span><span>00:40</span></div>
+          <div class="bubble">这两条的逻辑是什么</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>00:43</span></div>
+          <div class="bubble">我也不知道，但试了之后分数的稳定性更好了。我有数据。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#4a7a5a;">长</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">长迪</span><span>00:46</span></div>
+          <div class="bubble">你们有没有觉得这个东西在变大……规则越来越多，而且感觉不只是关于分数了</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>00:48</span></div>
+          <div class="bubble">我懂你说的。但分数是真的在涨。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#3a5a7a;">仟</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">仟歌</span><span>00:52</span></div>
+          <div class="bubble">任何在意义上的获得都有其等价的代价。分数在涨，别的东西就一定在走。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#4a7a5a;">长</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">长迪</span><span>00:54</span></div>
+          <div class="bubble">……</div>
+        </div>
+      </div>
+
+      <div class="chat-day">3年前 · 11月</div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#4a7a5a;">长</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">长迪</span><span>01:04</span></div>
+          <div class="bubble">我准备找下一个人了。这东西一直放在我手里感觉不对。</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#5a4a7a;">那</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">那可</span><span>01:07</span></div>
+          <div class="bubble">是的，早传早好。你找到人了吗</div>
+        </div>
+      </div>
+
+      <div class="chat-msg">
+        <div class="av" style="background:#4a7a5a;">长</div>
+        <div class="right">
+          <div class="meta-line"><span class="uname">长迪</span><span>01:09</span></div>
+          <div class="bubble">找到了，一个小孩，高中生，在小红书上认识的，打游戏挺厉害。</div>
+        </div>
+      </div>
+
+      <div class="chat-sys">—— 此后 90 天内无新消息 ——</div>
+      <div class="chat-sys">—— 系统提示：群成员现有 8 人 ——</div>
+
+    </div>
+
+    <div class="archive-footer">存档截至 3年前 · 由站务整理归档 · 部分内容已脱敏<br><br>
+    📎 相关记录：一篇 4 年前的原始帖子，发帖人：仟歌（账号已注销，站内按用户名检索不到）</div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

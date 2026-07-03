@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分享一下我和游戏圈前辈的星座聊天 - 小红书</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#fff;color:#1a1a1a;font-family:"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;}
+a{color:#ff2442;text-decoration:none;}a:hover{text-decoration:underline;}
+
+/* 顶栏 */
+.xhs-header{background:#fff;border-bottom:1px solid #f0f0f0;padding:0 24px;display:flex;align-items:center;height:52px;gap:20px;position:sticky;top:0;z-index:100;}
+.xhs-logo{font-size:17px;font-weight:900;color:#ff2442;letter-spacing:-0.5px;}
+.xhs-search-bar{flex:1;max-width:360px;background:#f6f6f6;border-radius:20px;display:flex;align-items:center;padding:7px 14px;gap:8px;}
+.xhs-search-bar input{background:transparent;border:none;font-size:13px;color:#333;outline:none;flex:1;font-family:inherit;}
+.xhs-search-bar input::placeholder{color:#aaa;}
+.xhs-nav{display:flex;gap:4px;margin-left:auto;}
+.xhs-nav a{padding:6px 14px;font-size:13px;color:#666;border-radius:20px;}
+.xhs-nav a:hover{background:#f6f6f6;text-decoration:none;}
+.xhs-nav a.active{color:#ff2442;font-weight:bold;}
+
+/* 笔记页布局 */
+.note-page{max-width:760px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 280px;gap:28px;}
+
+/* 左：图文内容 */
+.note-main{}
+.note-cover{background:#f0f4f8;height:360px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aaa;margin-bottom:16px;border-radius:8px;}
+.note-title{font-size:17px;font-weight:bold;color:#1a1a1a;margin-bottom:10px;line-height:1.4;}
+.note-author-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;}
+.note-av{width:36px;height:36px;border-radius:50%;background:#ff2442;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;color:#fff;flex-shrink:0;}
+.note-author-name{font-size:13px;font-weight:bold;color:#1a1a1a;}
+.note-author-tag{font-size:11px;color:#aaa;}
+.follow-btn{margin-left:auto;padding:5px 16px;border:1px solid #ff2442;color:#ff2442;background:transparent;border-radius:20px;font-size:12px;cursor:pointer;font-family:inherit;}
+
+/* 正文 */
+.note-body{font-size:14px;color:#333;line-height:1.85;margin-bottom:16px;}
+.note-body p{margin-bottom:10px;}
+.note-body .intro{color:#666;margin-bottom:14px;}
+.note-body .tags{margin-top:14px;}
+.note-body .tags a{color:#ff2442;margin-right:8px;font-size:13px;}
+
+/* 聊天记录 */
+.chat-log{background:#f8f8f8;border-radius:10px;padding:16px;margin:14px 0;}
+.chat-msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-end;}
+.chat-msg.right{flex-direction:row-reverse;}
+.chat-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:#fff;}
+.chat-bubble{max-width:220px;padding:9px 13px;border-radius:12px;font-size:13px;line-height:1.65;}
+.chat-msg.left .chat-bubble{background:#fff;color:#333;border-radius:0 12px 12px 12px;}
+.chat-msg.right .chat-bubble{background:#ff2442;color:#fff;border-radius:12px 0 12px 12px;}
+.chat-name{font-size:10px;color:#aaa;margin-bottom:3px;}
+.chat-msg.right .chat-name{text-align:right;}
+
+/* 笔记数据 */
+.note-stats{display:flex;gap:20px;font-size:12px;color:#888;padding:10px 0;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;margin-bottom:16px;}
+.note-stats span{display:flex;align-items:center;gap:4px;}
+
+/* 评论区 */
+.comment-section{}
+.comment-header{font-size:14px;font-weight:bold;color:#1a1a1a;margin-bottom:12px;}
+.comment-input-row{display:flex;gap:8px;margin-bottom:16px;}
+.comment-input-row input{flex:1;background:#f6f6f6;border:none;border-radius:20px;padding:9px 16px;font-size:13px;font-family:inherit;color:#333;outline:none;}
+.comment-input-row button{padding:9px 16px;background:#ff2442;border:none;color:#fff;border-radius:20px;font-size:12px;cursor:pointer;font-family:inherit;}
+.comment-item{display:flex;gap:10px;margin-bottom:14px;}
+.comment-av2{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:#fff;}
+.comment-body2{flex:1;}
+.comment-name2{font-size:12px;font-weight:bold;color:#1a1a1a;margin-bottom:3px;}
+.comment-text2{font-size:13px;color:#555;line-height:1.65;}
+.comment-time2{font-size:11px;color:#bbb;margin-top:4px;}
+
+/* 右：作者信息 */
+.note-sidebar{}
+.author-card{border:1px solid #f0f0f0;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px;}
+.author-card .big-av{width:56px;height:56px;border-radius:50%;background:#ff2442;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.author-card .aname{font-size:14px;font-weight:bold;color:#1a1a1a;}
+.author-card .adesc{font-size:12px;color:#888;margin-top:4px;}
+.author-card .stats{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:12px;color:#333;}
+.author-card .stats div{text-align:center;}
+.author-card .stats div span{display:block;font-weight:bold;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="xhs-header">
+  <div class="xhs-logo">小红书</div>
+  <div class="xhs-search-bar">
+    <span style="color:#aaa;font-size:14px;">🔍</span>
+    <input type="text" placeholder="搜索…">
+  </div>
+  <div class="xhs-nav">
+    <a href="#">首页</a><a href="#">探索</a><a href="#">消息</a><a href="#">我</a>
+  </div>
+</div>
+
+<div class="note-page">
+  <!-- 左：正文 -->
+  <div class="note-main">
+    
+    <div class="note-title">分享一下我和游戏圈前辈的星座聊天✨ 没想到前辈好好聊的</div>
+
+    <div class="note-author-row">
+      <div class="note-av">宝</div>
+      <div>
+        <div class="note-author-name">荷宝</div>
+        <div class="note-author-tag">游戏·生活</div>
+      </div>
+      <button class="follow-btn">+ 关注</button>
+    </div>
+
+    <div class="note-body">
+      <p class="intro">游戏里认识的前辈！她知道好多，而且真的超有意思的人，上班族但是很温柔那种，还是处女座！！</p>
+
+      <p>开始从游戏聊到星座，然后就一发不可收拾，感觉处女座和天蝎座真的是天生一对（朋友那种）</p>
+
+      <div class="chat-log">
+        <div class="chat-msg right">
+          <div class="chat-av" style="background:#ff2442;">宝</div>
+          <div>
+            <div class="chat-name">荷宝</div>
+            <div class="chat-bubble">姐！你是什么星座的呀？</div>
+          </div>
+        </div>
+
+        <div class="chat-msg left">
+          <div class="chat-av" style="background:#7a9ac0;">迪</div>
+          <div>
+            <div class="chat-name">长迪</div>
+            <div class="chat-bubble">处女座，9月2号的，你呢</div>
+          </div>
+        </div>
+
+        <div class="chat-msg right">
+          <div class="chat-av" style="background:#ff2442;">宝</div>
+          <div>
+            <div class="chat-name">荷宝</div>
+            <div class="chat-bubble">天蝎！我11月的！！那我们差不多都是秋天哈哈</div>
+          </div>
+        </div>
+
+        <div class="chat-msg left">
+          <div class="chat-av" style="background:#7a9ac0;">迪</div>
+          <div>
+            <div class="chat-name">长迪</div>
+            <div class="chat-bubble">哈，处女天蝎组合挺不错的，据说性格互补</div>
+          </div>
+        </div>
+
+        <div class="chat-msg right">
+          <div class="chat-av" style="background:#ff2442;">宝</div>
+          <div>
+            <div class="chat-name">荷宝</div>
+            <div class="chat-bubble">姐你打游戏是不是也超精细那种？感觉处女座都很追求完美</div>
+          </div>
+        </div>
+
+        <div class="chat-msg left">
+          <div class="chat-av" style="background:#7a9ac0;">迪</div>
+          <div>
+            <div class="chat-name">长迪</div>
+            <div class="chat-bubble">笑死，被你说中了。我连密码都设得很有规律，一直用名字拼音加上生日日期，好记，就是安全性一般</div>
+          </div>
+        </div>
+
+        <div class="chat-msg right">
+          <div class="chat-av" style="background:#ff2442;">宝</div>
+          <div>
+            <div class="chat-name">荷宝</div>
+            <div class="chat-bubble">哦！这个方法好记哦，我老是忘密码</div>
+          </div>
+        </div>
+
+        <div class="chat-msg left">
+          <div class="chat-av" style="background:#7a9ac0;">迪</div>
+          <div>
+            <div class="chat-name">长迪</div>
+            <div class="chat-bubble">论坛这种没什么要紧的东西，我就随便设了，反正那边也没人在意吧</div>
+          </div>
+        </div>
+      </div>
+
+      <p>哈哈哈姐真的超可爱！而且我没想到她也玩游戏，后来聊了好多游戏心得。感谢这个游戏让我认识了这么好的前辈！</p>
+
+      <div class="tags">
+        <a href="#">#星座</a>
+        <a href="#">#处女座</a>
+        <a href="#">#天蝎座</a>
+        <a href="#">#游戏</a>
+        <a href="#">#游戏圈朋友</a>
+      </div>
+    </div>
+
+    <div class="note-stats">
+      <span>♡ 234</span>
+      <span>⭐ 收藏 89</span>
+      <span>💬 评论 12</span>
+    </div>
+
+    <!-- 评论区 -->
+    <div class="comment-section">
+      <div class="comment-header">评论 12</div>
+      <div class="comment-input-row">
+        <input type="text" placeholder="说点什么…">
+        <button>发布</button>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#ff2442;">宝</div>
+        <div class="comment-body2">
+          <div class="comment-name2">荷宝</div>
+          <div class="comment-text2">补充一下，她是我游戏圈认识的前辈，超好的人！有人想认识她也可以去论坛搜搜～至于论坛地址……我不告诉你们~</div>
+          <div class="comment-time2">作者 · 2个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#7a4a9a;">星</div>
+        <div class="comment-body2">
+          <div class="comment-name2">星星蛋糕</div>
+          <div class="comment-text2">哇好好啊，游戏里交朋友</div>
+          <div class="comment-time2">2个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#4a7a4a;">秋</div>
+        <div class="comment-body2">
+          <div class="comment-name2">秋天的柚子</div>
+          <div class="comment-text2">处女座和天蝎座真的很配！！</div>
+          <div class="comment-time2">2个月前</div>
+        </div>
+      </div>
+	        <div class="comment-item">
+        <div class="comment-av2" style="background:#1a1a1a;">娃</div>
+        <div class="comment-body2">
+          <div class="comment-name2">俩娃不费妈</div>
+          <div class="comment-text2">谴责荷宝卖关子！</div>
+          <div class="comment-time2">2个月前</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：作者卡片 -->
+  <div class="note-sidebar">
+    <div class="author-card">
+      <div class="big-av">宝</div>
+      <div class="aname">荷宝</div>
+      <div class="adesc">高中生｜游戏｜日常</div>
+      <div class="stats">
+        <div><span>89</span>关注</div>
+        <div><span>142</span>粉丝</div>
+        <div><span>523</span>获赞</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:16px;font-size:12px;color:#aaa;border-top:1px solid #f0f0f0;margin-top:8px;">
+  <a href="xiaohongshu_x01.html" style="color:#e03a5c;">← 返回荷宝的主页</a>
+</div>
+
+</body>
+</html>

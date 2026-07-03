@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分·运相消</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 15px; }
+body {
+  background: #f5f5f0;
+  color: #2a2a2a;
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "SimSun", sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+a { color: #2b5cad; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.main {
+  max-width: 680px; margin: 0 auto; padding: 48px 24px;
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+}
+
+.title-block { text-align: center; margin-bottom: 36px; }
+.title-block .en { font-size: 11px; color: #aaa; letter-spacing: 6px; margin-bottom: 6px; }
+.title-block .cn {
+  font-size: 36px; font-weight: bold; color: #1a1a1a; letter-spacing: 6px;
+  margin-bottom: 8px;
+}
+.title-block .tagline { font-size: 13px; color: #888; letter-spacing: 2px; }
+
+.divider { border: none; border-top: 1px solid #e0e0d8; margin: 28px 0; }
+
+.section { margin-bottom: 24px; }
+.section h3 { font-size: 14px; color: #555; margin-bottom: 10px; letter-spacing: 2px; }
+.section p { font-size: 13px; color: #666; line-height: 1.9; margin-bottom: 8px; }
+
+.note-list { list-style: none; padding: 0; }
+.note-list li { font-size: 13px; color: #666; padding: 4px 0 4px 18px; position: relative; line-height: 1.8; }
+.note-list li::before { content: '·'; position: absolute; left: 4px; color: #aaa; }
+
+.enter-area { text-align: center; margin-top: 32px; }
+.enter-btn {
+  display: inline-block; padding: 12px 48px;
+  background: #1e3858; color: #fff;
+  font-size: 15px; letter-spacing: 2px;
+  border: none; cursor: pointer; font-family: inherit;
+  text-decoration: none;
+}
+.enter-btn:hover { background: #2b4a6a; text-decoration: none; }
+.enter-note { font-size: 11px; color: #bbb; margin-top: 10px; }
+
+.footer {
+  border-top: 1px solid #e0e0d8;
+  padding: 16px 24px; text-align: center;
+  font-size: 11px; color: #bbb; line-height: 2;
+}
+.footer strong { color: #888; font-weight: normal; }
+</style>
+</head>
+<body>
+
+<div class="main">
+
+  <div class="title-block">
+    <div class="en">ARG · BROWSER GAME</div>
+    <div class="cn">分·运相消</div>
+    <div class="tagline">—— 凹分之路，有去无回 ——</div>
+  </div>
+
+  <div class="section">
+    <h3>关于游戏</h3>
+    <p>你是一名普通玩家，收到一条来自游戏好友的私信——他推荐你试试一套"凹分攻略"。照做之后，分数真的涨了。不止一点。</p>
+    <p>然后你开始翻这个论坛里的旧帖子。一篇接一篇，越看越深。每往前翻一步，都有另一个人在同一个地方做过同一件事，留下了一样的文字。</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h3>玩法提示</h3>
+    <ul class="note-list">
+      <li>核心操作：在论坛页面的<strong>搜索框</strong>中输入<strong>关键词</strong>，命中后显示结果列表，点击条目跳转到对应页面</li>
+      <li>没有进度条、没有任务提示、没有自动保存——你需要<strong>自己记录</strong>找到过的线索</li>
+      <li>仔细阅读每一段文字。关键线索从不加粗、不变色、不提示</li>
+      <li>如果你卡住了，试着回忆之前读过的内容——可能答案已经出现过了</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h3>注意事项</h3>
+    <ul class="note-list">
+      <li>本游戏包含<strong>心理恐怖</strong>元素。不使用跳脸、弹窗、音效惊吓——恐怖来自文字本身</li>
+      <li>建议在<strong>桌面浏览器</strong>上体验，部分页面针对移动端适配有限</li>
+      <li>整个流程约需 2~4 小时，视探索深度而定</li>
+      <li>建议<strong>准备纸笔</strong>记录关键词——记下你最后搜索的词，随时重进都能从原地继续</li>
+    </ul>
+  </div>
+
+  <div class="enter-area">
+    <a class="enter-btn" href="pm_entrance.html">进 入</a>
+    <div class="enter-note">点击进入后，游戏开始</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>免责声明</strong><br>
+  本作品为虚构创作。所有人物、事件、组织、平台内容均为虚构，<br>
+  与现实中的任何个人、团体、事件或网络平台无关。<br>
+  如有雷同，纯属巧合。<br><br>
+  © 2026 分·运相消 · 基于浏览器运行的纯静态 ARG
+</div>
+
+</body>
+</html>

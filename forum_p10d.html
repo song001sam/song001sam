@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分野竞技分数分布的几个统计异常（数据帖） - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#5a4a7a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body .data-block{background:#f8f8f4;border:1px solid #e8e8e0;padding:12px 14px;margin:12px 0;font-family:"Courier New",monospace;font-size:12px;color:#555;line-height:2;}
+.post-footer-bar{padding:8px 12px;border-top:1px solid #f0f0ea;font-size:11px;color:#999;display:flex;gap:14px;background:#fafafa;}
+.comment{padding:12px 16px;border-bottom:1px solid #f5f5f0;font-size:12px;color:#555;}
+.comment .comment-name{font-weight:bold;color:#2b5cad;margin-bottom:3px;}
+.comment .comment-text{color:#666;line-height:1.8;}
+.comment .comment-foot{font-size:11px;color:#bbb;margin-top:4px;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 8 */
+body{background:#d0d0ca}
+.header{background:#001838}
+a{color:#0b3c8d}
+a:visited{color:#441144}
+.topbar{background:#b4b4ac}
+.breadcrumb{background:#d0d0ca}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#dfdfdf}
+.post-author{background:#dadad8}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#c8c8c0}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#b0b0a8}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span>综合讨论区<span class="sep">›</span>分野竞技分数分布的几个统计异常
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">分野竞技分数分布的几个统计异常（数据帖，欢迎指正）</div>
+    <div class="post">
+      <div class="post-author">
+        <div class="av">封</div>
+        <span class="uname"><a href="forum_u_nake.html">那可[已封禁]</a></span>
+        <span class="ulevel">已封禁会员</span>	
+        <div class="ustat">注册：3年前<br>发帖：27</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>1楼 · 1年前 · 下午 3:33</span>
+          <span><a href="#">引用</a> · <a href="#">举报</a></span>
+        </div>
+        <div class="post-body">
+          <p>统计背景，帮朋友做数据分析的时候顺手整理的，分享出来供参考。</p>
+          <p>观察到三个异常：</p>
+          <p><strong>异常一：凌晨 0-2 点的分数增益</strong><br>
+          抓取了过去 90 天的排行榜快照，凌晨 0-2 点登录的高分玩家占比明显高于该时段的总登录人数占比。约 34% 的 Top200 分数是在这一时段创下的，而该时段仅占总登录量的约 9%。</p>
+          <div class="data-block">
+            时段         占总登录% 　Top200分数来源%<br>
+            00:00-02:00  9.2%      34.1%<br>
+            06:00-09:00  4.1%       3.3%<br>
+            12:00-14:00 15.8%      11.2%<br>
+            20:00-23:00 38.4%      27.7%
+          </div>
+          <p><strong>异常二：高分玩家的账号活跃周期</strong><br>
+          Top200 中有 23 个账号的发帖/活跃时间在达到历史最高分后的 3 个月内出现明显下降，8 个账号直接注销或停止活跃。低分段没有观察到类似集中现象。</p>
+          <p><strong>异常三：昵称修改记录</strong><br>
+          有 11 个高分账号在到达顶分后修改过用户名，其中 4 个是将用户名改为乱码或无意义字符串，2 个直接注销。</p>
+          <p>以上三个现象可以各自独立解释（凌晨对手少、达到目标后失去动力、个人隐私习惯），但三者同时在高分玩家群体中集中出现，我觉得值得记录一下。</p>
+          <p>如果有人有更大样本的数据，欢迎补充。</p>
+        </div>
+        <div class="post-footer-bar"><span>6 条回复</span></div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="comment-name">数据驱动派</div>
+      <div class="comment-text">凌晨那个异常我也注意到了，但是你说的"值得记录"是什么意思，有什么具体推断吗</div>
+      <div class="comment-foot">1年前 · ♡ 3</div>
+    </div>
+    <div class="comment">
+      <div class="comment-name">那可</div>
+      <div class="comment-text">@数据驱动派 暂时没有具体推断，就是觉得三个现象叠加的概率不应该这么高。可能只是心理效应，也可能有别的解释</div>
+      <div class="comment-foot">1年前 · ♡ 2</div>
+    </div>
+    <div class="comment">
+      <div class="comment-name">路过统计系</div>
+      <div class="comment-text">方法论有问题，Top200只是截面数据，没有做固定效应控制，这几个异常都可以被混淆变量解释</div>
+      <div class="comment-foot">1年前 · ♡ 7</div>
+    </div>
+    <div class="comment">
+      <div class="comment-name">那可</div>
+      <div class="comment-text">@路过统计系 是的，数据质量有限，我也没说这是因果推断，只是描述性统计</div>
+      <div class="comment-foot">1年前 · ♡ 4</div>
+    </div>
+    <div class="comment">
+      <div class="comment-name">黑夜打游戏</div>
+      <div class="comment-text">异常二……3个月内注销的那8个，你有记录是谁吗</div>
+      <div class="comment-foot">1年前 · ♡ 11</div>
+    </div>
+    <div class="comment">
+      <div class="comment-name">那可</div>
+      <div class="comment-text">@黑夜打游戏 有记录，但不方便公开，怕涉及用户隐私</div>
+      <div class="comment-foot">1年前 · ♡ 5</div>
+    </div>
+    <div class="comment">
+      <div class="comment-name">小月</div>
+      <div class="comment-text">你好，关于这个数据，方便分享一下源数据么，有些细节想跟你讨论</div>
+      <div class="comment-foot">5个月前 · ♡ 1</div>
+    </div>
+    <div class="thread-ops"><span style="color:#bbb;">浏览：412</span></div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

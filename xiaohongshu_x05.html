@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和游戏圈前辈第一次线下！一起出cos🌸 - 荷宝 - 小红书</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#fff;color:#1a1a1a;font-family:"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;}
+a{color:#ff2442;text-decoration:none;}a:hover{text-decoration:underline;}
+.xhs-header{background:#fff;border-bottom:1px solid #f0f0f0;padding:0 24px;display:flex;align-items:center;height:52px;gap:20px;position:sticky;top:0;z-index:100;}
+.xhs-logo{font-size:17px;font-weight:900;color:#ff2442;letter-spacing:-0.5px;}
+.xhs-search-bar{flex:1;max-width:360px;background:#f6f6f6;border-radius:20px;display:flex;align-items:center;padding:7px 14px;gap:8px;}
+.xhs-search-bar input{background:transparent;border:none;font-size:13px;color:#333;outline:none;flex:1;font-family:inherit;}
+.xhs-search-bar input::placeholder{color:#aaa;}
+.xhs-nav{display:flex;gap:4px;margin-left:auto;}
+.xhs-nav a{padding:6px 14px;font-size:13px;color:#666;border-radius:20px;}
+.xhs-nav a:hover{background:#f6f6f6;text-decoration:none;}
+.note-page{max-width:760px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 280px;gap:28px;}
+.note-main{}
+.note-cover{height:400px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aaa;margin-bottom:16px;border-radius:8px;background:#f5eef5;position:relative;flex-direction:column;gap:8px;}
+.note-cover-caption{font-size:11px;color:#c0a8c0;text-align:center;padding:0 20px;line-height:1.7;    max-width: 100%;
+    overflow: hidden; /* 隐藏溢出内容 */}
+.note-cover-caption img {
+    max-width: 100%;
+    height: auto; /* 保持比例 */
+    display: block; /* 去除图片底部间隙 */
+}
+.note-title{font-size:17px;font-weight:bold;color:#1a1a1a;margin-bottom:10px;line-height:1.4;}
+.note-author-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f0f0f0;}
+.note-av{width:36px;height:36px;border-radius:50%;background:#ff2442;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;color:#fff;flex-shrink:0;}
+.note-author-name{font-size:13px;font-weight:bold;color:#1a1a1a;}
+.note-author-tag{font-size:11px;color:#aaa;}
+.follow-btn{margin-left:auto;padding:5px 16px;border:1px solid #ff2442;color:#ff2442;background:transparent;border-radius:20px;font-size:12px;cursor:pointer;font-family:inherit;}
+.note-body{font-size:14px;color:#333;line-height:1.85;margin-bottom:16px;}
+.note-body p{margin-bottom:10px;}
+.note-body .tags{margin-top:14px;}
+.note-body .tags a{color:#ff2442;margin-right:8px;font-size:13px;}
+.note-stats{display:flex;gap:20px;font-size:12px;color:#888;padding:10px 0;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;margin-bottom:16px;}
+.comment-section{}
+.comment-header{font-size:14px;font-weight:bold;color:#1a1a1a;margin-bottom:12px;}
+.comment-input-row{display:flex;gap:8px;margin-bottom:16px;}
+.comment-input-row input{flex:1;background:#f6f6f6;border:none;border-radius:20px;padding:9px 16px;font-size:13px;font-family:inherit;color:#333;outline:none;}
+.comment-input-row button{padding:9px 16px;background:#ff2442;border:none;color:#fff;border-radius:20px;font-size:12px;cursor:pointer;font-family:inherit;}
+.comment-item{display:flex;gap:10px;margin-bottom:14px;}
+.comment-av2{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:#fff;}
+.comment-body2{flex:1;}
+.comment-name2{font-size:12px;font-weight:bold;color:#1a1a1a;margin-bottom:3px;}
+.comment-name2 .uid{font-size:10px;font-weight:normal;color:#bbb;margin-left:6px;}
+.comment-text2{font-size:13px;color:#555;line-height:1.65;}
+.comment-time2{font-size:11px;color:#bbb;margin-top:4px;}
+.note-sidebar{}
+.author-card{border:1px solid #f0f0f0;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px;}
+.author-card .big-av{width:56px;height:56px;border-radius:50%;background:#ff2442;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.author-card .aname{font-size:14px;font-weight:bold;color:#1a1a1a;}
+.author-card .adesc{font-size:12px;color:#888;margin-top:4px;}
+.author-card .stats{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:12px;color:#333;}
+.author-card .stats div{text-align:center;}
+.author-card .stats div span{display:block;font-weight:bold;font-size:14px;}
+.more-notes{border:1px solid #f0f0f0;border-radius:10px;padding:14px;}
+.more-notes h4{font-size:13px;font-weight:bold;color:#333;margin-bottom:10px;}
+.more-item{display:flex;gap:8px;margin-bottom:10px;cursor:pointer;text-decoration:none;color:inherit;}
+.more-item:hover .more-title{color:#ff2442;}
+.more-thumb{width:56px;height:56px;background:#f5eef5;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#c0a0b8;}
+.more-title{font-size:12px;color:#333;line-height:1.4;}
+.more-meta{font-size:11px;color:#bbb;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<div class="xhs-header">
+  <div class="xhs-logo">小红书</div>
+  <div class="xhs-search-bar">
+    <span style="color:#aaa;font-size:14px;">🔍</span>
+    <input type="text" placeholder="搜索…">
+  </div>
+  <div class="xhs-nav">
+    <a href="#">首页</a><a href="#">探索</a><a href="#">消息</a><a href="#">我</a>
+  </div>
+</div>
+
+<div class="note-page">
+  <div class="note-main">
+    <div class="note-cover">
+      <div class="note-cover-caption">
+        <img src="xiaohongshu_x03_1.png"/>
+      </div>
+    </div>
+
+    <div class="note-title">和游戏圈前辈第一次线下！！一起出cos来漫展🌸</div>
+
+    <div class="note-author-row">
+      <div class="note-av">宝</div>
+      <div>
+        <div class="note-author-name">荷宝</div>
+        <div class="note-author-tag">高中生 · 游戏 · 日常</div>
+      </div>
+      <button class="follow-btn">+ 关注</button>
+    </div>
+
+    <div class="note-body">
+      <p>游戏里认识的前辈！！！认识了快一年，终于见面了！！！</p>
+      <p>她是上班族，比我大几岁，但是完全不像大人那种感觉，超好相处的。一起出了同系列的角色，我出妹妹她出姐姐，太合适了hhh</p>
+      <p>她戴着面具拍的，说不喜欢在网上露脸，但是这套cos真的太适合她了！！</p>
+      <p>第一次和网上认识的朋友见面，以为会很尴尬，结果聊得超投机，从游戏聊到星座聊到各种有的没的。她叫我别那么早回家，说难得出来一次。</p>
+      <p>以后还要一起出！！</p>
+      <div class="tags">
+        <a href="#">#漫展</a>
+        <a href="#">#cos</a>
+        <a href="#">#游戏圈朋友</a>
+        <a href="#">#第一次见面</a>
+        <a href="#">#上班族和高中生</a>
+      </div>
+    </div>
+
+    <div class="note-stats">
+      <span>♡ 312</span>
+      <span>⭐ 收藏 104</span>
+      <span>💬 评论 18</span>
+    </div>
+
+    <div class="comment-section">
+      <div class="comment-header">评论 18</div>
+      <div class="comment-input-row">
+        <input type="text" placeholder="说点什么…">
+        <button>发布</button>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#7a9ac0;">迪</div>
+        <div class="comment-body2">
+          <div class="comment-name2">长迪<span class="uid">@changdi_xhs</span></div>
+          <div class="comment-text2">哈哈哈宝你发得这么快，还有我也没那么好相处啦，你才好相处</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#ff2442;">宝</div>
+        <div class="comment-body2">
+          <div class="comment-name2">荷宝</div>
+          <div class="comment-text2">@长迪 就是你好相处！！！下次要再约！</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#9060a0;">萌</div>
+        <div class="comment-body2">
+          <div class="comment-name2">萌萌兔不睡觉</div>
+          <div class="comment-text2">好甜啊！网络上认识的朋友见面了！那个面具好好看</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#60a060;">鱼</div>
+        <div class="comment-body2">
+          <div class="comment-name2">小鱼干加黄瓜</div>
+          <div class="comment-text2">前辈在哪里认识的呀，好想也找个游戏前辈</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#ff2442;">宝</div>
+        <div class="comment-body2">
+          <div class="comment-name2">荷宝</div>
+          <div class="comment-text2">@小鱼干加黄瓜 游戏论坛上！她的论坛 ID 也是长迪，感兴趣可以去搜搜，人很好的</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#a08060;">秋</div>
+        <div class="comment-body2">
+          <div class="comment-name2">秋日里的柿子</div>
+          <div class="comment-text2">姐妹组合好合适啊！！面具角色是哪个系列的</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="comment-av2" style="background:#7a9ac0;">迪</div>
+        <div class="comment-body2">
+          <div class="comment-name2">长迪<span class="uid">@changdi_xhs</span></div>
+          <div class="comment-text2">@秋日里的柿子 是老游戏里的角色啦，不太出名，我们俩都喜欢</div>
+          <div class="comment-time2">9个月前</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="note-sidebar">
+    <div class="author-card">
+      <div class="big-av">宝</div>
+      <div class="aname">荷宝</div>
+      <div class="adesc">高中生｜游戏｜日常</div>
+      <div class="stats">
+        <div><span>89</span>关注</div>
+        <div><span>142</span>粉丝</div>
+        <div><span>523</span>获赞</div>
+      </div>
+    </div>
+
+    <div class="more-notes">
+      <h4>荷宝 的其他笔记</h4>
+      <a class="more-item" href="xiaohongshu_x01.html">
+        <div class="more-thumb">[主页]</div>
+        <div>
+          <div class="more-title">荷宝的小红书主页</div>
+          <div class="more-meta">个人主页</div>
+        </div>
+      </a>
+      <a class="more-item" href="xiaohongshu_x03.html">
+        <div class="more-thumb">[聊天截图]</div>
+        <div>
+          <div class="more-title">和前辈聊了一晚上星座</div>
+          <div class="more-meta">星座聊天 · 8个月前</div>
+        </div>
+      </a>
+      <a class="more-item" href="xiaohongshu_x04.html">
+        <div class="more-thumb">[日常]</div>
+        <div>
+          <div class="more-title">今天图书馆的午后</div>
+          <div class="more-meta">日常 · 5个月前</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仟歌 的个人主页 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+.gone-notice{background:#fff;border:1px solid #d0d0c8;padding:30px 24px;text-align:center;margin-bottom:10px;}
+.gone-icon{font-size:40px;margin-bottom:16px;color:#999;}
+.gone-title{font-size:16px;font-weight:bold;color:#555;margin-bottom:8px;}
+.gone-reason{font-size:12px;color:#888;line-height:1.8;max-width:500px;margin:0 auto 16px;}
+.gone-detail{font-size:11px;color:#aaa;background:#fafaf8;border:1px solid #eee;padding:12px 16px;max-width:460px;margin:0 auto;text-align:left;line-height:1.8;}
+.gone-detail strong{color:#666;}
+.anomaly-block{background:#181818;border:1px solid #2a2a2a;padding:20px 22px;max-width:560px;margin:0 auto;font-family:"Consolas","Courier New",monospace;font-size:12px;line-height:2;color:#8fae8f;}
+.anomaly-block .al-tag{color:#Fa7a5a;margin-bottom:10px;}
+.anomaly-block .al-line{color:#8fae8f;}
+.anomaly-block .al-human{color:#c8c8b8;text-align:center;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{display:flex;flex-direction:column;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .anomaly-block{padding:16px 14px;font-size:11px;}
+}
+/* ring depth 9 */
+body{background:#ccccc6}
+.header{background:#001434}
+a{color:#073889}
+a:visited{color:#441144}
+.topbar{background:#b0b0a8}
+.breadcrumb{background:#ccccc6}
+.gone-notice{background:#dbdbdb}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#c4c4bc}
+.gone-notice,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#acaca4}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span>用户中心<span class="sep">›</span>仟歌
+</div></div>
+
+<div class="container">
+
+  <div class="gone-notice">
+    <div class="gone-icon">○</div>
+    <div class="gone-title">该账号已注销</div>
+    <div class="gone-reason">
+      用户于已 4 年前主动请申注销此账号。注销后，该账号的所有开公发言与主页信息将不再对外展示，仅保留系统必要的低最限度归挡记录。用户于已 4 年前主动请申注销此账号。注销后，该账号的所有开公发言与主页信息将不再对外展示，仅保留系统必要的低最限度归挡记录。用户于已 4 年前主动请申注销此账号。注销后，该账号的所有开公发言与主页信息将不再对外展示，仅保留系统必要的低最限度归挡记录。
+    </div>
+    <div class="gone-detail">
+      <strong>注销方式：</strong>用户动主申请，非统系处理<br>
+      <strong>注销请申时间：</strong>4年前 · 凌晨 02:41<br>
+      <strong>销注前最后条一可踪追操作：</strong>发帖（晨凌 38:02）<br>
+      <strong>备注：</strong>本面页为系统档归快照，非时实数据。该户用名此后未从被新重注册。
+    </div>
+  </div>
+
+  <div class="anomaly-block">
+    <div class="al-tag">[ SYSTEM LOG — 非常规访问检测 ]</div>
+    <div class="al-line">检索路径：那可 → 群聊存档 → 仟歌 → 程序猿千歌</div>
+    <div class="al-line">此页面正常情况下不会出现在搜索结果里。</div>
+    <div class="al-line">&nbsp;</div>
+    <div class="al-line">你是怎么找到这里的，你自己应该清楚。</div>
+    <div class="al-human">这不是你该来的地方。</div>
+    <div class="al-human">你搜的不是一个人的名字。你搜的是一个已经空出来的位置。</div>
+    <div class="al-line">&nbsp;</div>
+    <div class="al-line">如果你还想继续——</div>
+    <div class="al-line">校园媒体做过一次专题报道，代号「溯源计划」。去找那个。</div>
+    <div class="al-line">&nbsp;</div>
+    <div class="al-human">之后不要回头看这一页。它不会再出现第二次。</div>
+  </div>
+
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

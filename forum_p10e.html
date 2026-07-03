@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于规则起源——我找到了那个最初的记录者 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;background:#5a4a7a;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body .divider{border:none;border-top:1px solid #eee;margin:14px 0;}
+.quote-block{background:#f8f8f4;border-left:3px solid #d0d0c0;padding:10px 14px;margin:12px 0;font-size:12px;color:#555;line-height:1.9;}
+.quote-block .quote-from{font-size:11px;color:#aaa;margin-bottom:6px;}
+.quote-block .quote-text{color:#444;font-style:italic;}
+.redacted{background:#1a1a1a;color:#1a1a1a;border-radius:2px;user-select:none;cursor:default;}
+.reply-section{border-top:1px solid #eee;}
+.reply-item{display:flex;border-bottom:1px solid #f5f5f0;}
+.reply-item.deleted-reply{padding:10px 16px;font-size:12px;color:#bbb;background:#fafaf8;}
+.post-footer-bar{padding:8px 12px;border-top:1px solid #f0f0ea;font-size:11px;color:#999;display:flex;gap:14px;background:#fafafa;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 8 */
+body{background:#d0d0ca}
+.header{background:#001838}
+a{color:#0b3c8d}
+a:visited{color:#441144}
+.topbar{background:#b4b4ac}
+.breadcrumb{background:#d0d0ca}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#dfdfdf}
+.post-author{background:#dadad8}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#c8c8c0}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#b0b0a8}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p10a.html">那可的发帖记录</a><span class="sep">›</span>关于规则起源
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">关于规则起源——我找到了那个最初的记录者</div>
+
+    <!-- 1楼：那可的主贴 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av">可</div>
+        <span class="uname"><a href="forum_u_nake.html">那可</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：3年前<br>发帖：27</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>1楼 · 2年前 · 凌晨 02:07</span>
+          <span><a href="#">引用</a> · <a href="#">举报</a></span>
+        </div>
+        <div class="post-body">
+          <p>我做数据统计的时候习惯追溯来源。这套规则我已经跟踪了差不多一年，一直想找到第一个写下这些的人。</p>
+          <p>今天找到了。</p>
+          <hr class="divider">
+          <p>通过论坛搜索和档案馆的旧帖记录，我定位到了最早的来源帖。发帖时间是 4 年前，凌晨 2:38。发帖人只写了三条规则，和一句开头的话：</p>
+
+          <div class="quote-block">
+            <div class="quote-from">引用原帖（发帖人账号现已注销）：</div>
+            <div class="quote-text">「任何在意义上的获得都有其等价的代价。这不是诅咒，是结构。游戏分数也不例外。」</div>
+          </div>
+
+          <p>三条规则和现在流传的版本里的第一至三条完全一致。没有人在那个帖子里回复过。</p>
+          <p>发帖人只在这个论坛发过三个帖，然后彻底消失了。账号最后登录时间显示：3年前。</p>
+          <hr class="divider">
+          <p>我通过站内私信联系了他。等了三周，只收到过一次回复。</p>
+
+          <div class="quote-block">
+            <div class="quote-from">站内私信 · [已注销] 的回复 · 2年前：</div>
+            <div class="quote-text">「这条规则链不会停在你这里。你以为你在研究它，但你刚才告诉我你扩展了它。扩展是不可逆的。我当时以为我能用三条规则把它框住——结果只是给它开了一扇门。你那三条规则告诉我门已经开得更大了。」</div>
+          </div>
+
+          <p>之后他再也没有回过我的私信。</p>
+          <hr class="divider">
+          <p>我自己想了很久那封回复的意思。</p>
+          <p>他说我的三条规则"把门开得更大了"——我以为我在做对照实验，我以为我是在用数据验证一个现象。但如果把他的三条和我的三条并排看：他写的是观测方法，测量工具；我写的是……传播装置。</p>
+          <p>我没有意识到这一点。</p>
+          <p>我后来在档案馆的<strong>群聊存档</strong>里看到了他最开始提出这个想法的过程。他在那里说过同样一句话：「任何在意义上的获得都有其等价的代价。」然后就沉默了。</p>
+          <p>他说过分不是白来的。我现在确定他是对的，但我宁愿他错了。</p>
+          <p>档案馆里的记录还在。我是搜到的。</p>
+          <p>我不知道该怎么结束这篇帖子。我就这样写出来了。</p>
+          <p style="font-size:11px;color:#aaa;margin-top:12px;border-top:1px solid #eee;padding-top:10px;">📎 引用来源：发帖人账号现已注销，原帖不在此帖直接链接范围内——站内检索不到，我是通过档案馆的旧记录才绕过去的。</p>
+        </div>
+        <div class="post-footer-bar"><span>1 条回复</span></div>
+      </div>
+    </div>
+
+    <!-- 回复区 -->
+    <div class="reply-section">
+      <!-- 唯一的回复 -->
+      <div class="post">
+        <div class="post-author">
+          <div class="av" style="background:#888;font-size:14px;">?</div>
+          <span class="uname" style="color:#bbb;">[已注销]</span>
+          <span class="ulevel">会员</span>
+          <div class="ustat" style="color:#ccc;">发帖：3<br>账号已注销</div>
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span>2楼 · 2年前 · 凌晨 03:44</span>
+          </div>
+          <div class="post-body">
+            <p>我看到这个帖子了。</p>
+            <p>你说的是对的，我当时确实是在找边界。我做了两次对照实验，去掉第三条规则之后分数停止增长，加回来之后重新增长，我做了两次。</p>
+            <p>我不知道这说明什么。那个时候我还以为可以继续研究下去。</p>
+            <p>后来我意识到继续研究的代价是继续参与。我选择了退出。</p>
+            <p>你的那三条规则，我看了。介绍给不玩游戏的人，跨段位发帖。这不是观测，这是招募。</p>
+            <p>我没有办法告诉你应该怎么办。这件事不存在该怎么办。它已经在这里了，你已经在里面了，我说的那些人也在里面了。</p>
+            <p>这条帖子不要置顶。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="thread-ops">
+      <a href="forum_p10a.html">← 返回那可的发帖记录</a>
+      <span style="margin-left:auto;color:#bbb;">浏览：89 · 未被置顶</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未命名 - 然然 - 网易云音乐</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#1a1a1a;color:#e0e0e0;font-family:"Microsoft YaHei","微软雅黑",Tahoma,sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#cc0000;text-decoration:none;}a:hover{text-decoration:underline;}
+.topbar{background:#111;border-bottom:1px solid #222;padding:8px 0;}
+.topbar-inner{max-width:960px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;}
+.site-logo{font-size:18px;font-weight:bold;color:#cc0000;letter-spacing:1px;}
+.topbar-nav a{color:#aaa;font-size:12px;margin-left:16px;}
+.topbar-nav a:hover{color:#fff;}
+.container{max-width:960px;margin:24px auto;padding:0 16px;}
+/* 歌曲页 */
+.song-card{display:flex;gap:24px;margin-bottom:24px;align-items:flex-start;}
+.song-cover{width:160px;height:160px;flex-shrink:0;background:#2a2a2a;border:1px solid #333;display:flex;align-items:center;justify-content:center;}
+.song-cover-inner{text-align:center;}
+.song-cover-inner .icon{font-size:48px;color:#444;}
+.song-cover-inner .lock-note{font-size:10px;color:#555;margin-top:8px;}
+.song-info{flex:1;}
+.song-title{font-size:22px;font-weight:bold;color:#fff;margin-bottom:8px;display:flex;align-items:baseline;gap:12px;}
+.song-title .tag{font-size:11px;font-weight:normal;color:#888;border:1px solid #444;padding:1px 6px;border-radius:2px;}
+.song-artist{font-size:13px;color:#aaa;margin-bottom:6px;}
+.song-artist a{color:#cc0000;}
+.song-meta{font-size:12px;color:#666;line-height:2;margin-bottom:12px;}
+.song-meta span{margin-right:16px;}
+.song-meta .odd-time{color:#8a5a5a;}
+.player-bar-placeholder{background:#2a2a2a;border:1px solid #333;border-radius:3px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:12px;color:#666;}
+.player-bar-placeholder .pb-title{color:#888;}
+/* 评论区 */
+.comment-section{margin-top:8px;}
+.comment-section h3{font-size:15px;font-weight:bold;color:#ccc;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a2a2a;}
+.comment-count{font-size:12px;color:#666;margin-left:8px;font-weight:normal;}
+.comment{display:flex;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #222;}
+.comment:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.comment.pinned{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:3px;padding:12px;margin-bottom:18px;}
+.comment .av{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;color:#fff;}
+.comment .body{flex:1;}
+.comment .meta{font-size:11px;color:#666;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.comment .meta .name{color:#aaa;font-weight:bold;}
+.comment .meta .pinned-tag{font-size:10px;color:#cc0000;border:1px solid #cc0000;padding:0 4px;border-radius:2px;}
+.comment .meta .odd-text{color:#8a5a5a;}
+.comment .text{font-size:13px;color:#ccc;line-height:1.8;}
+.comment .actions{font-size:11px;color:#555;margin-top:6px;}
+/* 固定底部播放器 */
+.fixed-player{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #222;padding:8px 0;z-index:100;}
+.fixed-player-inner{max-width:960px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:16px;font-size:12px;color:#666;}
+.fp-cover{width:36px;height:36px;background:#2a2a2a;border:1px solid #333;flex-shrink:0;}
+.fp-info{flex:1;}
+.fp-title{color:#999;font-size:12px;}
+.fp-ctrl{color:#555;letter-spacing:3px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="site-logo">网易云音乐</div>
+    <div class="topbar-nav">
+      <a href="wangyiyun_w01.html">然然 主页</a>
+      <a href="#">发现</a><a href="#">我的</a><a href="#">登录</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="song-card">
+    <div class="song-cover">
+      <div class="song-cover-inner">
+        <div class="icon">♪</div>
+        <div class="lock-note">封面未设置</div>
+      </div>
+    </div>
+    <div class="song-info">
+      <div class="song-title">未命名 <span class="tag">单曲</span></div>
+      <div class="song-artist">歌手：<a href="wangyiyun_w01.html">然然</a></div>
+      <div class="song-meta">
+        <span>时长：4:02</span>
+        <span>发布：<span class="odd-time">4个月前 · 凌晨 01:32</span></span>
+        <span>播放：214</span>
+      </div>
+      <div class="player-bar-placeholder">
+        <span>▶</span>
+        <span class="pb-title">未命名 — 然然</span>
+        <span style="margin-left:auto;">◁ ◻ ▷</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="comment-section">
+    <h3>评论 <span class="comment-count">共 6 条</span></h3>
+
+    <!-- 置顶 -->
+    <div class="comment pinned">
+      <div class="av" style="background:#4a3a6a;">然</div>
+      <div class="body">
+        <div class="meta">
+          <span class="name">然然</span>
+          <span class="pinned-tag">置顶</span>
+          <span class="odd-text">4个月前 · 凌晨 01:47</span>
+        </div>
+        <div class="text">对不起。</div>
+        <div class="actions">赞 (0) · 回复</div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="av" style="background:#3a5a4a;">聆</div>
+      <div class="body">
+        <div class="meta"><span class="name">聆听第N遍</span><span>3个月前</span></div>
+        <div class="text">这首什么时候发的，怎么没推送给我……听完感觉很难受，说不清楚。</div>
+        <div class="actions">赞 (3) · 回复</div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="av" style="background:#5a4a3a;">晚</div>
+      <div class="body">
+        <div class="meta"><span class="name">晚来风急</span><span>3个月前</span></div>
+        <div class="text">然然是在跟谁道歉吗，歌里没有词但那个旋律很像在说什么。</div>
+        <div class="actions">赞 (1) · 回复</div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="av" style="background:#4a3a6a;">然</div>
+      <div class="body">
+        <div class="meta"><span class="name">然然</span><span class="odd-text">3个月前 · 凌晨 02:11</span></div>
+        <div class="text">@晚来风急 没什么，只是觉得应该说。</div>
+        <div class="actions">赞 (0) · 回复</div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="av" style="background:#3a4a5a;">夜</div>
+      <div class="body">
+        <div class="meta"><span class="name">夜空中的灰尘</span><span>2个月前</span></div>
+        <div class="text">凌晨发曲，凌晨自评，凌晨回复评论。然然你睡不着吗。</div>
+        <div class="actions">赞 (11) · 回复</div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="av" style="background:#5a3a3a;">过</div>
+      <div class="body">
+        <div class="meta"><span class="name">过客_2025</span><span>1个月前</span></div>
+        <div class="text">我是从十三的直播录播里过来找然然的，这首……和那段直播里的气氛很像。</div>
+        <div class="actions">赞 (6) · 回复</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="fixed-player">
+  <div class="fixed-player-inner">
+    <div class="fp-cover"></div>
+    <div class="fp-info"><div class="fp-title">未命名 — 然然</div></div>
+    <div class="fp-ctrl">« ▶ »</div>
+    <span style="margin-left:auto;font-size:11px;color:#444;">00:00 / 04:02</span>
+  </div>
+</div>
+
+</body>
+</html>

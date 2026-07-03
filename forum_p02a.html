@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凹分心得：9条实测有效的规则 - 评论 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.thread-title-bar a{color:#2b5cad;font-weight:normal;font-size:11px;margin-left:10px;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post:last-child{border-bottom:none;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body p:last-child{margin-bottom:0;}
+.floor-tag{font-size:10px;color:#bbb;float:right;margin-top:2px;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.pager{padding:8px 12px;border-top:1px solid #eee;font-size:11px;color:#aaa;text-align:right;}
+/* 时间悖论评论样式 */
+.post.fresh .post-meta .ts-fresh{color:#a00;font-weight:bold;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 1 */
+body{background:#ecece6}
+.header{background:#1a3454}
+a{color:#2758a9}
+a:visited{color:#441144}
+.topbar{background:#d0d0c8}
+.breadcrumb{background:#ecece6}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#fbfbfb}
+.post-author{background:#f6f6f4}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#e4e4dc}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#ccccc4}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p01.html">综合讨论区</a><span class="sep">›</span><a href="forum_p02.html">凹分心得：9条实测有效的规则</a><span class="sep">›</span>评论区
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      凹分心得：9条实测有效的规则，跟着做分数自然涨 <a href="forum_p02.html">← 返回主帖</a>
+    </div>
+
+    <!-- 楼2 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#5a6a8a;">晚</div>
+        <span class="uname"><a href="#">晚照玩家</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：2个月前<br>发帖：4</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>2楼 · 4周前</span><span class="floor-tag">#2</span></div>
+        <div class="post-body">
+          <p>试了第一条，连续七天凌晨打，第四天就感觉手感不一样了。不知道是睡眠质量影响还是专注度不同，反正确实有效果，有点吓到自己。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼3 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#3a5a4a;">碎</div>
+        <span class="uname"><a href="#">碎冰机器</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：1年前<br>发帖：38</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>3楼 · 3周前</span><span class="floor-tag">#3</span></div>
+        <div class="post-body">
+          <p>规则七那个隐藏对话是什么意思，有没有人触发过？触发条件是什么？不打算等"遇到的时候就知道"，太玄了。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼4 — 还差一分（同期镜像） -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#3a4a5a;">差</div>
+        <span class="uname"><a href="#">还差一分</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：1个月前<br>回帖：6</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>4楼 · 3周前</span><span class="floor-tag">#4</span></div>
+        <div class="post-body">
+          <p>我也是收到私信来的，楼主一个月前私信了我这个帖子。照做了一周，分数真的在涨，涨得比我打了三年任何时候都稳。</p>
+          <p>就是有一点奇怪：楼主给我发完私信之后就再没回过我。楼主看到了回一下？想问问规则七的事。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼4 — 肖凯的时间悖论回复 -->
+    <div class="post fresh">
+      <div class="post-author">
+        <div class="av" style="background:#7a3a5a;">肖</div>
+        <span class="uname"><a href="#">肖凯</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：3年前<br>发帖：1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>4楼 · <span class="ts-fresh">刚刚</span></span><span class="floor-tag">#4</span></div>
+        <div class="post-body">
+          <p>已测试，真实有效。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼5 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#4a7a3a;">过</div>
+        <span class="uname"><a href="#">过客丁</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：3周前<br>发帖：2</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>5楼 · 2周前</span><span class="floor-tag">#5</span></div>
+        <div class="post-body">
+          <p>说实话我觉得这些就是封建迷信，但我看完整个帖子之后不知为何已经把规则一二三默记下来了。奇怪。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼6 — 肖凯的第二条时间悖论回复 -->
+    <div class="post fresh">
+      <div class="post-author">
+        <div class="av" style="background:#7a3a5a;">肖</div>
+        <span class="uname"><a href="#">肖凯</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：3年前<br>发帖：1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>6楼 · <span class="ts-fresh">刚刚</span></span><span class="floor-tag">#6</span></div>
+        <div class="post-body">
+          <p>新来的可以看看，跟着做不会错。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼6 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#6a5a3a;">竞</div>
+        <span class="uname"><a href="#">竞技路人</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：5个月前<br>发帖：11</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>6楼 · 2周前</span><span class="floor-tag">#6</span></div>
+        <div class="post-body">
+          <p>规则九……所以楼主是因为有人分享给他才知道这里的？那在他之前还有人？我想往上找找，看看最开始是谁发的这套东西。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼7 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#4a3a7a;">月</div>
+        <span class="uname"><a href="#">月下孤独</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：2周前<br>发帖：1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>7楼 · 1周前</span><span class="floor-tag">#7</span></div>
+        <div class="post-body">
+          <p>我按规则九，朋友把这个帖子发给我的。打算老老实实试一下，但那句"你就已经是下一个了"让我有点不舒服。</p>
+          <p>哪位试完了的，能来这里说一下是什么感觉吗？</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼8 — 小月 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#7a4a6a;">月</div>
+        <span class="uname"><a href="#">小月</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：4个月前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>8楼 · 2周前</span><span class="floor-tag">#8</span></div>
+        <div class="post-body">
+          <p>规则八的"三十秒"，在我整理的数据里效应最显著。N=8，重复性超出预期。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼9 — 时间悖论 -->
+    <div class="post fresh">
+      <div class="post-author">
+        <div class="av" style="background:#2a2a2a;">？</div>
+        <span class="uname"><a href="#">——</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：刚刚<br>发帖：0</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>9楼 · <span class="ts-fresh">刚刚</span></span>
+          <span class="floor-tag">#9</span>
+        </div>
+        <div class="post-body">
+          <p>等等，这个帖子还有人在看吗？我以为我是第一个找到这里的。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼10 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#5a4a6a;">凌</div>
+        <span class="uname"><a href="#">凌晨三点半</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：1周前<br>发帖：1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>10楼 · 3天前</span><span class="floor-tag">#10</span></div>
+        <div class="post-body">
+          <p>这些规则到底有没有人做过认真的数据实测？不是个人感受那种，是样本数量比较多、有记录的那种。单靠几个人说"好像有效"，真的说不清楚。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼11 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#3a6a5a;">窗</div>
+        <span class="uname"><a href="#">窗边来的风</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：5个月前<br>发帖：16</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>11楼 · 3天前</span><span class="floor-tag">#11</span></div>
+        <div class="post-body">
+          <p>有，排行榜里有个做游戏测评的，我记得她发过一篇，样本好像是 N=8，数据整理得挺完整的。去排行榜找找，能找到她的帖子。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 楼12 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#6a4a3a;">竞</div>
+        <span class="uname"><a href="#">竞技观察室</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：2周前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>12楼 · 2天前</span><span class="floor-tag">#12</span></div>
+        <div class="post-body">
+          <p>楼上说的那个测评的是小月吗？8楼就是她，她的帖子在论坛里应该还能搜到。</p>
+        </div>
+      </div>
+    </div>
+	    <!-- 楼13 -->
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#6a4a3a;">追</div>
+        <span class="uname"><a href="#">追踪者</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：1周前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>13楼 · 1天前</span><span class="floor-tag">#13</span></div>
+        <div class="post-body">
+          <p>楼主还好么？我怎么搜到一个新闻，这是说你么？</p><p><a href="news_xiaokai.html">传送门</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pager">第 1 页 / 共 3 页 · 显示第 2–12 楼 · <a href="forum_p02.html">第 1 楼（主帖）</a></div>
+    <div class="thread-ops">
+      <a href="forum_p02.html">← 返回主帖</a>
+      <a href="#">回复此帖</a>
+      <span style="margin-left:auto;color:#bbb;">共 26 条回复</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>

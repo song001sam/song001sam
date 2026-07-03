@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凹分规则有效性实验 - 评论 - 分野竞技论坛</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{background:#f0f0ea;color:#1a1a1a;font-family:"Microsoft YaHei","微软雅黑",Tahoma,"SimSun",sans-serif;line-height:1.6;min-height:100vh;}
+a{color:#2b5cad;text-decoration:none;}a:visited{color:#800080;}a:hover{text-decoration:underline;}
+.topbar{background:#d4d4cc;border-bottom:1px solid #c4c4bc;font-size:11px;color:#666;}
+.topbar-inner{max-width:980px;margin:0 auto;padding:4px 12px;display:flex;justify-content:space-between;}
+.topbar a{color:#555;margin-left:10px;}
+.header{background:#1e3858;}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 12px 0;display:flex;align-items:flex-end;gap:16px;}
+.logo-block{padding-bottom:10px;}
+.logo-block .logo{font-size:22px;font-weight:bold;color:#fff;letter-spacing:1px;}
+.logo-block .logo .fy{color:#7eb8e8;}
+.logo-block .tagline{font-size:11px;color:#5a8aac;margin-top:2px;letter-spacing:2px;}
+.header-search{margin-left:auto;padding-bottom:11px;display:flex;align-items:center;gap:6px;}
+.header-search input{width:220px;padding:5px 8px;border:1px solid #2a5280;background:#162840;color:#ccc;font-size:12px;font-family:inherit;}
+.header-search input::placeholder{color:#486880;}
+.header-search button{padding:5px 14px;background:#2a5a96;border:1px solid #3a6aaa;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;}
+.header-search button:hover{background:#3a6aaa;}
+.navbar{background:#162e48;border-top:1px solid #0e2030;}
+.navbar-inner{max-width:980px;margin:0 auto;padding:0 12px;display:flex;}
+.navbar a{display:block;padding:8px 14px;font-size:12px;color:#8ab0cc;text-decoration:none;border-right:1px solid #0e2030;}
+.navbar a:first-child{border-left:1px solid #0e2030;}
+.navbar a:hover{background:#1e4068;color:#fff;text-decoration:none;}
+.navbar a.active{background:#f0f0ea;color:#1e3858;font-weight:bold;}
+.breadcrumb{background:#e6e6e0;border-bottom:1px solid #d0d0c8;}
+.breadcrumb-inner{max-width:980px;margin:0 auto;padding:4px 12px;font-size:11px;color:#888;}
+.breadcrumb-inner a{color:#2b5cad;}.breadcrumb-inner .sep{margin:0 5px;color:#bbb;}
+.container{max-width:980px;margin:10px auto;padding:0 12px;}
+.thread-wrap{border:1px solid #d0d0c8;background:#fff;margin-bottom:10px;}
+.thread-title-bar{background:#e8e8e0;border-bottom:1px solid #d0d0c8;padding:8px 12px;font-size:13px;font-weight:bold;color:#1a1a1a;}
+.thread-title-bar a{color:#2b5cad;font-weight:normal;font-size:11px;margin-left:10px;}
+.post{display:flex;border-bottom:1px solid #eee;}
+.post:last-child{border-bottom:none;}
+.post-author{width:108px;flex-shrink:0;padding:14px 10px;border-right:1px solid #eee;background:#fafaf8;text-align:center;}
+.post-author .av{width:48px;height:48px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff;margin:0 auto 8px;}
+.post-author .uname{font-size:12px;font-weight:bold;color:#2b5cad;display:block;margin-bottom:4px;}
+.post-author .ulevel{font-size:10px;color:#888;background:#e8e8e0;padding:1px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.post-author .ustat{font-size:10px;color:#aaa;line-height:1.8;}
+.post-content{flex:1;padding:14px 16px;min-width:0;}
+.post-meta{font-size:11px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;}
+.post-body{font-size:13px;color:#2a2a2a;line-height:1.85;}
+.post-body p{margin-bottom:10px;}
+.post-body p:last-child{margin-bottom:0;}
+.floor-tag{font-size:10px;color:#bbb;float:right;margin-top:2px;}
+.pager{padding:8px 12px;border-top:1px solid #eee;font-size:11px;color:#aaa;text-align:right;}
+.thread-ops{padding:8px 12px;border-top:1px solid #d0d0c8;background:#e8e8e0;font-size:12px;display:flex;gap:14px;align-items:center;}
+.thread-ops a{color:#2b5cad;}
+.footer{border-top:1px solid #d0d0c8;margin-top:16px;padding:12px 0;text-align:center;font-size:11px;color:#999;}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 12px;}
+
+@media (max-width: 700px) {
+  .topbar-inner{font-size:10px;padding:3px 10px;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px 0;}
+  .logo-block .logo{font-size:18px;}
+  .header-search{margin-left:0;padding-bottom:8px;width:100%;display:flex;}
+  .header-search input{flex:1;width:auto;min-width:0;}
+  .navbar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .navbar a{white-space:nowrap;font-size:11px;padding:6px 10px;}
+  .breadcrumb-inner{font-size:10px;padding:3px 10px;}
+  .container{padding:0 8px;}
+  .post{flex-direction:column;}
+  .post-author{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;text-align:left;border-right:none;border-bottom:1px solid #eee;}
+  .post-author .av{width:32px;height:32px;font-size:14px;margin:0;}
+  .post-author .ustat{display:flex;gap:8px;font-size:10px;line-height:1.5;}
+  .post-author .uname{font-size:12px;}
+  .post-content{padding:10px 12px;}
+  .post-body{font-size:13px;}
+  .thread-title-bar{font-size:12px;padding:6px 10px;}
+  .thread-ops{font-size:11px;flex-wrap:wrap;gap:8px;}
+  .footer{font-size:10px;}
+  .footer-inner{padding:0 10px;}
+  .post-meta{font-size:10px;flex-wrap:wrap;}
+  .post-footer-bar{font-size:10px;flex-wrap:wrap;}
+}
+/* ring depth 2 */
+body{background:#e8e8e2}
+.header{background:#163050}
+a{color:#2354a5}
+a:visited{color:#441144}
+.topbar{background:#ccccc4}
+.breadcrumb{background:#e8e8e2}
+.thread-wrap,.post-content,.result-list,.result-item,.sr-header,.no-result{background:#f7f7f7}
+.post-author{background:#f2f2f0}
+.thread-title-bar,.tt-head,.section-title,.widget-title,.box-title,.thread-ops{background:#e0e0d8}
+.thread-wrap,.tt,.post,.widget,.box,.profile-card,.panel-block,.post-author,.tr,.result-item,hr,.divider{border-color:#c8c8c0}
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>分野竞技论坛 ｜ 欢迎您，游客</span><span><a href="pm_entrance.html">私信</a><a href="#">登录</a><a href="#">注册</a></span></div></div>
+<div class="header"><div class="header-inner">
+  <div class="logo-block"><div class="logo"><span class="fy">分野</span>竞技论坛</div><div class="tagline">专注竞技 · 凹分之路</div></div>
+  <div class="header-search"><input type="text" id="searchBox" placeholder="搜索帖子、用户…"><button onclick="doSearch()">搜索</button></div>
+</div></div>
+<div class="navbar"><div class="navbar-inner">
+  <a href="forum_p01.html">论坛首页</a>
+  <a href="forum_p01.html" class="active">综合讨论</a>
+  <a href="#">游戏攻略</a><a href="#">凹分心得</a><a href="#">排行榜</a><a href="#">档案馆</a><a href="#">站务公告</a>
+</div></div>
+<div class="breadcrumb"><div class="breadcrumb-inner">
+  当前位置：<a href="forum_p01.html">论坛首页</a><span class="sep">›</span><a href="forum_p03.html">凹分规则有效性实验记录</a><span class="sep">›</span>评论
+</div></div>
+
+<div class="container">
+  <div class="thread-wrap">
+    <div class="thread-title-bar">
+      关于「分野竞技」凹分规则有效性的初步实验记录（N=8）<a href="forum_p03.html">← 返回主帖</a>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#3a5a7a;">统</div>
+        <span class="uname"><a href="#">统计学民工</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：6个月前<br>发帖：17</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>2楼 · 3周前</span><span class="floor-tag">#2</span></div>
+        <div class="post-body">
+          <p>方法论的问题：N=8，没有对照组，没有随机分配，无法排除安慰剂效应。这不是"实验"，这是"个案观察"。</p>
+          <p>数据漂亮，但结论无法成立。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#7a4a6a;">月</div>
+        <span class="uname"><a href="#">小月</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：4个月前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>3楼 · 3周前</span><span class="floor-tag">#3</span></div>
+        <div class="post-body">
+          <p>@统计学民工 完全同意。帖子标题里我用的是"初步实验记录"，不是"实验结论"，也不是"证明有效"。我没有说这套规则有效，我说的是数据呈现了某种规律，且规律的可重复性超出了我的预期。</p>
+          <p>如果要设对照组，需要另外找 8 个参数相似的人同期不遵守规则，这在实际操作上有困难。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#4a7a4a;">好</div>
+        <span class="uname"><a href="#">好奇的那种</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：2个月前<br>发帖：4</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>4楼 · 2周前</span><span class="floor-tag">#4</span></div>
+        <div class="post-body">
+          <p>你说"案例 9（整理人本人）数据收集完整，因观察者偏差问题暂不纳入本次分析"——所以案例 9 是你自己？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#7a4a6a;">月</div>
+        <span class="uname"><a href="#">小月</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：4个月前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>5楼 · 2周前</span><span class="floor-tag">#5</span></div>
+        <div class="post-body">
+          <p>是的。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#5a4a7a;">逻</div>
+        <span class="uname"><a href="#">逻辑洁癖患者</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：3周前<br>发帖：2</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>6楼 · 2周前</span><span class="floor-tag">#6</span></div>
+        <div class="post-body">
+          <p>那你为什么不纳入自己的数据？观察者偏差会让你的数据更差，而不是更好——正常来说你应该高估自己的成效，有利于你想证明的方向。</p>
+          <p>你把自己排除在外，是因为数据不好看，还是真的有其他原因？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#7a4a6a;">月</div>
+        <span class="uname"><a href="#">小月</a></span>
+        <span class="ulevel">会员</span>
+        <div class="ustat">注册：4个月前<br>发帖：3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>7楼 · 2周前</span><span class="floor-tag">#7</span></div>
+        <div class="post-body">
+          <p>我的数据很好看。</p>
+          <p>就是因为太好看了，我才把它排除在外。如果把我的数据放进去，平均值会拉高太多，结论反而显得不可信了。一个把自己也包括进去的实验者，谁看了都会觉得有问题。</p>
+          <p>所以我把自己的数据单列了。案例 9。你们可以看看，但不要把它算进去。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#3a4a5a;">差</div>
+        <span class="uname"><a href="#">还差一分</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：1个月前<br>回帖：6</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>8楼 · 2周前</span><span class="floor-tag">#8</span></div>
+        <div class="post-body">
+          <p>我一条条对了一下：这个帖子的楼主小月，最后发言 2 周前。她案例 8 里写的那个主播，停播 2 个月了。给我发攻略的人，联系不上 1 个月了。</p>
+          <p>有人统计过吗，发过这套规则相关帖子的人，现在还有几个在线？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#4a5a6a;">来</div>
+        <span class="uname"><a href="#">来试试的路人</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：2周前<br>发帖：1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>9楼 · 1周前</span><span class="floor-tag">#9</span></div>
+        <div class="post-body">
+          <p>@小月 那你现在分数怎样了？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-author">
+        <div class="av" style="background:#5a3a2a;">中</div>
+        <span class="uname"><a href="#">中不中都要问</a></span>
+        <span class="ulevel">新人</span>
+        <div class="ustat">注册：3周前<br>发帖：2</div>
+      </div>
+      <div class="post-content">
+        <div class="post-meta"><span>10楼 · 3天前</span><span class="floor-tag">#10</span></div>
+        <div class="post-body">
+          <p>案例8说的那个主播我知道，抖音搜 shisan_gaming 就有录播，论坛里也有文字记录，帖子里说的数据都对上了。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pager">第 1 页 / 共 2 页 · <a href="forum_p03.html">第 1 楼（主帖）</a></div>
+    <div class="thread-ops">
+      <a href="forum_p03.html">← 返回主帖</a>
+      <span style="margin-left:auto;color:#bbb;">共 15 条回复</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner">Powered by Fenye Gaming Forum &copy; 2025 · 分野ICP备00000001号</div></div>
+
+<script>
+(function(){
+function doSearch(){var q=document.getElementById('searchBox').value.trim();if(!q)return;window.location.href='forum_search.html?q='+encodeURIComponent(q);}
+window.doSearch=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+})();
+</script>
+</body>
+</html>
