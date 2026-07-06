@@ -52,6 +52,28 @@ a:hover { text-decoration: underline; }
 .enter-btn:hover { background: #2b4a6a; text-decoration: none; }
 .enter-note { font-size: 11px; color: #bbb; margin-top: 10px; }
 
+.modal-overlay {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.45);
+  align-items: center; justify-content: center;
+  z-index: 999; padding: 24px;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: #f5f5f0; border: 1px solid #c0c0b8;
+  max-width: 480px; width: 100%; max-height: 85vh;
+  overflow-y: auto; padding: 28px 30px;
+}
+.modal-box h3 { font-size: 15px; color: #1a1a1a; margin-bottom: 16px; letter-spacing: 2px; }
+.modal-actions { text-align: center; margin-top: 26px; }
+.confirm-btn {
+  display: inline-block; padding: 10px 40px;
+  background: #1e3858; color: #fff; border: none;
+  font-size: 14px; letter-spacing: 2px; cursor: pointer; font-family: inherit;
+}
+.confirm-btn:hover { background: #2b4a6a; }
+
 .footer {
   border-top: 1px solid #e0e0d8;
   padding: 16px 24px; text-align: center;
@@ -79,19 +101,6 @@ a:hover { text-decoration: underline; }
   <hr class="divider">
 
   <div class="section">
-    <h3>玩法提示</h3>
-    <ul class="note-list">
-      <li>核心操作：在<strong>论坛页面</strong>的<strong>搜索框</strong>中输入<strong>关键词</strong>，命中后显示结果列表，点击条目跳转到对应页面</li>
-      <li>游戏中出现的抖音、小红书、网易云等页面<strong>没有搜索功能</strong>，仅用于跳转浏览——推进线索<strong>只能在论坛搜索框</strong>完成</li>
-      <li>没有进度条、没有任务提示、没有自动保存——你需要<strong>自己记录</strong>找到过的线索</li>
-      <li>仔细阅读每一段文字，关键线索藏在细节里</li>
-      <li>如果你卡住了，试着回忆之前读过的内容——可能答案已经出现过了</li>
-    </ul>
-  </div>
-
-  <hr class="divider">
-
-  <div class="section">
     <h3>注意事项</h3>
     <ul class="note-list">
       <li>本游戏包含<strong>心理恐怖</strong>元素。不使用跳脸、弹窗、音效惊吓——恐怖来自文字本身</li>
@@ -109,7 +118,7 @@ a:hover { text-decoration: underline; }
   </div>
 
   <div class="enter-area">
-    <a class="enter-btn" href="pm_entrance.html">进 入</a>
+    <button class="enter-btn" id="enterBtn">进 入</button>
     <div class="enter-note">点击进入后，游戏开始</div>
   </div>
 
@@ -122,6 +131,39 @@ a:hover { text-decoration: underline; }
   如有雷同，纯属巧合。<br><br>
   © 2026 分·运相消 · 基于浏览器运行的纯静态 ARG
 </div>
+
+<div class="modal-overlay" id="tipsModal">
+  <div class="modal-box">
+    <h3>玩法提示</h3>
+    <ul class="note-list">
+      <li>核心操作：在<strong>论坛页面</strong>的<strong>搜索框</strong>中输入<strong>关键词</strong>，命中后显示结果列表，点击条目跳转到对应页面</li>
+      <li>游戏中出现的抖音、小红书、网易云等页面<strong>没有搜索功能</strong>，仅用于跳转浏览——推进线索<strong>只能在论坛搜索框</strong>完成</li>
+      <li>没有进度条、没有任务提示、没有自动保存——你需要<strong>自己记录</strong>找到过的线索</li>
+      <li>仔细阅读每一段文字，关键线索藏在细节里</li>
+      <li>如果你卡住了，试着回忆之前读过的内容——可能答案已经出现过了</li>
+    </ul>
+    <div class="modal-actions">
+      <button class="confirm-btn" id="confirmBtn">我知道了，进入游戏</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var enterBtn = document.getElementById('enterBtn');
+  var modal = document.getElementById('tipsModal');
+  var confirmBtn = document.getElementById('confirmBtn');
+  enterBtn.addEventListener('click', function(){
+    modal.classList.add('show');
+  });
+  confirmBtn.addEventListener('click', function(){
+    window.location.href = 'pm_entrance.html';
+  });
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) modal.classList.remove('show');
+  });
+})();
+</script>
 
 </body>
 </html>
